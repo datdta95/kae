@@ -38,3 +38,7 @@ Khai báo expressions với start, end và ease theo nhịp ý định. Dùng ga
 ## Dựng thử Studio
 
 Đặt mood và pause theo ý định từng lượt nói. Xem phản ứng của người nghe cả khi tắt tiếng. Kiểm tra chớp mắt, hướng đầu và thời điểm bàn tay rời đạo cụ. Xem docs/engine/studio.md.
+
+## Duyệt cảnh nhiều vai
+
+Trong Plan bật studio, gán say.listener cho người nghe chính ở cảnh đông vai. Duyệt hướng mắt khi đảo lượt và kiểm tra vai đứng ngoài cuộc. Xem docs/engine/acting-studio.md.

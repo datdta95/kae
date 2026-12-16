@@ -46,3 +46,5 @@ Tra `kae schema show plan --json` và [định nghĩa hành động](../engine/p
 ## Studio
 
 [Cast](../../examples/cast.json) khai báo các biến thể của kit. [Plan](../../examples/studio.json) hỗ trợ `studio`, `camera`, `score`, dáng đi và ngữ điệu. Trong Story, vai có thể dùng `gestures` và shot có thể khai báo [physics](../../examples/studio-impact.json). Xem [giới hạn và cách duyệt](../engine/studio.md).
+
+Cast hỗ trợ `face` bằng `visor` (mặc định) hoặc `animal` theo [ví dụ dã ngoại](../engine/picnic.md). Khi bật Studio, `say.listener` chỉ định [vai nghe](../engine/acting-studio.md).

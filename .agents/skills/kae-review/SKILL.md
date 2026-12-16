@@ -48,3 +48,7 @@ Chạy story review cùng clip, width và bản Story đã dùng cho preview. Đ
 ## Dựng thử Studio
 
 Trong shot studio, đọc actor_out_of_frame, head_cropped và body_penetration theo khoảng khung. So với ý đồ cận cảnh, kiểm tra che khuất và tiếp xúc bằng mắt. Dùng benchmark ba cảnh khi cần kiểm tra khả năng tái lập. Xem docs/engine/studio.md.
+
+## Duyệt cảnh nhiều vai
+
+Kiểm tra khung sát lúc đổi người giữ đồ vật, trước và sau điểm cắt. Xem cả đoạn ở tốc độ phát thường để phát hiện động tác bị lặp, nhảy vị trí hoặc hai đạo cụ che nhau. Duyệt riêng cho mỗi bản thoại.

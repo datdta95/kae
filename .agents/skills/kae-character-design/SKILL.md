@@ -59,3 +59,7 @@ Gắn đúng nhóm armL, armR, legL, legR, tail cho nhịp thân. Đánh dấu n
 ## Dựng thử Studio
 
 Dùng character create với Cast từ examples/cast.json. Kiểm tra dáng tai, tỷ lệ đầu, mắt và trang phục ở kích thước nhỏ. Xem lại cụm tóc khi quay đầu và thử character skin trên kit mới. Xem docs/engine/studio.md.
+
+## Duyệt cảnh nhiều vai
+
+Chọn face bằng animal cho mặt thú hoặc visor cho mặt máy trong Cast. Xem đầu gối khi đi, mí mắt khi chớp, ngón tay khi cầm và màu mõm ở cận cảnh. Thử examples/picnic.py.

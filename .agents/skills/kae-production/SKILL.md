@@ -62,3 +62,7 @@ Tra `kae schema show story --json` trước khi dùng floor, terrain, grips, exp
 ## Dựng thử Studio
 
 Trong workspace thử riêng, đăng ký kit nguồn, tạo Cast, đăng ký kit mới rồi chạy story plan, preview và review cùng clip và width. Chỉ chuyển sang stage sau khi xem lại cảnh. Giữ JSON, WAV, SRT và báo cáo theo cùng phiên bản. Xem docs/engine/studio.md.
+
+## Duyệt cảnh nhiều vai
+
+Tạo Plan riêng cho từng ngôn ngữ. Đặt cử chỉ theo mốc câu trong Story tương ứng. Với phim nhiều đoạn, ghép WAV và căn phụ đề theo tổng số khung đã duyệt. Xem docs/engine/picnic.md.

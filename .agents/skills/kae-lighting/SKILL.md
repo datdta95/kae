@@ -30,3 +30,7 @@ Xem trước OpenGL sử dụng màu, roughness và metallic của vật liệu.
 ## Dựng thử Studio
 
 Bật studio để thử GGX và bóng tiếp xúc. So sánh cùng góc máy trên áo vải và kim loại. Duyệt viền tai, vùng mắt và bóng trên mặt phẳng Z bằng 0. Xem docs/engine/studio.md.
+
+## Duyệt cảnh nhiều vai
+
+Khi duyệt Studio, kiểm tra răng cưa và độ sáng ở viền tai, mắt và khớp gối trên bản xuất. OpenGL dùng MSAA 4× trên thiết bị hỗ trợ. Xem docs/engine/picnic.md.

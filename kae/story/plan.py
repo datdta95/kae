@@ -76,6 +76,7 @@ class Say(Data):
     type: Literal["say"]
     text: Text = Field(max_length=500)
     speaker: Name | None = None
+    listener: Name | None = Field(default=None, exclude_if=lambda v: v is None)
     language: Literal["en", "en-us", "vi", "vi-vn-x-south", "vi-vn-x-central"] = "en"
     speed: int = Field(default=150, ge=80, le=350)
 
@@ -286,6 +287,15 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
             parts(who)
             if not kit.assets[places[who].asset].mouth:
                 raise ValueError("Speech requires a mouth")
+            if step.listener is not None and (
+                not plan.studio
+                or step.listener == who
+                or step.listener not in places
+                or not any("eye" in p.groups for p in parts(step.listener).values())
+            ):
+                raise ValueError(
+                    "A listener requires studio and a different actor with eyes"
+                )
             pitch, spread, ratio, _, smile = MOODS[step.mood]
             rate, pcm, phones = record(
                 work / f"voice{index}.wav",
@@ -309,8 +319,14 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
             )
             target = xy[-1] if who == lead else places[who].position[:2]
             if duration >= 14 and any("eye" in p.groups for p in parts(who).values()):
+                blink = (
+                    start
+                    + min(duration - 7, duration * (2 + (len(lines) - 1) % 3) // 8)
+                    if plan.studio
+                    else start + 3
+                )
                 objects[who]["plays"].append(
-                    dict(action="kae-blink", start=start + 3, end=start + 9)
+                    dict(action="kae-blink", start=blink, end=blink + 6)
                 )
                 objects[who].setdefault("expressions", []).append(
                     dict(
@@ -403,7 +419,7 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
     if walks:
         walk_tracks(actor, parts(lead), xy, walks, objects[lead], action, lead)
     if plan.studio:
-        performance(plan, places, kit, objects, events, xy, grips)
+        performance(plan, places, kit, objects, events, xy, grips, lines)
     if plan.camera == "director":
         camera = camera_track(plan, places, kit, xy, events)
     if plan.camera == "wide":

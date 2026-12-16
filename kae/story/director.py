@@ -1,7 +1,11 @@
 """Beat-aware camera, face, reach and reaction cues for editable plans."""
 
 from math import atan2, degrees, dist
-from typing import Any
+from typing import Any, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from . import Kit
+    from .plan import Place, Plan
 
 # eSpeak pitch and range, speaking-rate ratio, brow, smile
 MOODS = {
@@ -13,6 +17,37 @@ MOODS = {
 }
 
 
+def conversation(
+    plan: "Plan", places: dict[str, "Place"], kit: "Kit", xy: list, lines: list[dict]
+) -> dict[int, tuple[int, str, str | None, int]]:
+    cast = [
+        name
+        for name, place in places.items()
+        if any("eye" in p.groups for p in kit.assets[place.asset].parts)
+    ]
+    turns = {}
+    for index, (step, line) in enumerate(
+        zip((step for step in plan.actions if step.type == "say"), lines)
+    ):
+        speaker, start = line["actor"], line["start"]
+
+        def position(name: str) -> list:
+            return xy[start - 1] if name == plan.actor else places[name].position[:2]
+
+        listener = step.listener
+        if listener is None:
+            if speaker != plan.actor and plan.actor in cast:
+                listener = plan.actor
+            else:
+                listener = min(
+                    (name for name in cast if name != speaker),
+                    key=lambda name: (dist(position(speaker), position(name)), name),
+                    default=None,
+                )
+        turns[start] = (line["end"], speaker, listener, index)
+    return turns
+
+
 def performance(
     plan: Any,
     places: dict,
@@ -21,8 +56,10 @@ def performance(
     events: list,
     xy: list,
     grips: list,
+    lines: list,
 ) -> None:
     actor = plan.actor
+    turns = conversation(plan, places, kit, xy, lines)
     for who, place in places.items():
         parts = kit.assets[place.asset].parts
         ids = {p.id for p in parts}
@@ -30,6 +67,8 @@ def performance(
         if "eye" not in tags:
             continue
         obj = objects[who]
+        last_reaction = -24
+        reactions = 0
         for step, event in zip(plan.actions, events):
             start, end = event["start"], event["end"]
             span = end - start
@@ -38,37 +77,56 @@ def performance(
             cue = dict(start=start, end=end)
             expression = dict(**cue, ease=min(5, span // 2))
             if kind == "say":
-                speaker = step.speaker or actor
+                spoken_end, speaker, listener, index = turns[start]
                 talking = who == speaker
-                if not talking and not lead and speaker != actor:
+                if not talking and who != listener:
                     continue
-                if not talking and span >= 10:
-                    obj["plays"].append(
+                partner = listener if talking else speaker
+                span = spoken_end - start
+                if partner:
+                    obj.setdefault("controls", {}).setdefault("looks", []).append(
                         dict(
-                            action="kae-blink",
-                            start=start + span // 2 - 3,
-                            end=start + span // 2 + 3,
+                            start=start,
+                            end=end,
+                            target=partner,
+                            ease=min(5, (end - start) // 2),
+                            yaw=32,
+                            pitch=13,
                         )
                     )
-                if "pupil" in tags:
-                    direction = (
-                        1
-                        if (xy[start - 1][0] if lead else place.position[0])
-                        < (
-                            places[speaker].position[0]
-                            if speaker != actor
-                            else xy[start - 1][0]
+                # Put the speaking accent inside the line. Delay the listener's
+                # response, leaving the first part of the line for eye contact.
+                first = start + span * (1 + index % 3) // 8
+                last = spoken_end
+                bend, brow = 2 + abs(MOODS[step.mood][3]) * 5, MOODS[step.mood][3]
+                if not talking:
+                    first = start + span * (3 + reactions % 3) // 6
+                    last = min(end, first + 14)
+                    bend = (7, 3, 5)[reactions % 3]
+                    brow = (0.36, 0.18, 0.49)[reactions % 3]
+                    if first + 6 <= last and first >= last_reaction + 24:
+                        obj["plays"].append(
+                            dict(action="kae-blink", start=first, end=first + 6)
                         )
-                        else -1
+                        last_reaction = first
+                    reactions += 1
+                if last - first < 2:
+                    continue
+                cue.update(start=first, end=last, bend=bend)
+                expression = dict(
+                    start=first, end=last, ease=min(5, (last - first) // 2)
+                )
+                if "pupil" in tags and partner:
+                    x = xy[start - 1][0] if lead else place.position[0]
+                    target_x = (
+                        xy[start - 1][0]
+                        if partner == actor
+                        else places[partner].position[0]
                     )
-                    expression.update(
-                        gaze_x=0.56 * direction if not talking else 0.21,
-                        gaze_z=0.16 if talking else -0.12,
-                    )
+                    delta = target_x - x
+                    expression.update(gaze_x=max(-0.45, min(0.45, delta * 0.45)))
                 if tags & {"browL", "browR"}:
-                    expression.update(brow=MOODS[step.mood][3] if talking else 0.35)
-                turn = 4 if talking else -7
-                cue.update(turn=turn, bend=2 if talking else 4)
+                    expression.update(brow=brow)
             elif lead and kind == "walk_to":
                 a, b = xy[start - 1], xy[end - 1]
                 cue["turn"] = (

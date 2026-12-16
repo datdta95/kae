@@ -51,3 +51,7 @@ Khi có `character build`, đăng ký kit bằng CLI trong workspace mới. Th�
 ## Phối hợp chuyển động và tương tác
 
 Gắn đúng nhóm armL, armR, legL, legR, tail cho nhịp thân. Đánh dấu nhóm pupil cùng eye, browL và browR cùng head, cheek và jaw cho các phần mặt tách được. Đặt gốc đạo cụ tại điểm cầm mong muốn. Dùng examples/workshop.json làm mẫu. Không gán vai nhận vật thành đạo cụ.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Để planner tự dùng IK, chuẩn bị hip, thighL/R, shinL/R, shoeL/R và nhóm legL/R. Đánh dấu nhóm armL hoặc armR cho từng tay, thêm fingerL hoặc fingerR vào đốt ngón tương ứng để gập khi cầm. Với character skin có thể khai báo soft từ ID mesh tới một xương kề. Kiểm tra thật trên GLB vì Story vẫn dùng khối cứng.

@@ -40,3 +40,7 @@ Với controls, duyệt cả khung ngay trước và sau tiếp xúc, đầu g�
 ## Phối hợp chuyển động và tương tác
 
 Đối chiếu khung đầy đủ với đoạn cắt giữa pha trộn, khi chuyển tay và sau lúc thả. Kiểm tra cả chân trụ lẫn mép đế trên dốc. Với shader OpenGL, kiểm tra tên thiết bị, độ nhám và độ kim loại. Không suy chất lượng Cycles từ hình xem trước. Xác nhận số khung xuất ngay cả khi nhiều khung giống nhau.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Chạy story review cùng clip, width và bản Story đã dùng cho preview. Đọc data.passed và data.issues dù ok là true. Kiểm tra freeze, white, black, slide, foot_target, kích thước và FPS. Đối chiếu đoạn giữ hình có chủ ý, phát hiện nhầm và các chuyển động nhỏ bằng mắt. Không tự phê duyệt chất lượng giọng hay bản quyền dựa vào báo cáo.

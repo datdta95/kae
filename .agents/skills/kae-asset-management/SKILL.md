@@ -23,3 +23,7 @@ Mã 0 xác nhận các tệp được liệt kê khớp, 1 báo thay đổi, 2 b
 ## Công cụ dựng KAE tùy chọn
 
 Xem thư viện ví dụ examples/animals-nine.json gồm cat, cow, rooster, fish, frog, duck, zebra, elephant, giraffe. Kiểm tra `kae schema validate kit --json`, nhập qua `kae library add kit --json`. Dùng `kae library info kit --asset animals-nine --json` đối chiếu trước khi tái sử dụng. Ghi SHA-256 của kit và GLB. Không gán giấy phép của mô hình mẫu Quaternius cho các tài sản tự dựng.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Xem examples/Avocado.json và examples/WaterBottle.json. Nhập bằng library import model với đường dẫn workspace khớp tệp GLB. Giữ nguồn, giấy phép CC0 và SHA-256. Đường model chỉ lưu màu lấy mẫu, không tự chuyển thành asset solid cho Plan.

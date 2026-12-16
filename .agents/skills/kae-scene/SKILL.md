@@ -35,3 +35,7 @@ Nếu có `story preview`, với kit đã nhập chạy `kae story preview --ass
 ## Phối hợp chuyển động và tương tác
 
 Dùng grips trên shot để chuyển một đạo cụ qua các tay. Mỗi đoạn ghi prop, actor, part, offset, start, end và approach. Kết thúc đoạn cũ trước lúc bắt đầu đoạn mới. Chốt điểm tiếp nhận trong khoảng approach rồi kiểm tra vị trí sau khi thả. Sàn floor là mặt phẳng kéo dài từ một hộp tĩnh. Giữ chuyển động trong biên nhìn thấy của sàn.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Bố trí các hàng asset bằng environment và prefix không trùng. Đánh dấu obstacle chỉ cho vật cản tĩnh. Kiểm tra khoảng cách ngang khi pick_up và give. Mỗi vai giữ một vật. Muốn nhặt lại vật đã thả trong cùng lượt, dùng grips trong Story. Đọc docs/engine/planner.md.

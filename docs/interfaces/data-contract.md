@@ -38,3 +38,7 @@ Agent chạy project validate để kiểm tra lại. Nếu tệp bị thiếu h
 Story và Script v1 có thêm trường tùy chọn `shots[].objects.<vai>.controls` gồm limbs, plants và looks. Xem [hệ tọa độ, ràng buộc và tương thích](../engine/contact.md).
 
 Xem [phối hợp chuyển động](../engine/acting-layers.md) cho floor, terrain, ground_anchor, grips, expressions và plays[].mix trong Story và Script.
+
+## Plan v1
+
+Tra `kae schema show plan --json` và [định nghĩa hành động](../engine/planner.md). Plan xuất Story v1 với grip tùy chọn drop_floor theo cao độ tâm đạo cụ và bounce từ 0 đến 1. Asset có thể khai báo soft cho GLB hai trọng số. Các trường mới mặc định không xuất trên dữ liệu cũ.

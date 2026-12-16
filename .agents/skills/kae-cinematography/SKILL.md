@@ -22,3 +22,7 @@ Dùng `kae schema show preview --json`, rồi đối chiếu `camera_keys` với
 Giữ gần bằng nhau kích thước nhân vật trong hai khung, đổi tiêu cự và vị trí camera để so sánh hậu cảnh. Đạt khi người duyệt đọc đúng điểm nhìn, nhận ra quan hệ không gian cần kể và khung trung gian giữ được hành động quan trọng. Bàn giao thông số và ảnh mốc kèm revision.
 
 [Pixar in a Box — Scene Composition](https://en.khanacademy.org/computing/pixar/virtual-cameras/virtual-cameras-1/a/scene-composition)
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Chọn camera follow để theo vai chính trong Plan, wide khi cần xem bố trí. Kiểm tra cỡ cảnh, đường nhìn và vai phụ ở mép hình. Khi cần chuyển cảnh cụ thể, chỉnh camera_keys trong bản sao Story với ID mới. Giữ tệp Plan nguồn.

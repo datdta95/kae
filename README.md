@@ -161,3 +161,7 @@ Dùng [động tác và biểu cảm](docs/engine/presets.md) cho nhân vật gh
 ## Dàn động tác và trao đạo cụ
 
 Xem [hướng dẫn và lệnh chạy mẫu](docs/engine/acting-layers.md). Dùng kit `examples/workshop.json` với `examples/climb.json` để thử bước trên dốc và `examples/exchange.json` để thử chuyển tay. Bộ 23 skill cho agent nằm trong [thư mục skill của kho](.agents/skills). Các skill nằm ngoài gói cài đặt engine.
+
+## Lập kế hoạch hành động và kiểm tra video
+
+Chạy `kae story plan --asset workshop --json < examples/errand.json` sau khi đăng ký kit workshop mới. Đọc [quy trình từ Plan đến Story](docs/engine/planner.md) để dựng thử, kiểm tra video và nhập đạo cụ CC0. Dữ liệu agent và engine trao đổi qua CLI.

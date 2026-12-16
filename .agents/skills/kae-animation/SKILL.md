@@ -38,3 +38,7 @@ Xem `kae schema show story --json` trước khi dùng controls. Dùng limbs cho 
 ## Phối hợp chuyển động và tương tác
 
 Với sân khấu tĩnh có một khối hộp, dùng floor trỏ tới tên vai sàn. Với địa hình không đều, khai báo terrain thay cho floor. Đặt ground_anchor vào phần hông để cả thân theo độ cao, goals Z là độ nhấc đế. Dùng mix.layer cho các động tác thay thế nhau, mask để giới hạn nhóm và fade_in/fade_out cho đoạn chuyển. Kiểm tra chân giữ, gối, tay đối pha và đuôi trong examples/climb.json. Xem docs/engine/acting-layers.md.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Khi dùng walk_to, chừa khoảng stop tính từ tâm và radius theo bề rộng của vai đang cầm đồ. Đọc path từ events.json, duyệt góc rẽ, độ dài bước, hướng thân và trượt chân. Với drop, kiểm tra cao độ sàn và hệ số restitution. Vật rơi thẳng, không tự va chạm mọi đồ trong cảnh. Xem docs/engine/planner.md.

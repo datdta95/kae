@@ -172,3 +172,8 @@ Xem [hợp đồng cửa sổ, cài đặt và giới hạn](../engine/opengl.md
 Kiểm tra trường controls với `kae schema show story --json`. Xem [IK, giữ chân và hướng nhìn](../engine/contact.md) cho story preview và story stage.
 
 Xem [phối hợp chuyển động](../engine/acting-layers.md) cho floor, terrain, ground_anchor, grips, expressions và plays[].mix trong Story và Script.
+
+## Lập kế hoạch và đánh giá cảnh
+
+- `kae story plan --asset KIT --json` nhận Plan qua stdin và ghi Story vào outputs/plans/ID. Kết quả có path, shot, frames, soundtrack và events.
+- `kae story review --clip SHOT --width 1920 --json` nhận Story đầy đủ qua stdin. Đọc data.passed và data.issues. Xem [Planner](../engine/planner.md) về các ngưỡng và giới hạn.

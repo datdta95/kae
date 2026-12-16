@@ -54,3 +54,7 @@ Kiểm tra khả năng bằng CLI. Với kit ghép khối, dùng `kae character 
 ## Phối hợp chuyển động và tương tác
 
 Tra `kae schema show story --json` trước khi dùng floor, terrain, grips, expressions hoặc plays[].mix. Xem docs/engine/acting-layers.md. Đăng ký examples/workshop.json bằng library add kit trong workspace thử. Chạy examples/climb.json và examples/exchange.json qua story preview rồi story stage. Agent chọn đường bước và mốc trao vật. KAE tính tư thế và nội suy. Không sửa kit đã đăng ký.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Đọc docs/engine/planner.md và kiểm tra schema plan. Nếu có story plan, dùng examples/errand.json làm mẫu, đăng ký kit workshop mới trong workspace riêng. Agent chọn mục tiêu và thứ tự, KAE tính đường và mốc. Dùng path trong kết quả để preview, review và stage Story. Lưu cả events.json và mix.wav. Mỗi lượt tối đa 480 khung. Không ghi đè kết quả.

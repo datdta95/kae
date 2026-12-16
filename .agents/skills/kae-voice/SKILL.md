@@ -20,3 +20,7 @@ Agent có thể chuẩn bị bản thu hoặc WAV từ công cụ ngoài đượ
 ## Thử vai theo cảnh
 
 Áp dụng [hướng dẫn đạo diễn lồng tiếng hoạt hình Netflix](https://partnerhelp.netflixstudios.com/hc/en-us/articles/10258372720147-Dubbing-Creative-Guidelines-Animation-Anime). Chọn một câu có hai cách diễn, ví dụ trấn an bạn và giấu nỗi sợ của chính mình. Thu cả lời dẫn vào và phản ứng sau đó. Nghe khi che tên vai rồi xem cùng hình, ghi người nghe nhận ra ai và cảm xúc chuyển ở từ nào. Giữ hơi thở có dụng ý. Với Việt và Anh, khớp điểm đổi ý, đóng môi và nhịp nhìn. Nếu câu quá dài, viết lại theo ý trước khi thử thay tốc độ. Lưu lựa chọn riêng từng ngôn ngữ.
+
+## Lập kế hoạch hành động và kiểm tra cảnh
+
+Với Plan, dùng say có speaker, language và speed. eSpeak NG cục bộ phát giọng thử và trả âm vị cùng lúc. Không dùng track này để duyệt cuối khi chưa nghe. Kiểm tra mốc khép môi và tên người nói trong SRT. Khi dùng bản thu mới, cập nhật cả mốc âm vị và thời lượng thay vì chỉ thay tệp WAV.

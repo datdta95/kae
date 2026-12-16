@@ -42,3 +42,7 @@ Khai báo expressions với start, end và ease theo nhịp ý định. Dùng ga
 ## Duyệt cảnh nhiều vai
 
 Trong Plan bật studio, gán say.listener cho người nghe chính ở cảnh đông vai. Duyệt hướng mắt khi đảo lượt và kiểm tra vai đứng ngoài cuộc. Xem docs/engine/acting-studio.md.
+
+## Cinema
+
+Với coverage, kiểm tra tay nào đang giữ đạo cụ trước khi thêm gesture. Duyệt cả nhịp thở và chuyển động tai khi nhân vật nghe. Xem docs/engine/cinema.md.

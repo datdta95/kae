@@ -21,3 +21,7 @@ python3 scripts/inspect_master.py "$MASTER" --frames 7200 --fps 24 --size 1280x7
 ## Công cụ dựng KAE tùy chọn
 
 Nếu có `story assemble`, mỗi shot cần preview 1920 × 1080 theo cửa sổ từ 1, 481, 961 và tiếp tục cách nhau 480 khung. Đảm bảo tất cả sử dụng cùng Story hoặc Script, kit và WAV. Gọi `kae story assemble --asset KIT --json < script.json` hoặc bỏ cờ asset với Story. Lấy đúng path, kiểm tra phim và SRT rời, đối chiếu ngôn ngữ thực tế vì AAC có thể thiếu nhãn. Đừng suy ra có phụ đề nhúng từ trường captions.
+
+## Cinema
+
+Giữ từng bản thoại kèm SRT cùng tên và một luồng phụ đề có thể tắt. Kiểm tra từng tệp với scripts/checks/dub_review.py, số khung và số câu theo bản thực tế. Giải mã thử cả AAC và PCM. Xem docs/engine/cinema.md.

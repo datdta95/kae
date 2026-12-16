@@ -28,3 +28,7 @@ Với Plan, dùng say có speaker, language và speed. eSpeak NG cục bộ phá
 ## Dựng thử Studio
 
 Dùng eSpeak NG để ráp thử. Giữ pitch từ 0 đến 100, pause từ 0 đến 72 khung. So sánh cùng câu với hai mood. Nghe lại trọng âm và tên riêng trước khi duyệt WAV. Xem docs/engine/studio.md.
+
+## Cinema
+
+Giữ cùng bảng voices theo vai qua các cảnh của mỗi ngôn ngữ. Đặt variant, pace, pitch_shift và pause theo vai. Bỏ pitch từng câu nếu muốn dùng cao độ theo mood và vai. Duyệt các âm p, b, m ngắn. Xem docs/engine/cinema.md.

@@ -18,3 +18,7 @@ Dựng cảnh một nhân vật nhìn thấy vật lạ bằng hai phương án 
 ## Vận hành KAE
 
 Chạy `kae capabilities --json` từ gốc workspace, đối chiếu schema của bản cài và dùng `kae project info PROJECT --json` để ghi nhận ID và revision. Soạn JSON nháp riêng, gọi CLI để thao tác dự án và kiểm tra bằng `kae project validate PROJECT --json` trước bàn giao. Duyệt bằng ảnh hoặc đoạn thử ngắn trong workspace thử nghiệm. Nếu thiếu lệnh, giữ bản nháp và ghi rõ bước bị chặn. Giữ AI và ML ngoài sản phẩm và pipeline KAE. Xem hợp đồng CLI `docs/interfaces/tool-contract.md` và quy trình sản xuất `docs/production/production-workflow.md`.
+
+## Cinema
+
+So sánh bản sửa theo đầu câu của mỗi bản lồng tiếng. Khi dựng qua vai, kiểm tra cắt tai, hướng đồng tử và vị trí đạo cụ hai bên điểm cắt. Xem docs/engine/cinema.md.

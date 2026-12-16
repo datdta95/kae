@@ -63,3 +63,7 @@ Dùng character create với Cast từ examples/cast.json. Kiểm tra dáng tai,
 ## Duyệt cảnh nhiều vai
 
 Chọn face bằng animal cho mặt thú hoặc visor cho mặt máy trong Cast. Xem đầu gối khi đi, mí mắt khi chớp, ngón tay khi cầm và màu mõm ở cận cảnh. Thử examples/picnic.py.
+
+## Cinema
+
+Trong Cast, thử accessory bằng scarf hoặc overalls trên mẫu workshop. Xem điểm tiếp giáp với cổ, bàn tay và vai áo ở góc nghiêng. Xem docs/engine/cinema.md.

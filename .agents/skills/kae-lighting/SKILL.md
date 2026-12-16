@@ -34,3 +34,7 @@ Bật studio để thử GGX và bóng tiếp xúc. So sánh cùng góc máy tr�
 ## Duyệt cảnh nhiều vai
 
 Khi duyệt Studio, kiểm tra răng cưa và độ sáng ở viền tai, mắt và khớp gối trên bản xuất. OpenGL dùng MSAA 4× trên thiết bị hỗ trợ. Xem docs/engine/picnic.md.
+
+## Cinema
+
+Duyệt bóng từ nguồn sáng chính trong vùng quanh điểm ngắm. Kiểm tra viền tai ở lớp nền mờ và rung bóng khi bám nhân vật. So sánh Cinema với Studio bằng cùng một Story. Xem docs/engine/cinema.md.

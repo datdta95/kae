@@ -39,3 +39,7 @@ Dùng grips trên shot để chuyển một đạo cụ qua các tay. Mỗi đo�
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Bố trí các hàng asset bằng environment và prefix không trùng. Đánh dấu obstacle chỉ cho vật cản tĩnh. Kiểm tra khoảng cách ngang khi pick_up và give. Mỗi vai giữ một vật. Muốn nhặt lại vật đã thả trong cùng lượt, dùng grips trong Story. Đọc docs/engine/planner.md.
+
+## Cinema
+
+Dùng lại kit và bảng vai cho từng ngôn ngữ. Dàn tiền cảnh, trung cảnh và hậu cảnh ở độ sâu khác nhau. Kiểm tra cả gợn nước và bóng cây trong các góc máy hẹp. Xem docs/engine/cinema.md.

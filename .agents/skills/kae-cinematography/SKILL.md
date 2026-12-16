@@ -30,3 +30,7 @@ Chọn camera follow để theo vai chính trong Plan, wide khi cần xem bố t
 ## Dựng thử Studio
 
 Thử camera bằng director trong Plan. Duyệt đường nhìn và hướng chuyển động hai phía của từng điểm cắt. Khi máy tiến gần, kiểm tra đỉnh đầu và tay đang trao vật. Xem docs/engine/studio.md.
+
+## Cinema
+
+Bắt đầu bằng camera coverage, duyệt từng điểm cắt ở tốc độ thật. Với góc qua vai, điều chỉnh riêng theo hướng nhìn và khoảng cách hai vai. Xem cách đặt máy ở angle trong examples/picnic.py. Xem docs/engine/cinema.md.

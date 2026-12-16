@@ -46,3 +46,7 @@ Khi dùng walk_to, chừa khoảng stop tính từ tâm và radius theo bề r�
 ## Dựng thử Studio
 
 Thử walk_to.gait bằng walk hoặc run với studio bật. Duyệt khung đặt chân, lúc đổi hướng và lúc nghiêng thân. Kiểm tra tầm với của tay trước khi chỉnh gestures. Chỉ dùng physics cho cầu và sàn phẳng. Xem docs/engine/studio.md.
+
+## Cinema
+
+Dùng nhóm breeze cho lá và cỏ, cloud cho mây, ripple cho gợn sáng và flutter cho vạt khăn. Đối chiếu cùng một khung giữa cửa sổ cắt và toàn cảnh. Xem docs/engine/cinema.md.

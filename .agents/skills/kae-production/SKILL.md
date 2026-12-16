@@ -66,3 +66,7 @@ Trong workspace thử riêng, đăng ký kit nguồn, tạo Cast, đăng ký kit
 ## Duyệt cảnh nhiều vai
 
 Tạo Plan riêng cho từng ngôn ngữ. Đặt cử chỉ theo mốc câu trong Story tương ứng. Với phim nhiều đoạn, ghép WAV và căn phụ đề theo tổng số khung đã duyệt. Xem docs/engine/picnic.md.
+
+## Cinema
+
+Dùng studio và cinema cùng nhau cho preview OpenGL. Giữ một workspace thử riêng, kiểm tra từng data.passed trước khi ghép và so với bản cũ theo cùng mốc câu. Xem docs/engine/cinema.md.

@@ -22,3 +22,7 @@ Chạy `kae capabilities --json` từ gốc workspace, đối chiếu schema c�
 ## Dựng thử Studio
 
 Giữ seed cố định khi so sánh score. Chỉnh music, steps và ambience riêng trong khoảng 0 đến 1. Nghe tiếng bước lúc đổi tốc độ và mức nhạc dưới câu nói nhỏ nhất. Xem docs/engine/studio.md.
+
+## Cinema
+
+Dùng score.birds và score.foley ở mức thấp rồi nghe cùng thoại. Kiểm tra âm chạm ở giữa hành động so với thời điểm tiếp xúc. Khi dùng bộ giới hạn âm lượng, bù trễ và đối chiếu số mẫu. Xem docs/engine/cinema.md.

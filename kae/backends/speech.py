@@ -64,21 +64,36 @@ def synthesize(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    languages = (
+        "vi",
+        "vi-vn-x-central",
+        "vi-vn-x-south",
+        "en",
+        "en-us",
+        "en-gb-scotland",
+        "en-029",
+        "en-gb-x-gbclan",
+        "en-gb-x-gbcwmd",
+        "en-gb-x-rp",
+        "en-us-nyc",
+    )
+    variants = (
+        "",
+        "+f1",
+        "+f2",
+        "+f3",
+        "+f4",
+        "+f5",
+        "+m1",
+        "+m2",
+        "+m3",
+        "+m4",
+        "+m5",
+        "+m6",
+        "+m7",
+    )
     parser.add_argument(
-        "language",
-        choices=(
-            "vi",
-            "vi-vn-x-central",
-            "vi-vn-x-south",
-            "en",
-            "en-us",
-            "en-gb-scotland",
-            "en-029",
-            "en-gb-x-gbclan",
-            "en-gb-x-gbcwmd",
-            "en-gb-x-rp",
-            "en-us-nyc",
-        ),
+        "language", choices=[lang + v for lang in languages for v in variants]
     )
     parser.add_argument("output", type=Path)
     parser.add_argument("--pitch", type=int, default=50, choices=range(101))

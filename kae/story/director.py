@@ -113,6 +113,37 @@ def performance(
                 if last - first < 2:
                     continue
                 cue.update(start=first, end=last, bend=bend)
+                if talking and plan.camera == "coverage" and last - first >= 12:
+                    occupied = {
+                        grip["part"]
+                        for grip in grips
+                        if grip["actor"] == who
+                        and grip["start"] <= last
+                        and grip["end"] >= first
+                    }
+                    side_order = "RL" if index % 2 == 0 else "LR"
+                    for side in side_order:
+                        arm = "arm" + side
+                        if arm in occupied or not all(
+                            part + side in ids for part in ("upper", "fore", "arm")
+                        ):
+                            continue
+                        palm = next(part for part in parts if part.id == arm)
+                        x, y, z = place.position
+                        if lead:
+                            x, y = xy[start - 1]
+                        a, b, c = palm.transform.position
+                        lift = 0.17 + 0.11 * max(0.0, MOODS[step.mood][4])
+                        cue.update(
+                            hand=side,
+                            target=[
+                                x
+                                + (a + (0.055 if side == "R" else -0.055)) * place.size,
+                                y + (b - 0.11) * place.size,
+                                z + (c + lift) * place.size,
+                            ],
+                        )
+                        break
                 expression = dict(
                     start=first, end=last, ease=min(5, (last - first) // 2)
                 )
@@ -127,6 +158,8 @@ def performance(
                     expression.update(gaze_x=max(-0.45, min(0.45, delta * 0.45)))
                 if tags & {"browL", "browR"}:
                     expression.update(brow=brow)
+                    if talking and plan.camera == "coverage":
+                        expression.update(frown=0.28 if step.mood == "concern" else 0.0)
             elif lead and kind == "walk_to":
                 a, b = xy[start - 1], xy[end - 1]
                 cue["turn"] = (

@@ -19,6 +19,7 @@ from .motion_math import route
 from .voice import record
 from .score import Score, mix
 from .director import MOODS, camera_track, performance
+from .coverage import coverage_track
 
 
 class Place(Data):
@@ -86,7 +87,20 @@ type Step = Annotated[
 ]
 
 
+class VoiceProfile(Data):
+    variant: Literal[
+        "f1", "f2", "f3", "f4", "f5", "m1", "m2", "m3", "m4", "m5", "m6", "m7"
+    ]
+    pitch_shift: int = Field(default=0, ge=-30, le=30)
+    pace: float = Field(default=1, ge=0.75, le=1.25)
+    pause: int = Field(default=0, ge=0, le=24)
+
+
 class Plan(Data):
+    cinema: bool = Field(default=False, exclude_if=lambda v: not v)
+    voices: dict[Name, VoiceProfile] = Field(
+        default_factory=dict, max_length=96, exclude_if=lambda v: not v
+    )
     studio: bool = False
     score: Score | None = None
     schema_version: Version
@@ -96,10 +110,12 @@ class Plan(Data):
     environment: list[Row] = Field(default_factory=list, max_length=12)
     actions: list[Step] = Field(min_length=1, max_length=32)
     radius: float = Field(default=0.37, gt=0, le=10)
-    camera: Literal["follow", "wide", "director"] = "follow"
+    camera: Literal["follow", "wide", "director", "coverage"] = "follow"
 
 
 def layout(plan: Plan, kit: Kit) -> dict[str, Place]:
+    if plan.cinema and not plan.studio:
+        raise ValueError("Cinema requires studio mode")
     objects = dict(plan.objects)
     for row in plan.environment:
         for i in range(row.count):
@@ -189,6 +205,8 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
         if obj.obstacle and k != lead:
             a, b = bounds(kit, obj)
             boxes.append((a[0], a[1], b[0], b[1]))
+    if plan.voices.keys() - places.keys():
+        raise ValueError("Unknown actor in voices")
     moves = dict(kit.actions)
     grips = []
     lines = []
@@ -297,9 +315,15 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
                     "A listener requires studio and a different actor with eyes"
                 )
             pitch, spread, ratio, _, smile = MOODS[step.mood]
+            profile = plan.voices.get(who)
+            voice = step.language
+            if profile:
+                voice += "+" + profile.variant
+                ratio *= profile.pace
+                pitch = max(0, min(100, pitch + profile.pitch_shift))
             rate, pcm, phones = record(
                 work / f"voice{index}.wav",
-                step.language,
+                voice,
                 step.text,
                 max(80, min(350, round(step.speed * ratio))),
                 step.pitch if step.pitch is not None else pitch,
@@ -337,7 +361,7 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
                         open_jaw=0.1,
                     )
                 )
-            duration += step.pause
+            duration += step.pause + (profile.pause if profile else 0)
             if who != lead:
                 target = interpolate(xy[-1], target, 0.73)
         elif isinstance(step, Look):
@@ -422,6 +446,8 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
         performance(plan, places, kit, objects, events, xy, grips, lines)
     if plan.camera == "director":
         camera = camera_track(plan, places, kit, xy, events)
+    if plan.camera == "coverage":
+        camera = coverage_track(plan, places, kit, xy, events, lines, bounds)
     if plan.camera == "wide":
         lo, hi = zip(*(bounds(kit, obj) for obj in places.values()))
         center = [(min(a) + max(b)) / 2 for a, b in zip(zip(*lo), zip(*hi))]
@@ -436,7 +462,7 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
     movie = dict(
         camera=camera[1],
         camera_keys=[
-            dict(frame=f, transition="smooth", **camera[f])
+            {"frame": f, "transition": "smooth", **camera[f]}
             for f in sorted(camera)
             if f > 1
         ],
@@ -469,12 +495,13 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
                         for a, b, gait in walks
                         for f in range(a + 4, b + 1, 6 if gait == "run" else 10)
                     ]
-                w.writeframes(mix(buf, rate, plan.score, lines, steps))
+                w.writeframes(mix(buf, rate, plan.score, lines, steps, events))
             else:
                 w.writeframes(buf)
         soundtrack = f"outputs/plans/{plan.id}/mix.wav"
     shot = dict(
         studio=plan.studio,
+        cinema=plan.cinema,
         id="main",
         frames=frames,
         objects=objects,

@@ -9,6 +9,8 @@ from ..scene.geometry import Data
 
 
 class Score(Data):
+    birds: float = Field(default=0, ge=0, le=1, exclude_if=lambda v: not v)
+    foley: float = Field(default=0, ge=0, le=1, exclude_if=lambda v: not v)
     music: float = Field(default=0.34, ge=0, le=1)
     steps: float = Field(default=0.6, ge=0, le=1)
     ambience: float = Field(default=0.3, ge=0, le=1)
@@ -16,7 +18,12 @@ class Score(Data):
 
 
 def mix(
-    buf: bytearray, rate: int, settings: Score, lines: list[dict], steps: list[int]
+    buf: bytearray,
+    rate: int,
+    settings: Score,
+    lines: list[dict],
+    steps: list[int],
+    events: list[dict] | None = None,
 ) -> bytes:
     pcm = array("h", buf)
     if sys.byteorder != "little":
@@ -50,6 +57,35 @@ def mix(
                     * min(1, t * 200)
                     * exp(-32 * t)
                     * (sin(tau * t * (139 - 230 * t)) + 0.31 * rng.uniform(-1, 1))
+                )
+    if settings.birds:
+        # A pair of rising whistles with a seeded interval between calls.
+        start = rate // 3
+        while start < len(bed):
+            for offset, hz in ((0, 1530), (rate // 5, 1890)):
+                for j in range(min(rate // 7, len(bed) - start - offset)):
+                    t = j / rate
+                    bed[start + offset + j] += (
+                        settings.birds
+                        * 1550
+                        * sin(7 * t * tau / 2) ** 2
+                        * sin(tau * t * (hz + 1750 * t))
+                    )
+            start += rng.randrange(3 * rate, 6 * rate)
+    if settings.foley:
+        for event in events or []:
+            hz = {"pick_up": 620, "give": 810, "drop": 195}.get(event["type"])
+            if not hz:
+                continue
+            start = ((event["start"] + event["end"]) // 2 - 1) * rate // 24
+            for j in range(min(rate // 5, len(bed) - start)):
+                t = j / rate
+                bed[start + j] += (
+                    settings.foley
+                    * 3700
+                    * min(1, t * 280)
+                    * exp(-26 * t)
+                    * (sin(tau * t * hz) + 0.27 * rng.uniform(-1, 1))
                 )
     wind = 0.0
     duck = 1.0

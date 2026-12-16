@@ -1,15 +1,171 @@
 """Verify preview provenance, decoded images and contact invariants."""
 
 from hashlib import sha256
-from math import dist
+from functools import lru_cache
+from itertools import combinations, product
+from math import dist, hypot
 from pathlib import Path
 import json
 
+from ..animation import Animation
 from ..backends.audio import _read_source
+from ..scene.geometry import Point, Transform, primitive
 from . import Story, Take
 from .compile import compile_take
 from .preview import _receipt
 from .quality import inspect_video
+
+
+_CORNERS = tuple(product((-0.5, 0.5), repeat=3))
+
+
+def _unit(v: Point) -> Point:
+    length = hypot(*v)
+    return tuple(x / length for x in v)
+
+
+def _cross(a: Point, b: Point) -> Point:
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def _dot(a: Point, b: Point) -> float:
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def _frustum(camera: dict) -> tuple[Point, tuple[Point, ...]]:
+    eye = tuple(camera["position"])
+    forward = _unit(tuple(b - a for a, b in zip(eye, camera["target"], strict=True)))
+    reference = (0.0, 0.0, 1.0) if abs(forward[2]) < 0.99999 else (0.0, 1.0, 0.0)
+    right = _unit(_cross(forward, reference))
+    up = _cross(right, forward)
+    width = 18 / camera["lens_mm"]
+    height = width * 9 / 16
+    sides = tuple(
+        tuple(v * extent + s * a for v, a in zip(forward, axis, strict=True))
+        for axis, extent in ((right, width), (up, height))
+        for s in (-1, 1)
+    )
+    return eye, (*sides, forward, tuple(-x for x in forward))
+
+
+@lru_cache(maxsize=3)
+def _mesh(kind: str) -> tuple[Point, ...]:
+    return tuple(primitive(kind)[0])
+
+
+def _studio_issues(
+    story: Story, shot: Take, rest: dict[str, Transform], clip: Animation
+) -> list[dict]:
+    characters = {}
+    for name, placement in shot.objects.items():
+        parts = story.assets[placement.asset].parts
+        if any("eye" in part.groups for part in parts):
+            characters[name] = parts
+    body_references = []
+    if shot.physics:
+        for body in shot.physics.bodies:
+            placement = shot.objects[body.actor]
+            part = story.assets[placement.asset].parts[0]
+            body_references.append((body, f"{body.actor}.{part.id}"))
+
+    findings = {}
+    for frame in range(1, shot.frames + 1):
+        pose = clip.sample(frame)
+        camera = shot.movie.camera_at(frame, shot.frames).get("camera")
+        eye, planes = _frustum(camera or shot.movie.camera.model_dump())
+
+        def projected(point: Point, plane: Point, origin: float = 0.0) -> float:
+            return (
+                _dot(tuple(x - y for x, y in zip(point, eye, strict=True)), plane)
+                + origin
+            )
+
+        def record(code: str, actors: tuple[str, ...], value: float = 0.0) -> None:
+            # Combine successive frames for the same defect into one issue.
+            entries = findings.setdefault((code, actors), [])
+            if not entries or entries[-1]["end_frame"] + 1 != frame:
+                entries.append(
+                    dict(
+                        code=code,
+                        actors=list(actors),
+                        start_frame=frame,
+                        end_frame=frame,
+                    )
+                )
+            issue = entries[-1]
+            issue["end_frame"] = frame
+            if value:
+                issue["metres"] = max(issue.get("metres", 0.0), value)
+
+        for actor, parts in characters.items():
+            corners = []
+            head = []
+            eyes = []
+            for part in parts:
+                key = f"{actor}.{part.id}"
+                t = pose.get(key, rest[key])
+                corners.extend(t.apply(point) for point in _CORNERS)
+                if "head" in part.groups or "eye" in part.groups:
+                    # Test the conservative box first. Only expand exact head
+                    # vertices if that box touches the top of the image.
+                    if any(projected(p, planes[2]) < -0.005 for p in corners[-8:]):
+                        head.extend(t.apply(point) for point in _mesh(part.primitive))
+                if "eye" in part.groups:
+                    eyes.append(tuple(t.position))
+            offsets = (0.0, 0.0, 0.0, 0.0, -0.01, 10000.0)
+            if any(
+                max(projected(point, plane, margin) for point in corners) < 0.0
+                for plane, margin in zip(planes, offsets, strict=True)
+            ):
+                record("actor_out_of_frame", (actor,))
+            elif (
+                any(
+                    all(
+                        projected(point, p, m) >= 0.0
+                        for p, m in zip(planes, offsets, strict=True)
+                    )
+                    for point in eyes
+                )
+                and head
+                and min(projected(point, planes[2]) for point in head) < -0.005
+            ):
+                record("head_cropped", (actor,))
+
+        for (a, a_ref), (b, b_ref) in combinations(body_references, 2):
+            a_pos, b_pos = pose.get(a_ref, rest[a_ref]), pose.get(b_ref, rest[b_ref])
+            # The first solid's displacement equals the dynamic proxy's
+            # displacement from the initial placement center.
+            ca = [
+                origin + x - y
+                for origin, x, y in zip(
+                    shot.objects[a.actor].position,
+                    a_pos.position,
+                    rest[a_ref].position,
+                    strict=True,
+                )
+            ]
+            cb = [
+                origin + x - y
+                for origin, x, y in zip(
+                    shot.objects[b.actor].position,
+                    b_pos.position,
+                    rest[b_ref].position,
+                    strict=True,
+                )
+            ]
+            penetration = a.radius + b.radius - dist(ca, cb)
+            if penetration > max(0.002, min(a.radius, b.radius) * 0.02):
+                record(
+                    "body_penetration", tuple(sorted((a.actor, b.actor))), penetration
+                )
+    return sorted(
+        (issue for intervals in findings.values() for issue in intervals),
+        key=lambda issue: (issue["start_frame"], issue["code"], issue["actors"]),
+    )
 
 
 def motion_issues(story: Story, shot: Take) -> list[dict]:
@@ -54,6 +210,8 @@ def motion_issues(story: Story, shot: Take) -> list[dict]:
                     if dist(anchor[:2], at(key, f)[:2]) > 0.001:
                         issues.append(dict(code="slide", part=key, frame=f))
                         break
+    if shot.studio:
+        issues.extend(_studio_issues(story, shot, rest, clip))
     return issues
 
 

@@ -17,6 +17,8 @@ from ..scene.geometry import Data, Vector, primitive
 from . import Kit, Story
 from .motion_math import route
 from .voice import record
+from .score import Score, mix
+from .director import MOODS, camera_track, performance
 
 
 class Place(Data):
@@ -37,6 +39,7 @@ class Beat(Data):
 
 
 class Walk(Beat):
+    gait: Literal["walk", "run"] = "walk"
     type: Literal["walk_to"]
     target: Name
     stop: float = Field(default=0.77, ge=0, le=100)
@@ -67,6 +70,9 @@ class Drop(Beat):
 
 
 class Say(Data):
+    mood: Literal["neutral", "joy", "gentle", "concern", "curious"] = "neutral"
+    pause: int = Field(default=0, ge=0, le=72)
+    pitch: int | None = Field(default=None, ge=0, le=100)
     type: Literal["say"]
     text: Text = Field(max_length=500)
     speaker: Name | None = None
@@ -80,6 +86,8 @@ type Step = Annotated[
 
 
 class Plan(Data):
+    studio: bool = False
+    score: Score | None = None
     schema_version: Version
     id: Name = Field(max_length=64)
     actor: Name
@@ -87,7 +95,7 @@ class Plan(Data):
     environment: list[Row] = Field(default_factory=list, max_length=12)
     actions: list[Step] = Field(min_length=1, max_length=32)
     radius: float = Field(default=0.37, gt=0, le=10)
-    camera: Literal["follow", "wide"] = "follow"
+    camera: Literal["follow", "wide", "director"] = "follow"
 
 
 def layout(plan: Plan, kit: Kit) -> dict[str, Place]:
@@ -132,7 +140,7 @@ def interpolate(a: list, b: list, u: float) -> list[float]:
     return [x + (y - x) * u for x, y in zip(a, b)]
 
 
-def travel(path: list, frames: int) -> list[list[float]]:
+def travel(path: list, frames: int, ease: bool = False) -> list[list[float]]:
     lengths = [dist(a, b) for a, b in zip(path, path[1:])]
     if not lengths or not sum(lengths):
         return [list(path[0])] * frames
@@ -144,7 +152,7 @@ def travel(path: list, frames: int) -> list[list[float]]:
     for i in range(frames - sum(counts)):
         counts[i] += 1
     return [
-        interpolate(a, b, i / n)
+        interpolate(a, b, (i / n) ** 2 * (3 - 2 * i / n) if ease else i / n)
         for a, b, n in zip(path, path[1:], counts)
         for i in range(1, n + 1)
     ]
@@ -261,21 +269,31 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
             )
             path = route(tuple(origin), tuple(stop), boxes, plan.radius)
             distance = sum(dist(a, b) for a, b in zip(path, path[1:]))
-            duration = step.frames or max(8, ceil(distance * 24 / step.speed) + 1)
+            duration = step.frames or max(
+                8,
+                ceil(distance * 24 / (step.speed * (1.44 if step.gait == "run" else 1)))
+                + 1,
+            )
             if start + duration - 1 > 480:
                 raise ValueError("Plan exceeds 480 frames")
             if start > 1:
                 xy.append(origin)
-            xy.extend(travel(path, duration - 1))
-            walks.append((start, len(xy)))
+            xy.extend(travel(path, duration - 1, plan.studio))
+            walks.append((start, len(xy), step.gait))
             target = xy[-1]
         elif isinstance(step, Say):
             who = step.speaker or lead
             parts(who)
             if not kit.assets[places[who].asset].mouth:
                 raise ValueError("Speech requires a mouth")
+            pitch, spread, ratio, _, smile = MOODS[step.mood]
             rate, pcm, phones = record(
-                work / f"voice{index}.wav", step.language, step.text, step.speed
+                work / f"voice{index}.wav",
+                step.language,
+                step.text,
+                max(80, min(350, round(step.speed * ratio))),
+                step.pitch if step.pitch is not None else pitch,
+                spread,
             )
             duration = max(4, ceil(len(pcm) * 12 / rate) + 2)
             audio.append((start, rate, pcm))
@@ -299,10 +317,11 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
                         start=start,
                         end=start + duration - 1,
                         ease=min(9, duration // 3),
-                        smile=0.55,
+                        smile=smile if step.mood != "neutral" else 0.55,
                         open_jaw=0.1,
                     )
                 )
+            duration += step.pause
             if who != lead:
                 target = interpolate(xy[-1], target, 0.73)
         elif isinstance(step, Look):
@@ -383,6 +402,10 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
         g["end"] = frames
     if walks:
         walk_tracks(actor, parts(lead), xy, walks, objects[lead], action, lead)
+    if plan.studio:
+        performance(plan, places, kit, objects, events, xy, grips)
+    if plan.camera == "director":
+        camera = camera_track(plan, places, kit, xy, events)
     if plan.camera == "wide":
         lo, hi = zip(*(bounds(kit, obj) for obj in places.values()))
         center = [(min(a) + max(b)) / 2 for a, b in zip(zip(*lo), zip(*hi))]
@@ -404,8 +427,8 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
         background=[0.79, 0.9, 0.96],
     )
     soundtrack = None
-    if audio:
-        rate = audio[0][1]
+    if audio or plan.score:
+        rate = audio[0][1] if audio else 22050
         buf = bytearray((frames * rate // 24) * 2)
         for first, hz, pcm in audio:
             if hz != rate:
@@ -414,9 +437,28 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
             buf[offset : offset + len(pcm)] = pcm
         with wave.open(str(work / "mix.wav"), "wb") as w:
             w.setparams((1, 2, rate, 0, "NONE", ""))
-            w.writeframes(buf)
+            if plan.score:
+                limbs = objects[lead].get("controls", {}).get("limbs", [])
+                steps = sorted(
+                    {
+                        b["frame"]
+                        for limb in limbs
+                        for a, b in zip(limb["goals"], limb["goals"][1:])
+                        if a["position"][2] > b["position"][2]
+                    }
+                )
+                if not limbs:
+                    steps = [
+                        f
+                        for a, b, gait in walks
+                        for f in range(a + 4, b + 1, 6 if gait == "run" else 10)
+                    ]
+                w.writeframes(mix(buf, rate, plan.score, lines, steps))
+            else:
+                w.writeframes(buf)
         soundtrack = f"outputs/plans/{plan.id}/mix.wav"
     shot = dict(
+        studio=plan.studio,
         id="main",
         frames=frames,
         objects=objects,
@@ -462,12 +504,12 @@ def walk_tracks(
     groups = {g for p in parts.values() for g in p.groups}
     if not {"legL", "legR"} <= groups:
         raise ValueError("Walking requires legL and legR")
-    for start, end in walks:
+    for start, end, gait in walks:
         play = dict(
-            action="kae-walk",
+            action="kae-" + gait,
             start=start,
             end=end,
-            repeat=max(1, round((end - start) / 20)),
+            repeat=max(1, round((end - start) / (14 if gait == "run" else 20))),
         )
         if chains:
             arms = sorted(groups & {"armL", "armR", "tail"})
@@ -492,9 +534,9 @@ def walk_tracks(
             ]
 
         goals = {1: goal(1)}
-        for start, end in walks:
+        for start, end, gait in walks:
             # Alternate swing and stance. Each stride finishes with both feet down.
-            n = max(2, 2 * round((end - start) / 18))
+            n = max(2, 2 * round((end - start) / (12 if gait == "run" else 18)))
             for j in range(index, n, 2):
                 a = start + round(j * (end - start) / n)
                 b = start + round((j + 1) * (end - start) / n)
@@ -504,7 +546,7 @@ def walk_tracks(
                 prev = goals[max(goals)]
                 goals[a] = prev
                 mid = interpolate(prev, dest, 0.5)
-                mid[2] += 0.12 * actor.size
+                mid[2] += (0.18 if gait == "run" else 0.12) * actor.size
                 if b - a > 1:
                     goals[(a + b) // 2] = mid
                 goals[b] = dest

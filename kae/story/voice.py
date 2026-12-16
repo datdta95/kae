@@ -8,7 +8,7 @@ import wave
 
 
 def record(
-    path: Path, language: str, text: str, speed: int
+    path: Path, language: str, text: str, speed: int, pitch: int = 50, spread: int = 50
 ) -> tuple[int, bytes, list[dict]]:
     try:
         result = subprocess.run(
@@ -20,6 +20,10 @@ def record(
                 str(path),
                 "--speed",
                 str(speed),
+                "--pitch",
+                str(pitch),
+                "--spread",
+                str(spread),
                 "--phonemes",
             ],
             input=text,

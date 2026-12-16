@@ -21,7 +21,9 @@ class Event(c.Structure):
     ]
 
 
-def synthesize(language: str, text: str, speed: int) -> tuple[int, bytes, list[dict]]:
+def synthesize(
+    language: str, text: str, speed: int, pitch: int = 50, spread: int = 50
+) -> tuple[int, bytes, list[dict]]:
     phones = []
     lib = c.CDLL("libespeak-ng.so.1")
     # AUDIO_OUTPUT_SYNCHRONOUS forwards signed 16-bit samples to the callback.
@@ -45,7 +47,10 @@ def synthesize(language: str, text: str, speed: int) -> tuple[int, bytes, list[d
         return 0
 
     lib.espeak_SetSynthCallback(collect)
-    if lib.espeak_SetParameter(1, speed, 0):
+    if any(
+        lib.espeak_SetParameter(k, v, 0)
+        for k, v in ((1, speed), (3, pitch), (4, spread))
+    ):
         raise RuntimeError("Cannot set speech rate")
     data = text.encode("utf-8")
     # Plain UTF-8, with markup disabled.
@@ -76,6 +81,8 @@ def main() -> None:
         ),
     )
     parser.add_argument("output", type=Path)
+    parser.add_argument("--pitch", type=int, default=50, choices=range(101))
+    parser.add_argument("--spread", type=int, default=50, choices=range(101))
     parser.add_argument("--speed", type=int, default=162)
     parser.add_argument(
         "--phonemes", action="store_true", help="Write timed phonemes to stdout as JSON"
@@ -85,7 +92,9 @@ def main() -> None:
     if not text or len(text) > 500 or "\0" in text or not 80 <= args.speed <= 350:
         parser.error("Expected 1–500 characters and 80–350 words per minute")
     try:
-        rate, pcm, phones = synthesize(args.language, text, args.speed)
+        rate, pcm, phones = synthesize(
+            args.language, text, args.speed, args.pitch, args.spread
+        )
         with args.output.open("xb") as out, wave.open(out, "wb") as wav:
             wav.setparams((1, 2, rate, 0, "NONE", ""))
             wav.writeframes(pcm)

@@ -18,3 +18,7 @@ Trên đoạn hai shot ngắn, phối một câu thoại, Foley lúc chạm bàn
 ## Vận hành KAE
 
 Chạy `kae capabilities --json` từ gốc workspace, đối chiếu schema của bản cài và dùng `kae project info PROJECT --json` để ghi nhận ID và revision. Soạn JSON nháp riêng, gọi CLI để thao tác dự án và kiểm tra bằng `kae project validate PROJECT --json` trước bàn giao. Duyệt bằng ảnh hoặc đoạn thử ngắn trong workspace thử nghiệm. Nếu thiếu lệnh, giữ bản nháp và ghi rõ bước bị chặn. Giữ AI và ML ngoài sản phẩm và pipeline KAE. Xem hợp đồng CLI `docs/interfaces/tool-contract.md` và quy trình sản xuất `docs/production/production-workflow.md`.
+
+## Dựng thử Studio
+
+Giữ seed cố định khi so sánh score. Chỉnh music, steps và ambience riêng trong khoảng 0 đến 1. Nghe tiếng bước lúc đổi tốc độ và mức nhạc dưới câu nói nhỏ nhất. Xem docs/engine/studio.md.

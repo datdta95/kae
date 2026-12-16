@@ -34,3 +34,7 @@ Nếu schema Story có controls.looks, dùng tên vai đối diện hoặc đi�
 ## Phối hợp chuyển động và tương tác
 
 Khai báo expressions với start, end và ease theo nhịp ý định. Dùng gaze_x, gaze_z cho đồng tử, brow và frown cho mày, smile cho má và miệng, open_jaw cho hàm. Kiểm tra khi kết hợp với looks và khẩu hình. Để nhận vật, nhìn vào điểm tiếp xúc trước, giữ tay ổn định, sau đó hướng mắt về người trao. Duyệt examples/exchange.json.
+
+## Dựng thử Studio
+
+Đặt mood và pause theo ý định từng lượt nói. Xem phản ứng của người nghe cả khi tắt tiếng. Kiểm tra chớp mắt, hướng đầu và thời điểm bàn tay rời đạo cụ. Xem docs/engine/studio.md.

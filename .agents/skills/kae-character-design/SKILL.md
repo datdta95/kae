@@ -55,3 +55,7 @@ Gắn đúng nhóm armL, armR, legL, legR, tail cho nhịp thân. Đánh dấu n
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Để planner tự dùng IK, chuẩn bị hip, thighL/R, shinL/R, shoeL/R và nhóm legL/R. Đánh dấu nhóm armL hoặc armR cho từng tay, thêm fingerL hoặc fingerR vào đốt ngón tương ứng để gập khi cầm. Với character skin có thể khai báo soft từ ID mesh tới một xương kề. Kiểm tra thật trên GLB vì Story vẫn dùng khối cứng.
+
+## Dựng thử Studio
+
+Dùng character create với Cast từ examples/cast.json. Kiểm tra dáng tai, tỷ lệ đầu, mắt và trang phục ở kích thước nhỏ. Xem lại cụm tóc khi quay đầu và thử character skin trên kit mới. Xem docs/engine/studio.md.

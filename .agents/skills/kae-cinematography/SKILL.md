@@ -26,3 +26,7 @@ Giữ gần bằng nhau kích thước nhân vật trong hai khung, đổi tiêu
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Chọn camera follow để theo vai chính trong Plan, wide khi cần xem bố trí. Kiểm tra cỡ cảnh, đường nhìn và vai phụ ở mép hình. Khi cần chuyển cảnh cụ thể, chỉnh camera_keys trong bản sao Story với ID mới. Giữ tệp Plan nguồn.
+
+## Dựng thử Studio
+
+Thử camera bằng director trong Plan. Duyệt đường nhìn và hướng chuyển động hai phía của từng điểm cắt. Khi máy tiến gần, kiểm tra đỉnh đầu và tay đang trao vật. Xem docs/engine/studio.md.

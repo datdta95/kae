@@ -26,3 +26,7 @@ OpenGL preview dùng đèn cố định và màu vật liệu. Dùng để kiể
 ## Phối hợp chuyển động và tương tác
 
 Xem trước OpenGL sử dụng màu, roughness và metallic của vật liệu. Đặt hai mẫu cùng màu cạnh nhau để kiểm tra độ bóng khi đổi góc camera. Ánh sáng xem trước là xấp xỉ cố định. Duyệt riêng cấu hình ánh sáng Blender cho bản cần bàn giao.
+
+## Dựng thử Studio
+
+Bật studio để thử GGX và bóng tiếp xúc. So sánh cùng góc máy trên áo vải và kim loại. Duyệt viền tai, vùng mắt và bóng trên mặt phẳng Z bằng 0. Xem docs/engine/studio.md.

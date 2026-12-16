@@ -177,3 +177,7 @@ Xem [phối hợp chuyển động](../engine/acting-layers.md) cho floor, terra
 
 - `kae story plan --asset KIT --json` nhận Plan qua stdin và ghi Story vào outputs/plans/ID. Kết quả có path, shot, frames, soundtrack và events.
 - `kae story review --clip SHOT --width 1920 --json` nhận Story đầy đủ qua stdin. Đọc data.passed và data.issues. Xem [Planner](../engine/planner.md) về các ngưỡng và giới hạn.
+
+## Tạo dàn vai
+
+Xem schema bằng `kae schema show cast --json`. Lệnh `kae character create --asset workshop --json <cast.json` đọc kit đã đăng ký và tạo `outputs/kits/<id>.json`. Đăng ký kết quả bằng `kae library add kit --json` qua stdin trước khi dùng cho Plan. Xem [quy trình Studio](../engine/studio.md).

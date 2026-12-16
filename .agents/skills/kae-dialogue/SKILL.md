@@ -41,3 +41,7 @@ Giữ bản gốc, tạo bản thử ngắn nếu được giao. So A/B cùng ng
 Thử bài tập [Paul Schrader tại BAFTA](https://www.bafta.org/media-centre/press-releases/bafta-screenwriters-lecture-series-paul-schrader/). Đọc từ câu cuối lên đầu, để câu đáp xuất hiện trước câu hỏi. Đánh dấu nơi người nghe chỉ lặp thông tin hoặc trả lời quá dễ đoán. Trở về thứ tự thật và thử thay một lượt bằng ánh mắt, ngập ngừng hoặc hành động làm thay đổi lời kế tiếp.
 
 Ví dụ khi Píp vừa nhận ra tiếng mẹ, thử cho Thỏ dừng giữa câu vì thấy Píp vểnh tai. Chừa chỗ nghe tiếng chim rồi mới để Píp reo. Kiểm tra tín hiệu này có trong truyện. So hai bản cùng giọng và cùng âm lượng, chỉ đổi một yếu tố. Hỏi người nghe ai vừa phát hiện điều gì, vì sao câu sau bật ra. Giữ câu đơn giản nếu trẻ cần nó để theo kịp.
+
+## Dựng thử Studio
+
+Thử các mood neutral, joy, gentle, concern và curious cho từng lượt say. Dùng pause để dành thời gian cho phản ứng. Nghe liền hai lượt và bỏ khoảng nghỉ thừa nếu đối đáp giống đọc từng dòng. Xem docs/engine/studio.md.

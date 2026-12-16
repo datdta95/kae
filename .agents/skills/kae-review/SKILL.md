@@ -44,3 +44,7 @@ Với controls, duyệt cả khung ngay trước và sau tiếp xúc, đầu g�
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Chạy story review cùng clip, width và bản Story đã dùng cho preview. Đọc data.passed và data.issues dù ok là true. Kiểm tra freeze, white, black, slide, foot_target, kích thước và FPS. Đối chiếu đoạn giữ hình có chủ ý, phát hiện nhầm và các chuyển động nhỏ bằng mắt. Không tự phê duyệt chất lượng giọng hay bản quyền dựa vào báo cáo.
+
+## Dựng thử Studio
+
+Trong shot studio, đọc actor_out_of_frame, head_cropped và body_penetration theo khoảng khung. So với ý đồ cận cảnh, kiểm tra che khuất và tiếp xúc bằng mắt. Dùng benchmark ba cảnh khi cần kiểm tra khả năng tái lập. Xem docs/engine/studio.md.

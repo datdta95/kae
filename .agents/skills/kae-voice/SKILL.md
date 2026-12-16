@@ -24,3 +24,7 @@ Agent có thể chuẩn bị bản thu hoặc WAV từ công cụ ngoài đượ
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Với Plan, dùng say có speaker, language và speed. eSpeak NG cục bộ phát giọng thử và trả âm vị cùng lúc. Không dùng track này để duyệt cuối khi chưa nghe. Kiểm tra mốc khép môi và tên người nói trong SRT. Khi dùng bản thu mới, cập nhật cả mốc âm vị và thời lượng thay vì chỉ thay tệp WAV.
+
+## Dựng thử Studio
+
+Dùng eSpeak NG để ráp thử. Giữ pitch từ 0 đến 100, pause từ 0 đến 72 khung. So sánh cùng câu với hai mood. Nghe lại trọng âm và tên riêng trước khi duyệt WAV. Xem docs/engine/studio.md.

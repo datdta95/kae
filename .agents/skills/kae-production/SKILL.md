@@ -58,3 +58,7 @@ Tra `kae schema show story --json` trước khi dùng floor, terrain, grips, exp
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Đọc docs/engine/planner.md và kiểm tra schema plan. Nếu có story plan, dùng examples/errand.json làm mẫu, đăng ký kit workshop mới trong workspace riêng. Agent chọn mục tiêu và thứ tự, KAE tính đường và mốc. Dùng path trong kết quả để preview, review và stage Story. Lưu cả events.json và mix.wav. Mỗi lượt tối đa 480 khung. Không ghi đè kết quả.
+
+## Dựng thử Studio
+
+Trong workspace thử riêng, đăng ký kit nguồn, tạo Cast, đăng ký kit mới rồi chạy story plan, preview và review cùng clip và width. Chỉ chuyển sang stage sau khi xem lại cảnh. Giữ JSON, WAV, SRT và báo cáo theo cùng phiên bản. Xem docs/engine/studio.md.

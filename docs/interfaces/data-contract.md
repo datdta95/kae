@@ -42,3 +42,7 @@ Xem [phối hợp chuyển động](../engine/acting-layers.md) cho floor, terra
 ## Plan v1
 
 Tra `kae schema show plan --json` và [định nghĩa hành động](../engine/planner.md). Plan xuất Story v1 với grip tùy chọn drop_floor theo cao độ tâm đạo cụ và bounce từ 0 đến 1. Asset có thể khai báo soft cho GLB hai trọng số. Các trường mới mặc định không xuất trên dữ liệu cũ.
+
+## Studio
+
+[Cast](../../examples/cast.json) khai báo các biến thể của kit. [Plan](../../examples/studio.json) hỗ trợ `studio`, `camera`, `score`, dáng đi và ngữ điệu. Trong Story, vai có thể dùng `gestures` và shot có thể khai báo [physics](../../examples/studio-impact.json). Xem [giới hạn và cách duyệt](../engine/studio.md).

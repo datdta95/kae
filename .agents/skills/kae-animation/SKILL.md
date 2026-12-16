@@ -42,3 +42,7 @@ Với sân khấu tĩnh có một khối hộp, dùng floor trỏ tới tên vai
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Khi dùng walk_to, chừa khoảng stop tính từ tâm và radius theo bề rộng của vai đang cầm đồ. Đọc path từ events.json, duyệt góc rẽ, độ dài bước, hướng thân và trượt chân. Với drop, kiểm tra cao độ sàn và hệ số restitution. Vật rơi thẳng, không tự va chạm mọi đồ trong cảnh. Xem docs/engine/planner.md.
+
+## Dựng thử Studio
+
+Thử walk_to.gait bằng walk hoặc run với studio bật. Duyệt khung đặt chân, lúc đổi hướng và lúc nghiêng thân. Kiểm tra tầm với của tay trước khi chỉnh gestures. Chỉ dùng physics cho cầu và sàn phẳng. Xem docs/engine/studio.md.

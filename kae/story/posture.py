@@ -93,14 +93,23 @@ def adjust(
             p.gravity,
             p.floor,
         )
-    if not physical and not any(o.gestures for o in shot.objects.values()):
+    if (
+        not physical
+        and not shot.cinema
+        and not any(o.gestures for o in shot.objects.values())
+    ):
         return
     base = {s.id: s for s in solids}
     motion = {t.object_id: t for t in tracks}
     for actor, obj in shot.objects.items():
-        if not obj.gestures and actor not in physical:
-            continue
         parts = {p.id: p for p in assets[obj.asset].parts}
+        use_arm_ik = obj.gestures or (
+            shot.cinema
+            and "hip" in parts
+            and any("armChain" in p.groups for p in parts.values())
+        )
+        if not use_arm_ik and actor not in physical:
+            continue
         keys = {k: [] for k in parts}
         for f in range(start, start + count):
             pose = {}
@@ -109,7 +118,7 @@ def adjust(
                 t = (
                     motion[id]._sample(f - start + 1)
                     if id in motion
-                    else base[id].transform.model_copy(deep=True)
+                    else base[id].transform.snapshot()
                 )
                 if actor in physical:
                     t.position = [
@@ -119,7 +128,7 @@ def adjust(
                         )
                     ]
                 pose[k] = t
-            if obj.gestures:
+            if use_arm_ik:
                 cue = next((g for g in obj.gestures if g.start <= f <= g.end), None)
                 w = cue.gain(f) if cue else 0.0
                 hip = pose["hip"].position.copy()
@@ -156,7 +165,7 @@ def adjust(
                     old = palm.position
                     target = cue.target if cue and cue.hand == side else old
                     goal = tuple(a + w * (b - a) for a, b in zip(old, target))
-                    root = pose["hip"].model_copy(deep=True)
+                    root = pose["hip"].snapshot()
                     root.scale = [obj.size] * 3
                     shoulder = root.apply((d * 0.335, 0.0, 0.18))
                     pole = root.apply((d * 0.9, 0.32, -0.35))
@@ -176,7 +185,7 @@ def adjust(
                 keys[k].append(
                     Keyframe(
                         frame=f - start + 1,
-                        transform=Transform.model_validate(t.model_dump()),
+                        transform=t.snapshot(),
                     )
                 )
         for k, values in keys.items():

@@ -74,10 +74,10 @@ class Track(Data):
         keys = self.keyframes
         after = bisect_right(keys, frame, key=lambda key: key.frame)
         if after == 0:
-            return keys[0].transform.model_copy(deep=True)
+            return keys[0].transform.snapshot()
         left = keys[after - 1]
         if after == len(keys) or frame == left.frame:
-            return left.transform.model_copy(deep=True)
+            return left.transform.snapshot()
         right = keys[after]
         weight = left._weight((frame - left.frame) / (right.frame - left.frame))
         a, b = left.transform, right.transform

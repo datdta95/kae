@@ -26,6 +26,12 @@ class Transform(Data):
     rotation_deg: Vector = Field(default_factory=lambda: [0.0, 0.0, 0.0])
     scale: Scale = Field(default_factory=lambda: [1.0, 1.0, 1.0])
 
+    def snapshot(self) -> "Transform":
+        """Copy and validate all three vectors without recursive model traversal."""
+        return Transform(
+            position=self.position, rotation_deg=self.rotation_deg, scale=self.scale
+        )
+
     def apply(self, point: Point) -> Point:
         x, y, z = (p * s for p, s in zip(point, self.scale, strict=True))
         rx, ry, rz = map(radians, self.rotation_deg)

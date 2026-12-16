@@ -73,6 +73,15 @@ def attach(
         ids = [f"{name}.{p.id}" for p in assets[obj.asset].parts]
         keys = {k: [] for k in ids}
         grips = sorted((g for g in shot.grips if g.prop == name), key=lambda g: g.start)
+        approaches = [g.approach for g in grips]
+        if shot.cinema:
+            for i, (previous, current) in enumerate(zip(grips, grips[1:]), start=1):
+                if (
+                    current.approach == 0
+                    and previous.end + 1 == current.start
+                    and (previous.actor, previous.part) != (current.actor, current.part)
+                ):
+                    approaches[i] = min(6, current.end - current.start)
 
         def hand(g: Grip, f: int) -> list[float]:
             t = at(f"{g.actor}.{g.part}", f).model_copy(deep=True)
@@ -89,19 +98,22 @@ def attach(
                 )
             return center
 
+        grip_index = -1
         for f in range(start, start + count):
-            active = [g for g in grips if g.start <= f]
+            while grip_index + 1 < len(grips) and grips[grip_index + 1].start <= f:
+                grip_index += 1
             center = obj.position
-            if active:
-                g = active[-1]
+            if grip_index >= 0:
+                g = grips[grip_index]
                 center = grip_center(g, f)
-                if f < g.start + g.approach:
+                approach = approaches[grip_index]
+                if f < g.start + approach:
                     previous = (
-                        grip_center(active[-2], g.start)
-                        if len(active) > 1
+                        grip_center(grips[grip_index - 1], g.start)
+                        if grip_index > 0
                         else obj.position
                     )
-                    w = smootherstep((f - g.start) / g.approach)
+                    w = smootherstep((f - g.start) / approach)
                     center = [x + (y - x) * w for x, y in zip(previous, center)]
             for id in ids:
                 t = at(id, f).model_copy(deep=True)
@@ -111,7 +123,7 @@ def attach(
                 keys[id].append(
                     Keyframe(
                         frame=f - start + 1,
-                        transform=Transform.model_validate(t.model_dump()),
+                        transform=t.snapshot(),
                     )
                 )
         for k, values in keys.items():

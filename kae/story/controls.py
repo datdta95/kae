@@ -257,7 +257,7 @@ def bake(
         key = f"{actor}.{part}"
         if key in motion:
             return motion[key]._sample(f - start + 1)
-        return base[key].transform.model_copy(deep=True)
+        return base[key].transform.snapshot()
 
     if terrain:
         for actor, obj in shot.objects.items():
@@ -277,7 +277,7 @@ def bake(
                     values.append(
                         Keyframe(
                             frame=i + 1,
-                            transform=Transform.model_validate(t.model_dump()),
+                            transform=t.snapshot(),
                         )
                     )
                 base[k].transform = values[0].transform
@@ -399,7 +399,7 @@ def bake(
                 keys[k].append(
                     Keyframe(
                         frame=f - start + 1,
-                        transform=Transform.model_validate(t.model_dump()),
+                        transform=t.snapshot(),
                     )
                 )
         for k, values in keys.items():

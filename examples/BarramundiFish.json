@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "barramundifish",
+  "name": "BarramundiFish",
+  "file": "examples/BarramundiFish.glb",
+  "category": "prop",
+  "author": "Microsoft",
+  "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/BarramundiFish/README.md",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sha256": "ecc3bafb6b00f2c8b810863c388e3768a7b7ea0d0335e8cb8c574c266e571f4a"
+}

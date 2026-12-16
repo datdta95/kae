@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "lantern",
+  "name": "Lantern",
+  "file": "examples/Lantern.glb",
+  "category": "prop",
+  "author": "Microsoft",
+  "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/Lantern/README.md",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1"
+}

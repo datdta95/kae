@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "apple-errand",
+  "actor": "pip",
+  "objects": {
+    "pip": {"asset":"walker","position":[-3.1,0,0]},
+    "mia": {"asset":"scout","position":[0.76,-0.24,0]},
+    "table": {"asset":"table","position":[0,0.25,0],"obstacle":true},
+    "apple": {"asset":"apple","position":[-0.3,0.02,0.92]},
+    "rock": {"asset":"stone","position":[-2.05,0.22,0],"obstacle":true},
+    "ground": {"asset":"lawn","position":[-1,0,0]}
+  },
+  "environment": [
+    {"prefix":"pine","asset":"tree","position":[-4,2,0],"count":5,"step":[1.7,0,0],"size":1.28},
+    {"prefix":"bloom","asset":"flower","position":[-3.8,1.05,0],"count":8,"step":[0.78,0,0]}
+  ],
+  "actions": [
+    {"type":"walk_to","target":"table","stop":1.02},
+    {"type":"pick_up","target":"apple"},
+    {"type":"look_at","target":"mia","frames":18},
+    {"type":"say","language":"en-us","text":"Here, Mia. An apple for you!"},
+    {"type":"give","object":"apple","to":"mia"},
+    {"type":"say","speaker":"mia","language":"vi","text":"Cảm ơn bạn nhé!"}
+  ]
+}

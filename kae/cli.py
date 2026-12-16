@@ -8,6 +8,7 @@ from pathlib import Path
 from . import __version__
 from .delivery import Film
 from .story import Story, Kit, Script
+from .story.plan import Plan
 from .story.stage import stage, render_film
 from .production import Episode, dispatch
 from .core.config import ConfigError, EngineConfig, load_config
@@ -61,6 +62,7 @@ ACTIONS = (
 )
 SCHEMAS = {
     "story": Story,
+    "plan": Plan,
     "kit": Kit,
     "script": Script,
     "direction": Direction,
@@ -101,6 +103,8 @@ PRODUCTION = (
 )
 COMMANDS = [
     *PRODUCTION,
+    "story plan",
+    "story review",
     "story stage",
     "story preview",
     "character build",
@@ -151,7 +155,7 @@ def parse(args: list[str]) -> argparse.Namespace:
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument(
         "command",
-        help="capabilities | story stage/preview/assemble | character build/rig/skin/presets | direction compile | workspace init | config validate | schema show/validate | library import/add/list/info/search | audio | project | episode | queue | film",
+        help="capabilities | story plan/review/stage/preview/assemble | character build/rig/skin/presets | direction compile | workspace init | config validate | schema show/validate | library import/add/list/info/search | audio | project | episode | queue | film",
     )
     parser.add_argument(
         "action", nargs="?", help="init | show | " + " | ".join(ACTIONS)
@@ -250,11 +254,12 @@ def execute(args: argparse.Namespace, root: Path) -> dict:
         (command, action) != ("queue", "run") or args.cache_mib < 1
     ):
         raise Usage("Use positive --cache-mib with queue run")
+    is_review = (command, action) == ("story", "review")
     is_preview = (command, action) == ("story", "preview")
     is_assembly = (command, action) == ("story", "assemble")
     is_stage = (command, action) == ("story", "stage") or is_preview or is_assembly
     build = (command, action) == ("character", "build")
-    if args.width is not None and not is_preview:
+    if args.width is not None and not (is_preview or is_review):
         raise Usage("--width requires story preview")
     skin = (command, action) == ("character", "skin")
     presets = (command, action) == ("character", "presets")
@@ -272,6 +277,7 @@ def execute(args: argparse.Namespace, root: Path) -> dict:
         raise Usage("--id and --revision require a project write command")
     if (
         not is_stage
+        and not is_review
         and (args.clip is not None or args.frame is not None)
         and not (command == "project" and action in ("sample", "preview", "movie"))
     ):
@@ -301,6 +307,7 @@ def execute(args: argparse.Namespace, root: Path) -> dict:
         raise Usage("Filters require library search")
     needs_asset = (command, action) in {
         ("character", "build"),
+        ("story", "plan"),
         ("library", "info"),
         ("audio", "preview"),
         ("project", "use-character"),
@@ -312,8 +319,30 @@ def execute(args: argparse.Namespace, root: Path) -> dict:
         raise Usage("--prune-completed applies to film render")
     if needs_asset != (args.asset is not None) or args.asset == "":
         raise Usage(
-            "--asset ID applies to character build/skin/presets, story stage/preview/assemble, library info, audio preview and project use-character/use-scene"
+            "--asset ID applies to character build/skin/presets, story plan/review/stage/preview/assemble, library info, audio preview and project use-character/use-scene"
         )
+    if (command, action) == ("story", "plan"):
+        from .story.plan import publish
+
+        if name:
+            raise Usage("story plan --asset KIT")
+        plan = validate(Plan, read_object(), "stdin")
+        try:
+            return publish(root, plan, Library(root, "kit").get(args.asset))
+        except (Conflict, Invalid):
+            raise
+        except ValueError as exc:
+            raise Invalid(str(exc), "plan") from exc
+    if is_review:
+        from .story.review import review
+
+        if name or not args.clip or args.frame is not None:
+            raise Usage("story review --clip SHOT [--width W]")
+        story = validate(Story, read_object(), "stdin")
+        try:
+            return review(root, story, args.clip, args.width or 1280)
+        except ValueError as exc:
+            raise Invalid(str(exc), "review") from exc
     if (command, action) == ("character", "rig"):
         from .backends.blender.rigify import export_rig
 

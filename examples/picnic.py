@@ -241,14 +241,91 @@ def plans(lang: str) -> list[dict]:
     return result
 
 
-def write(folder: Path) -> None:
+def orchard(kit: dict, cast: dict, editions: list[dict]) -> None:
+    """Dress the same cast, set and script for the cinematic comparison."""
+    cast["cast"][0].update(accessory="scarf", fur=5, hair=5)
+    cast["cast"][1].update(accessory="overalls", fur=4, hair=3)
+
+    def shape(name: str, mat: str, pos: list, scale: list, group: str) -> dict:
+        return dict(
+            kind="solid",
+            id=name,
+            primitive="sphere",
+            material_id=mat,
+            groups=[group],
+            transform=dict(position=pos, scale=scale),
+        )
+
+    assets = kit["assets"]
+    for role in ["tree", "flower"]:
+        for part in assets[role]["parts"][1:]:
+            part["groups"].append("breeze")
+    assets["cumulus"] = dict(
+        parts=[
+            shape(f"puff{i}", "white", [i * 0.75, 0, 0], [1.9, 0.85, h], "cloud")
+            for i, h in enumerate((0.54, 1.18, 0.73))
+        ]
+    )
+    assets["reed"] = dict(
+        parts=[
+            shape(
+                f"blade{i}",
+                "sage",
+                [(i - 1) * 0.071, 0, h / 2],
+                [0.064, 0.047, h],
+                "breeze",
+            )
+            for i, h in enumerate((0.15, 0.26, 0.2))
+        ]
+    )
+    assets["brook"] = dict(
+        parts=[shape("water", "mint", [0, 0, 0], [15, 1.86, 0.047], "pool")]
+    )
+    assets["glimmer"] = dict(
+        parts=[shape("glint", "cream", [0, 0, 0], [0.43, 0.082, 0.012], "ripple")]
+    )
+    for item in editions:
+        item.update(
+            cinema=True,
+            camera="coverage",
+            voices=dict(
+                Pip=dict(variant="f3", pitch_shift=5, pace=1.025),
+                Mia=dict(variant="m3", pitch_shift=-4, pace=1.015),
+            ),
+        )
+        item["score"].update(birds=0.24, foley=0.45)
+        for line in item["actions"]:
+            if line["type"] == "say":
+                del line["pitch"]
+        item["objects"]["water"] = dict(asset="brook", position=[0, 3.25, 0])
+        for prefix, asset, count, position, step in [
+            ("sky", "cumulus", 3, [-6, 8, 3.31], [4.2, 0, 0.36]),
+            ("sparkle", "glimmer", 9, [-3.9, 2.72, 0.025], [0.85, 0.11, 0]),
+            ("grass", "reed", 12, [-3.4, 0.82, 0], [0.53, 0.03, 0]),
+        ]:
+            item["environment"].append(
+                dict(
+                    prefix=prefix,
+                    asset=asset,
+                    count=count,
+                    position=position,
+                    step=step,
+                )
+            )
+
+
+def write(folder: Path, cinematic: bool = False) -> None:
     cast = json.loads(Path(__file__).with_name("cast.json").read_text())
     cast["cast"] = cast["cast"][:2]
     for role in cast["cast"]:
         role.update(face="animal", fur=2, hair=3, fabric="cloth")
     cast["cast"][0].update(coat=[1, 0.92, 0.8], outfit=[0.12, 0.65, 0.69])
     cast["cast"][1].update(outfit=[0.96, 0.44, 0.18])
-    for item in [garden(), cast, *plans("en"), *plans("vi")]:
+    kit = garden()
+    editions = plans("en") + plans("vi")
+    if cinematic:
+        orchard(kit, cast, editions)
+    for item in [kit, cast, *editions]:
         with (folder / (item["id"] + ".json")).open("x") as out:
             json.dump(item, out, ensure_ascii=False, indent=2)
 
@@ -268,7 +345,12 @@ def finale(story: dict) -> dict:
                 cue.update(
                     hand=side, target=[-0.14 if who == "Pip" else 0.14, -0.35, 1.14]
                 )
-            if who == "Pip" and give < cue["start"] and cue.get("hand"):
+            if (
+                who == "Pip"
+                and give < cue["start"]
+                and cue.get("hand")
+                and cue.get("lower")
+            ):
                 cue["target"][0] = -0.38
             if who == "Pip" and 36 < cue["start"] < give:
                 cue.update(hand="R", target=[-0.23, -0.38, 1.19])
@@ -287,10 +369,32 @@ def finale(story: dict) -> dict:
     return story
 
 
+def angle(story: dict) -> dict:
+    """Frame Mia's idea across Pip's shoulder, then cut back to both friends."""
+    shot = story["shots"][0]
+    start = shot["dialogue"][2]["start"]
+    end = shot["dialogue"][3]["start"]
+    for look in shot["objects"]["Mia"]["controls"]["looks"]:
+        if look["start"] == start:
+            look["yaw"] = 62
+    for key in shot["movie"]["camera_keys"]:
+        if start <= key["frame"] < end:
+            distance = 6.35 - 0.24 * (key["frame"] - start) / (end - start)
+            key.update(
+                position=[0.21 - distance * 0.74, -distance * 0.673, 1.995],
+                target=[0.21, 0, 1.73],
+                lens_mm=43,
+            )
+    story["id"] += "-angle"
+    return story
+
+
 if __name__ == "__main__":
     import sys
 
-    if sys.argv[1] == "toast":
+    if sys.argv[1] == "angle":
+        json.dump(angle(json.load(sys.stdin)), sys.stdout, ensure_ascii=False)
+    elif sys.argv[1] == "toast":
         json.dump(finale(json.load(sys.stdin)), sys.stdout, ensure_ascii=False)
     else:
-        write(Path(sys.argv[1]))
+        write(Path(sys.argv[1]), "--cinema" in sys.argv[2:])

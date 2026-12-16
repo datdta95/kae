@@ -34,7 +34,7 @@ uniform bool studio;
 uniform bool cinema, depth_pass;
 uniform mat4 sun;
 uniform sampler2D shadow_map;
-uniform vec3 focus;
+uniform vec3 focus, tint;
 float visibility(vec3 n,vec3 key){
  vec3 p=(sun*vec4(world_position,1.)).xyz*.5+.5;
  if(any(lessThan(p,vec3(.002))) || any(greaterThan(p,vec3(.998)))) return 1.;
@@ -100,6 +100,7 @@ void main(){
      float behind=dot(world_position-focus,axis);
      float haze=smoothstep(.9,9.,behind);
      result.rgb=mix(result.rgb*vec3(1.035,1.01,.995),vec3(.78,.91,.99),haze*.57);
+     result.rgb*=tint;
      result.a=smoothstep(.84,4.5,behind);
    }
    return;
@@ -250,6 +251,7 @@ class Renderer:
         background: list[float],
         studio: bool = False,
         cinema: bool = False,
+        daylight: str = "day",
     ) -> bytes:
         encoded = {
             kind: (len(rows), self.np.asarray(rows, dtype="f4").tobytes())
@@ -267,6 +269,7 @@ class Renderer:
             tuple(background),
             studio,
             cinema,
+            daylight,
         )
         if self._frame is not None and frame_key == self._frame_key:
             return self._frame
@@ -289,6 +292,12 @@ class Renderer:
             if self._uploaded.get(kind) != data:
                 self.instances[kind].write(data)
                 self._uploaded[kind] = data
+        self.program["tint"].value = {
+            "day": (1, 1, 1),
+            "sunset": (1.08, 0.81, 0.66),
+            "night": (0.47, 0.56, 0.82),
+            "overcast": (0.79, 0.86, 0.98),
+        }[daylight]
         self.program["cinema"].value = cinema
         if cinema and self._cinema:
             focus = camera["target"]

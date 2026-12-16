@@ -7,7 +7,14 @@ import subprocess
 import re
 
 
-def review(path: Path, frames: int, cues: int) -> dict:
+def frame_clock(timestamps: list[float], frames: int) -> bool:
+    """Allow half a Matroska millisecond tick for 24 fps presentation times."""
+    return len(timestamps) == frames and all(
+        abs(t - i / 24) <= 0.000501 for i, t in enumerate(sorted(timestamps))
+    )
+
+
+def review(path: Path, frames: int, cues: int, width: int = 1920) -> dict:
     streams = json.loads(
         subprocess.check_output(
             [
@@ -24,12 +31,32 @@ def review(path: Path, frames: int, cues: int) -> dict:
     )["streams"]
     video, audio, sub = streams
     issues = []
+    packet_times = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "packet=pts_time",
+            "-of",
+            "csv=p=0",
+            str(path),
+        ],
+        text=True,
+    )
+    if not frame_clock(
+        [float(line.split(",")[0]) for line in packet_times.splitlines() if line],
+        frames,
+    ):
+        issues.append("video_timing")
     if (
         video["width"],
         video["height"],
         video["avg_frame_rate"],
         int(video["nb_read_packets"]),
-    ) != (1920, 1080, "24/1", frames):
+    ) != (width, width * 9 // 16, "24/1", frames):
         issues.append("video")
     if (
         audio["codec_name"] != ("pcm_s16le" if path.suffix == ".mkv" else "aac")
@@ -105,7 +132,8 @@ if __name__ == "__main__":
     parser.add_argument("file", type=Path)
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--cues", type=int, required=True)
+    parser.add_argument("--width", type=int, choices=(640, 1280, 1920), default=1920)
     args = parser.parse_args()
-    result = review(args.file, args.frames, args.cues)
+    result = review(args.file, args.frames, args.cues, args.width)
     print(json.dumps(result))
     raise SystemExit(int(not result["passed"]))

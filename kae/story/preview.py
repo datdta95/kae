@@ -23,27 +23,36 @@ from ..animation import Animation
 from .subtitles import subtitles
 
 
+class _BatchCache:
+    """Keep stable instance order and reuse unchanged vertex attributes per shot."""
+
+    def __init__(self, scene: Scene, animation: Animation):
+        materials = {m.id: [*m.color, m.roughness, m.metallic] for m in scene.materials}
+        tracks = {track.object_id: track for track in animation.tracks}
+        self.groups: dict = defaultdict(list)
+        self.animated = []
+        for part in scene.objects:
+            t = part.transform
+            row = t.position + t.rotation_deg + t.scale + materials[part.material_id]
+            self.groups[part.primitive].append(row)
+            if part.id in tracks:
+                self.animated.append((row, tracks[part.id]))
+
+    def sample(self, frame: int) -> dict:
+        """Borrow the buffers until the next draw, without retaining previous frames."""
+        for row, track in self.animated:
+            keys = track.keyframes
+            t = (
+                keys[frame - 1].transform
+                if 0 < frame <= len(keys) and keys[frame - 1].frame == frame
+                else track._sample(frame)
+            )
+            row[:9] = t.position + t.rotation_deg + t.scale
+        return self.groups
+
+
 def batches(scene: Scene, animation: Animation, frame: int) -> dict:
-    """Read the same baked tracks as Blender, including overlapping actions."""
-    materials = {m.id: [*m.color, m.roughness, m.metallic] for m in scene.materials}
-    # Dense compiled tracks already contain the read-only frame transform.
-    pose = {
-        t.object_id: (
-            t.keyframes[frame - 1].transform
-            if len(t.keyframes) >= frame
-            and frame > 0
-            and t.keyframes[frame - 1].frame == frame
-            else t._sample(frame)
-        )
-        for t in animation.tracks
-    }
-    groups = defaultdict(list)
-    for part in scene.objects:
-        t = pose.get(part.id, part.transform)
-        groups[part.primitive].append(
-            t.position + t.rotation_deg + t.scale + materials[part.material_id]
-        )
-    return groups
+    return _BatchCache(scene, animation).sample(frame)
 
 
 def _encode(
@@ -92,6 +101,7 @@ def _encode(
         "faststart",
         "movie.mp4",
     ]
+    cache = _BatchCache(scene, animation)
     with renderer(width, capacity) as gpu, TemporaryFile() as err:
         with subprocess.Popen(args, cwd=folder, stdin=subprocess.PIPE, stderr=err) as p:
             assert p.stdin
@@ -104,10 +114,14 @@ def _encode(
                         )
                         p.stdin.write(
                             gpu.draw(
-                                batches(scene, animation, f - start + 1),
+                                cache.sample(f - start + 1),
                                 camera,
                                 shot.movie.background,
-                                **({"cinema": True} if shot.cinema else {}),
+                                **(
+                                    {"cinema": True, "daylight": shot.daylight}
+                                    if shot.cinema
+                                    else {}
+                                ),
                                 **({"studio": True} if shot.studio else {}),
                             )
                         )

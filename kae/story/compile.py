@@ -72,6 +72,13 @@ def secondary(
     if "breeze" in groups:
         t.position[0] += 0.028 * size * wind
         t.rotation_deg[1] += 4 * wind
+    if "rain" in groups:
+        fall = ((frame - 1) * 0.13 + phase * 0.29 + t.position[2]) % 3.6
+        t.position[2] = 3.6 - fall
+        t.position[0] -= 0.14 * fall
+    if "hover" in groups:
+        t.position[0] += 0.46 * sin(0.27 * a)
+        t.position[2] += 0.12 * sin(0.75 * a)
     if "cloud" in groups:
         t.position[0] += size * 0.055 * (frame - 1) / 24
     if "ripple" in groups:
@@ -153,7 +160,8 @@ def compile_take(
                 else set()
             )
             moving = shot.cinema and bool(
-                {"breeze", "cloud", "ripple", "flutter", "torso"} & set(part.groups)
+                {"breeze", "cloud", "ripple", "flutter", "torso", "rain", "hover"}
+                & set(part.groups)
             )
             frames = (
                 set(range(start, last + 1))
@@ -183,7 +191,7 @@ def compile_take(
                 )
             keys = []
             for f in sorted({x for x in frames if start <= x <= last} | anchors):
-                t = part.transform.model_copy(deep=True)
+                t = part.transform.snapshot()
                 samples = [(play, offset(act, play, f)) for act, play in plays]
                 if performance:
                     samples.extend(
@@ -221,7 +229,7 @@ def compile_take(
                 keys.append(
                     Keyframe(
                         frame=f - start + 1,
-                        transform=Transform.model_validate(t.model_dump()),
+                        transform=t.snapshot(),
                     )
                 )
             oid = f"{name}.{part.id}"

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "velvet",
+  "name": "Velvet orchard",
+  "cast": [
+    {
+      "id": "pipkin",
+      "ears": "long",
+      "coat": [
+        1,
+        0.92,
+        0.8
+      ],
+      "outfit": [
+        0.12,
+        0.65,
+        0.69
+      ],
+      "eyes": 1.14,
+      "hair": 7,
+      "fur": 8,
+      "face": "animal",
+      "fabric": "cloth",
+      "accessory": "scarf",
+      "layered": true
+    },
+    {
+      "id": "maple",
+      "ears": "round",
+      "coat": [
+        0.69,
+        0.31,
+        0.17
+      ],
+      "outfit": [
+        0.96,
+        0.44,
+        0.18
+      ],
+      "fabric": "cloth",
+      "head_width": 1.11,
+      "hair": 7,
+      "fur": 8,
+      "face": "animal",
+      "accessory": "overalls",
+      "layered": true
+    }
+  ]
+}

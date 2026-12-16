@@ -1,6 +1,6 @@
 """Reusable assemblies and relative performance cues, independent of the renderer."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 from pydantic import Field, model_validator
 from ..core.validation import Name, Text, Version
 from ..scene import Material, Solid
@@ -81,6 +81,9 @@ class Line(Data):
 
 
 class Take(Data):
+    daylight: Literal["day", "sunset", "night", "overcast"] = Field(
+        default="day", exclude_if=lambda v: v == "day"
+    )
     cinema: bool = Field(default=False, exclude_if=lambda v: not v)
     physics: Physics | None = Field(default=None, exclude_if=lambda v: v is None)
     studio: bool = Field(default=False, exclude_if=lambda v: not v)
@@ -154,6 +157,8 @@ class Story(Script):
         ):
             raise ValueError("Story exceeds film duration or job budget")
         for s in self.shots:
+            if s.daylight != "day" and not s.cinema:
+                raise ValueError("Daylight presets require cinema")
             if s.cinema and not s.studio:
                 raise ValueError("Cinema requires studio mode")
             if s.floor:

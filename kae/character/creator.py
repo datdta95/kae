@@ -19,6 +19,7 @@ type RGB = Annotated[
 
 class Design(Data):
     id: Name
+    layered: bool = Field(default=False, exclude_if=lambda v: not v)
     accessory: Literal["none", "scarf", "overalls"] = "none"
     face: Literal["visor", "animal"] = "visor"
     template: Name = "walker"
@@ -193,6 +194,52 @@ def variant(source: Asset, d: Design) -> Asset:
                 ["torso", "head", "tuft"],
                 sign * (28 + 22 * u),
             )
+    if d.layered:
+        accent = d.id + "-highlight"
+        for side, sign in (("L", -1), ("R", 1)):
+            for i in range(d.fur):
+                u = (i + 0.5) / d.fur
+                add(
+                    f"down{side}{i}",
+                    accent if i % 3 == 1 else coat,
+                    [
+                        sign * d.head_width * (0.46 + 0.06 * sin(pi * u)),
+                        -0.122,
+                        1.5 + 0.285 * u,
+                    ],
+                    [0.068, 0.104, 0.147 + 0.04 * sin(i * 2.2)],
+                    ["torso", "head", "tuft"],
+                    sign * (45 + 21 * u),
+                )
+        for i in range(d.hair):
+            u = (i + 0.5) / d.hair - 0.5
+            add(
+                f"fringe{i}",
+                accent if i % 3 == 1 else coat,
+                [0.355 * u, -0.218, 2.069 - 0.06 * abs(u)],
+                [0.083, 0.114, 0.176 + 0.047 * sin(i)],
+                ["head", "torso", "tuft"],
+                u * 65 + 27,
+            )
+        if d.accessory == "overalls":
+            for j in range(6):
+                add(
+                    f"stitch{j}",
+                    "gold",
+                    [(j - 2.5) * 0.04, -0.331, 0.983],
+                    [0.022, 0.017, 0.012],
+                    ["torso"],
+                )
+        if d.accessory == "scarf":
+            for j in range(3):
+                add(
+                    f"stripe{j}",
+                    "gold",
+                    [0.291 + 0.008 * j, -0.315, 1.119 - 0.019 * j],
+                    [0.116, 0.026, 0.014],
+                    ["torso", "flutter"],
+                    -22,
+                )
     if d.accessory != "none":
         if "collar" in index:
             index["collar"].material_id = cloth
@@ -270,6 +317,14 @@ def create(kit: Kit, request: Cast) -> Kit:
                 ),
             ]
         )
+        if d.layered:
+            materials.append(
+                Material(
+                    id=d.id + "-highlight",
+                    color=[x * 0.78 + 0.22 for x in d.coat],
+                    roughness=0.94,
+                )
+            )
         if d.face == "animal":
             materials.append(
                 Material(id=d.id + "-cream", color=[1.0, 0.895, 0.72], roughness=0.86)

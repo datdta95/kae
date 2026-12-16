@@ -29,7 +29,37 @@ _FRAGMENT = """#version 330
 in vec3 color, world_normal, world_position;
 flat in vec2 material;
 uniform vec3 camera_position;
+uniform bool studio;
+uniform int contact_count;
+uniform vec4 contacts[16];
 out vec4 result;
+
+vec3 ggx(vec3 n, vec3 v, vec3 l, vec3 base, float rough, float metal) {
+ vec3 h=normalize(v+l);
+ float nv=max(dot(n,v),.001), nl=max(dot(n,l),0.);
+ float nh=max(dot(n,h),0.), vh=max(dot(v,h),0.);
+ float alpha=rough*rough, a2=alpha*alpha;
+ float denom=nh*nh*(a2-1.)+1.;
+ float distribution=a2/(3.14159265*denom*denom);
+ float k=(rough+1.)*(rough+1.)/8.;
+ float visibility=(nv/(nv*(1.-k)+k))*(nl/(nl*(1.-k)+k));
+ vec3 f0=mix(vec3(.04),base,metal);
+ vec3 fresnel=f0+(1.-f0)*pow(1.-vh,5.);
+ vec3 diffuse=(1.-fresnel)*(1.-metal)*base/3.14159265;
+ return (diffuse+distribution*visibility*fresnel/max(4.*nv*nl,.001))*nl;
+}
+
+float contact_shadow(vec3 n) {
+ if (n.z<.95 || abs(world_position.z)>.025) return 1.;
+ float light=1.;
+ for (int i=0; i<contact_count; ++i) {
+   vec4 caster=contacts[i];
+   vec2 delta=(world_position.xy-caster.xy)/caster.z;
+   float shade=caster.w*(1.-smoothstep(.12,1.,dot(delta,delta)));
+   light=min(light,1.-shade);
+ }
+ return light;
+}
 void main(){
  vec3 n=normalize(world_normal);
  vec3 key=normalize(vec3(-.55,-.68,.84));
@@ -37,6 +67,18 @@ void main(){
  vec3 eye=normalize(camera_position-world_position);
  vec3 base=pow(color,vec3(2.2));
  float roughness=material.x, metal=material.y;
+ if (studio) {
+   float rough=max(roughness,.12);
+   vec3 rim=normalize(vec3(.05,.8,.65));
+   vec3 ambient=base*mix(vec3(.12,.1,.09),vec3(.29,.34,.42),.5+.5*n.z);
+   vec3 lighting=ggx(n,eye,key,base,rough,metal)*vec3(2.8,2.5,2.25)
+       +ggx(n,eye,fill,base,rough,metal)*vec3(.7,.85,1.05);
+   vec3 edge=vec3(.72,.8,1.)*.26*pow(1.-max(0.,dot(n,eye)),2.)
+       *max(dot(n,rim),0.);
+   vec3 shaded=max(vec3(0.),(ambient+lighting+edge)*contact_shadow(n));
+   result=vec4(pow(shaded/(1.+shaded),vec3(1./2.2)),1.);
+   return;
+ }
  float light=max(0.,dot(n,key));
  float spec=pow(max(0.,dot(n,normalize(key+eye))),mix(112.,5.,roughness));
  vec3 ambient=mix(vec3(.34,.30,.28),vec3(.52,.57,.65),.5+.5*n.z);
@@ -111,6 +153,25 @@ def _matrix(camera: dict, np: Any) -> bytes:
     return (perspective @ view).T.astype("f4").tobytes()
 
 
+def _contacts(batches: dict) -> list[list[float]]:
+    candidates = []
+    for rows in batches.values():
+        for row in rows:
+            x, y, z = row[:3]
+            sx, sy, sz = row[6:9]
+            if z <= 0:
+                continue
+            lift = max(0.0, z - sz / 2)
+            radius = max(sx, sy) / 2
+            if lift > 1.5 * max(radius, sz / 2):
+                continue
+            strength = 0.48 / (1 + 3 * lift / max(radius, 0.01))
+            candidates.append(
+                [x + lift * 0.3, y + lift * 0.36, radius + 0.2 * lift, strength]
+            )
+    return sorted(candidates, key=lambda caster: -caster[3])[:16]
+
+
 class Renderer:
     def __init__(self, ctx: Any, stack: ExitStack, np: Any, width: int, capacity: int):
         self.np = np
@@ -154,19 +215,33 @@ class Renderer:
                 )
             )
 
-    def draw(self, batches: dict, camera: dict, background: list[float]) -> bytes:
+    def draw(
+        self, batches: dict, camera: dict, background: list[float], studio: bool = False
+    ) -> bytes:
         encoded = {
             kind: (len(rows), self.np.asarray(rows, dtype="f4").tobytes())
             for kind, rows in batches.items()
             if len(rows)
         }
         position = tuple(camera["position"])
-        projection = _matrix(camera, self.np)
-        frame_key = (tuple(encoded.items()), projection, position, tuple(background))
+        camera_key = (position, tuple(camera["target"]), camera["lens_mm"])
+        if getattr(self, "_camera_key", None) != camera_key:
+            self._projection = _matrix(camera, self.np)
+            self._camera_key = camera_key
+        frame_key = (tuple(encoded.items()), camera_key, tuple(background), studio)
         if self._frame is not None and frame_key == self._frame_key:
             return self._frame
         self.fbo.clear(*background, depth=1)
-        self.program["projection"].write(projection)
+        self.program["projection"].write(self._projection)
+        self.program["studio"].value = studio
+        if studio:
+            contacts = _contacts(batches)
+            self.program["contact_count"].value = len(contacts)
+            if contacts:
+                padded = contacts + [[0.0, 0.0, 0.0, 0.0]] * (16 - len(contacts))
+                self.program["contacts"].write(
+                    self.np.asarray(padded, dtype="f4").tobytes()
+                )
         self.program["camera_position"].value = position
         for kind, (count, data) in encoded.items():
             if self._uploaded.get(kind) != data:

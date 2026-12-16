@@ -9,6 +9,7 @@ from . import __version__
 from .delivery import Film
 from .story import Story, Kit, Script
 from .story.plan import Plan
+from .character.creator import Cast
 from .story.stage import stage, render_film
 from .production import Episode, dispatch
 from .core.config import ConfigError, EngineConfig, load_config
@@ -63,6 +64,7 @@ ACTIONS = (
 SCHEMAS = {
     "story": Story,
     "plan": Plan,
+    "cast": Cast,
     "kit": Kit,
     "script": Script,
     "direction": Direction,
@@ -108,6 +110,7 @@ COMMANDS = [
     "story stage",
     "story preview",
     "character build",
+    "character create",
     "character skin",
     "character presets",
     "character rig",
@@ -155,7 +158,7 @@ def parse(args: list[str]) -> argparse.Namespace:
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument(
         "command",
-        help="capabilities | story plan/review/stage/preview/assemble | character build/rig/skin/presets | direction compile | workspace init | config validate | schema show/validate | library import/add/list/info/search | audio | project | episode | queue | film",
+        help="capabilities | story plan/review/stage/preview/assemble | character create/build/rig/skin/presets | direction compile | workspace init | config validate | schema show/validate | library import/add/list/info/search | audio | project | episode | queue | film",
     )
     parser.add_argument(
         "action", nargs="?", help="init | show | " + " | ".join(ACTIONS)
@@ -307,6 +310,7 @@ def execute(args: argparse.Namespace, root: Path) -> dict:
         raise Usage("Filters require library search")
     needs_asset = (command, action) in {
         ("character", "build"),
+        ("character", "create"),
         ("story", "plan"),
         ("library", "info"),
         ("audio", "preview"),
@@ -319,8 +323,20 @@ def execute(args: argparse.Namespace, root: Path) -> dict:
         raise Usage("--prune-completed applies to film render")
     if needs_asset != (args.asset is not None) or args.asset == "":
         raise Usage(
-            "--asset ID applies to character build/skin/presets, story plan/review/stage/preview/assemble, library info, audio preview and project use-character/use-scene"
+            "--asset ID applies to character create/build/skin/presets, story plan/review/stage/preview/assemble, library info, audio preview and project use-character/use-scene"
         )
+    if (command, action) == ("character", "create"):
+        from .character.creator import save_cast
+
+        if name:
+            raise Usage("character create --asset KIT")
+        cast = validate(Cast, read_object(), "stdin")
+        try:
+            return save_cast(root, Library(root, "kit").get(args.asset), cast)
+        except (Conflict, Invalid):
+            raise
+        except ValueError as exc:
+            raise Invalid(str(exc), "cast") from exc
     if (command, action) == ("story", "plan"):
         from .story.plan import publish
 

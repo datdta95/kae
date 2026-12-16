@@ -37,3 +37,11 @@ test -f /usr/share/glvnd/egl_vendor.d/10_nvidia.json && export __EGL_VENDOR_LIBR
 ModernGL chạy trong backend tùy chọn. Vẽ theo nhóm primitive, truyền khung RGB trực tiếp cho FFmpeg để tiết kiệm SSD. Trimesh xuất GLB. Manifold chỉ cần khi gộp các khối cùng vật liệu. Ozz Animation có runtime C++17 và định dạng chuyển đổi riêng theo [tài liệu Ozz](https://github.com/guillaumeblanc/ozz-animation). Chưa thêm phụ thuộc này vì đường Blender đã phát được clip xương và đường xem thử hiện xử lý solid. Cần đo riêng chi phí lấy mẫu xương, biến dạng và chuyển định dạng trước khi cân nhắc tích hợp.
 
 Mỗi loại primitive có bộ đệm instance riêng. Khi dữ liệu nhị phân của một nhóm giữ nguyên, OpenGL dùng lại bộ đệm trong lần vẽ sau. Khi toàn bộ dữ liệu, camera và nền giống khung liền trước, trình xem dùng lại RGB đã đọc và vẫn gửi đủ số khung vào FFmpeg. Bộ nhớ đệm chỉ tồn tại trong lần dựng hiện tại. Kiểm tra bằng `.venv/bin/python -m pytest -q tests/test_gpu_material.py`.
+
+## Chế độ studio
+
+Chế độ studio của OpenGL dùng phản xạ bề mặt GGX với độ nhám và độ kim loại của vật liệu. Một nguồn chính ấm, nguồn bù mát và ánh sáng viền tạo chiều sâu. Ánh sáng được nén dải sáng trước khi xuất khung RGB. Đường OpenGL mặc định giữ phong cách hiện tại.
+
+Bóng tiếp xúc là vệt tròn mềm trên các bề mặt hướng lên gần cao độ Z=0. Trình dựng chọn tối đa 16 phần ảnh hưởng mạnh nhất, ước lượng độ rộng từ kích thước và giảm cường độ khi phần rời mặt đất. Bóng dùng vị trí và kích thước của instance. Hình chiếu này xấp xỉ dáng tổng thể, phù hợp cho sàn phẳng và duyệt phim.
+
+Khi vị trí, điểm ngắm và tiêu cự không thay đổi, trình dựng dùng lại ma trận camera kể cả lúc vật thể chuyển động. Bộ nhớ đệm hình phân biệt chế độ studio và chế độ mặc định.

@@ -26,7 +26,17 @@ from .subtitles import subtitles
 def batches(scene: Scene, animation: Animation, frame: int) -> dict:
     """Read the same baked tracks as Blender, including overlapping actions."""
     materials = {m.id: [*m.color, m.roughness, m.metallic] for m in scene.materials}
-    pose = animation.sample(frame)
+    # Dense compiled tracks already contain the read-only frame transform.
+    pose = {
+        t.object_id: (
+            t.keyframes[frame - 1].transform
+            if len(t.keyframes) >= frame
+            and frame > 0
+            and t.keyframes[frame - 1].frame == frame
+            else t._sample(frame)
+        )
+        for t in animation.tracks
+    }
     groups = defaultdict(list)
     for part in scene.objects:
         t = pose.get(part.id, part.transform)
@@ -97,6 +107,7 @@ def _encode(
                                 batches(scene, animation, f - start + 1),
                                 camera,
                                 shot.movie.background,
+                                **({"studio": True} if shot.studio else {}),
                             )
                         )
             except BrokenPipeError as exc:

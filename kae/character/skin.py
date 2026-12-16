@@ -1,4 +1,4 @@
-"""Add a rigid, per-part skeleton to a Character Builder GLB."""
+"""Add a per-part skeleton to a Character Builder GLB."""
 
 import json
 from math import cos, hypot, isfinite, radians, sin
@@ -173,10 +173,45 @@ def _animate(
         tree["animations"] = animations
 
 
-def skin_glb(
-    glb: bytes, tracks: Tracks, *, rest: dict[str, Transform] | None = None
+def _weights(
+    tree: dict,
+    binary: bytearray,
+    position: dict,
+    center: tuple[float, ...],
+    neighbor: tuple[float, ...],
 ) -> bytes:
-    """Bind every mesh to its own joint and add authored motion clips."""
+    axis = tuple(b - a for a, b in zip(center, neighbor, strict=True))
+    length_squared = sum(delta * delta for delta in axis)
+    if not length_squared:
+        raise ValueError("Soft skin requires distinct joint centers")
+
+    # Builder positions are little-endian float32 in the GLB buffer.
+    view = tree["bufferViews"][position["bufferView"]]
+    offset = view.get("byteOffset", 0) + position.get("byteOffset", 0)
+    stride = view.get("byteStride", 12)
+    result = bytearray()
+    for i in range(position["count"]):
+        vertex = unpack_from("<3f", binary, offset + i * stride)
+        projected = (
+            sum(
+                (v - a) * delta
+                for v, a, delta in zip(vertex, center, axis, strict=True)
+            )
+            / length_squared
+        )
+        weight = min(1.0, max(0.0, projected))
+        result.extend(pack("<4f", 1.0 - weight, weight, 0, 0))
+    return bytes(result)
+
+
+def skin_glb(
+    glb: bytes,
+    tracks: Tracks,
+    *,
+    rest: dict[str, Transform] | None = None,
+    soft: dict[str, str] | None = None,
+) -> bytes:
+    """Bind meshes to their own joints and optional soft skin neighbors."""
     rest = rest or {}
     tree, binary = _read(glb)
     nodes = tree["nodes"]
@@ -189,6 +224,15 @@ def skin_glb(
         or "skins" in tree
     ):
         raise ValueError("Expected unique, unskinned Character Builder parts")
+    soft = soft or {}
+    joint_indices = {name: index for index, name in enumerate(names, 1)}
+    for name, neighbor in soft.items():
+        if (
+            name not in joint_indices
+            or neighbor not in joint_indices
+            or name == neighbor
+        ):
+            raise ValueError(f"Invalid soft skin pair {name!r} and {neighbor!r}")
     root_name = "KAE_ROOT"
     while root_name in names:
         root_name += "_"
@@ -197,30 +241,12 @@ def skin_glb(
     tree["scenes"][tree.get("scene", 0)]["nodes"].append(root)
     joints = {}
     matrices = [_inverse_bind(0.0, 0.0, 0.0)]
-    for index, (node, mesh) in enumerate(parts, 1):
+    for node, mesh in parts:
         centers = []
         for prim in mesh["primitives"]:
             attrs = prim["attributes"]
             pos = tree["accessors"][attrs["POSITION"]]
             centers.extend((pos["min"], pos["max"]))
-            count = pos["count"]
-            attrs["JOINTS_0"] = _accessor(
-                tree,
-                binary,
-                pack("<4H", index, 0, 0, 0) * count,
-                count,
-                "VEC4",
-                5123,
-                34962,
-            )
-            attrs["WEIGHTS_0"] = _accessor(
-                tree,
-                binary,
-                pack("<4f", 1, 0, 0, 0) * count,
-                count,
-                "VEC4",
-                target=34962,
-            )
         center = tuple(
             (min(axis) + max(axis)) / 2 for axis in zip(*centers, strict=True)
         )
@@ -240,7 +266,32 @@ def skin_glb(
             matrices.append(_rest_inverse(center, angles))
         else:
             matrices.append(_inverse_bind(*center))
-        node.update(name="mesh/" + part_name, skin=0)
+    for node, mesh in parts:
+        name = node["name"]
+        neighbor = soft.get(name)
+        index = joint_indices[name]
+        for prim in mesh["primitives"]:
+            attrs = prim["attributes"]
+            position = tree["accessors"][attrs["POSITION"]]
+            count = position["count"]
+            weights = (
+                _weights(tree, binary, position, joints[name][1], joints[neighbor][1])
+                if neighbor is not None
+                else pack("<4f", 1, 0, 0, 0) * count
+            )
+            attrs["JOINTS_0"] = _accessor(
+                tree,
+                binary,
+                pack("<4H", index, joint_indices.get(neighbor, 0), 0, 0) * count,
+                count,
+                "VEC4",
+                5123,
+                34962,
+            )
+            attrs["WEIGHTS_0"] = _accessor(
+                tree, binary, weights, count, "VEC4", target=34962
+            )
+        node.update(name="mesh/" + name, skin=0)
     tree["skins"] = [
         dict(
             skeleton=root,

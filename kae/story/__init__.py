@@ -23,6 +23,7 @@ class Part(Solid):
 
 
 class Asset(Data):
+    soft: dict[Text, Text] = Field(default_factory=dict, exclude_if=lambda v: not v)
     parts: list[Part] = Field(min_length=1)
     mouth: Name | None = None
 
@@ -104,7 +105,11 @@ class Kit(Data):
         for name, asset in self.assets.items():
             ids = {p.id for p in asset.parts}
             if (
-                len(ids) != len(asset.parts)
+                any(
+                    a == b or a not in ids or b not in ids
+                    for a, b in asset.soft.items()
+                )
+                or len(ids) != len(asset.parts)
                 or (asset.mouth and asset.mouth not in ids)
                 or any(p.material_id not in colors for p in asset.parts)
             ):

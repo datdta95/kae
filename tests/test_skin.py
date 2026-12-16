@@ -142,3 +142,87 @@ def test_tilted_rest_local_scale_and_combined_angles(glb):
         assert world @ scale @ inv @ vertex(rest) == pytest.approx(
             vertex(target), abs=1e-6
         )
+
+
+def test_soft_weights_are_normalized_and_preserve_bind_pose(glb):
+    np = pytest.importorskip("numpy")
+    from trimesh.transformations import quaternion_matrix
+
+    from kae.scene.geometry import Transform
+
+    rest = {
+        "body": Transform(position=[1, 2, 3], rotation_deg=[5, 50, 3]),
+        "eye": Transform(position=[1.3, 2, 3], rotation_deg=[-20, 0, 90]),
+    }
+    tree, binary = decode(skin_glb(glb, {}, rest=rest, soft={"body": "eye"}))
+    skin = tree["skins"][0]
+    part_nodes = {
+        name: next(i for i, node in enumerate(tree["nodes"]) if node["name"] == name)
+        for name in rest
+    }
+    joints = {name: skin["joints"].index(i) for name, i in part_nodes.items()}
+
+    def attributes(name):
+        node = next(node for node in tree["nodes"] if node["name"] == "mesh/" + name)
+        return tree["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+
+    attrs = attributes("body")
+    count = tree["accessors"][attrs["POSITION"]]["count"]
+    vertices = np.array(
+        read(tree, binary, attrs["POSITION"], f"<{count * 3}f")
+    ).reshape(-1, 3)
+    weights = np.array(
+        read(tree, binary, attrs["WEIGHTS_0"], f"<{count * 4}f")
+    ).reshape(-1, 4)
+    indexes = read(tree, binary, attrs["JOINTS_0"], f"<{count * 4}H")
+    assert indexes == (joints["body"], joints["eye"], 0, 0) * count
+    assert weights.sum(axis=1) == pytest.approx(np.ones(count))
+    assert weights[:, 1] == pytest.approx(np.clip((vertices[:, 0] - 1) / 0.3, 0, 1))
+
+    inverse = np.array(read(tree, binary, skin["inverseBindMatrices"], "<48f")).reshape(
+        -1, 4, 4
+    )
+    points = np.column_stack([vertices, np.ones(count)])
+    output = np.zeros_like(points)
+    for col, (name, i) in enumerate(part_nodes.items()):
+        node = tree["nodes"][i]
+        world = quaternion_matrix(np.roll(node["rotation"], 1))
+        world[:3, 3] = node["translation"]
+        output += weights[:, col, None] * (world @ inverse[joints[name]].T @ points.T).T
+    assert output == pytest.approx(points, abs=1e-6)
+    assert read(tree, binary, attributes("eye")["WEIGHTS_0"], "<4f") == (1, 0, 0, 0)
+
+
+def test_soft_weight_interpolates_inside_segment(glb):
+    from kae.scene.geometry import Transform
+
+    rest = {
+        "body": Transform(position=[0, 2, 3]),
+        "eye": Transform(position=[1, 2, 3]),
+    }
+    tree, binary = decode(skin_glb(glb, {}, rest=rest, soft={"body": "eye"}))
+    node = next(node for node in tree["nodes"] if node["name"] == "mesh/body")
+    attrs = tree["meshes"][node["mesh"]]["primitives"][0]["attributes"]
+    count = tree["accessors"][attrs["WEIGHTS_0"]]["count"]
+    weights = read(tree, binary, attrs["WEIGHTS_0"], f"<{count * 4}f")
+    assert set(weights[1::4]) == {0.5, 1.0}
+
+
+@pytest.mark.parametrize(
+    "mapping", [{"missing": "eye"}, {"body": "missing"}, {"body": "body"}]
+)
+def test_invalid_soft_pair(glb, mapping):
+    with pytest.raises(ValueError, match="Invalid soft skin pair"):
+        skin_glb(glb, {}, soft=mapping)
+
+
+def test_coincident_soft_pivots(glb):
+    from kae.scene.geometry import Transform
+
+    with pytest.raises(ValueError, match="distinct joint centers"):
+        skin_glb(
+            glb,
+            {},
+            rest={"body": Transform(), "eye": Transform()},
+            soft={"body": "eye"},
+        )

@@ -686,9 +686,152 @@
               0
             ]
           }
+        },
+        {
+          "id": "digitL0",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armL",
+            "fingerL"
+          ],
+          "transform": {
+            "position": [
+              -0.397,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitL1",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armL",
+            "fingerL"
+          ],
+          "transform": {
+            "position": [
+              -0.444,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitL2",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armL",
+            "fingerL"
+          ],
+          "transform": {
+            "position": [
+              -0.491,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitR0",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armR",
+            "fingerR"
+          ],
+          "transform": {
+            "position": [
+              0.397,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitR1",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armR",
+            "fingerR"
+          ],
+          "transform": {
+            "position": [
+              0.444,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitR2",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armR",
+            "fingerR"
+          ],
+          "transform": {
+            "position": [
+              0.491,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
         }
       ],
-      "mouth": "mouth"
+      "mouth": "mouth",
+      "soft": {
+        "armL": "hip",
+        "armR": "hip",
+        "jaw": "shell"
+      }
     },
     "stage": {
       "parts": [
@@ -1454,9 +1597,377 @@
               0
             ]
           }
+        },
+        {
+          "id": "digitL0",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armL",
+            "fingerL"
+          ],
+          "transform": {
+            "position": [
+              -0.397,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitL1",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armL",
+            "fingerL"
+          ],
+          "transform": {
+            "position": [
+              -0.444,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitL2",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armL",
+            "fingerL"
+          ],
+          "transform": {
+            "position": [
+              -0.491,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitR0",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armR",
+            "fingerR"
+          ],
+          "transform": {
+            "position": [
+              0.397,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitR1",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armR",
+            "fingerR"
+          ],
+          "transform": {
+            "position": [
+              0.444,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
+        },
+        {
+          "id": "digitR2",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [
+            "torso",
+            "armR",
+            "fingerR"
+          ],
+          "transform": {
+            "position": [
+              0.491,
+              -0.1,
+              0.896
+            ],
+            "scale": [
+              0.046,
+              0.105,
+              0.17
+            ]
+          }
         }
       ],
-      "mouth": "mouth"
+      "mouth": "mouth",
+      "soft": {
+        "armL": "hip",
+        "armR": "hip",
+        "jaw": "shell"
+      }
+    },
+    "table": {
+      "parts": [
+        {
+          "id": "top",
+          "material_id": "copper",
+          "kind": "solid",
+          "primitive": "box",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0.72
+            ],
+            "scale": [
+              0.98,
+              0.76,
+              0.12
+            ]
+          }
+        },
+        {
+          "id": "leg0",
+          "material_id": "blue",
+          "kind": "solid",
+          "primitive": "box",
+          "groups": [],
+          "transform": {
+            "position": [
+              -0.39,
+              -0.29,
+              0.335
+            ],
+            "scale": [
+              0.09,
+              0.09,
+              0.67
+            ]
+          }
+        },
+        {
+          "id": "leg1",
+          "material_id": "blue",
+          "kind": "solid",
+          "primitive": "box",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.39,
+              -0.29,
+              0.335
+            ],
+            "scale": [
+              0.09,
+              0.09,
+              0.67
+            ]
+          }
+        },
+        {
+          "id": "leg2",
+          "material_id": "blue",
+          "kind": "solid",
+          "primitive": "box",
+          "groups": [],
+          "transform": {
+            "position": [
+              -0.39,
+              0.29,
+              0.335
+            ],
+            "scale": [
+              0.09,
+              0.09,
+              0.67
+            ]
+          }
+        },
+        {
+          "id": "leg3",
+          "material_id": "blue",
+          "kind": "solid",
+          "primitive": "box",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.39,
+              0.29,
+              0.335
+            ],
+            "scale": [
+              0.09,
+              0.09,
+              0.67
+            ]
+          }
+        }
+      ]
+    },
+    "stone": {
+      "parts": [
+        {
+          "id": "base",
+          "material_id": "mint",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0.2
+            ],
+            "scale": [
+              0.61,
+              0.58,
+              0.43
+            ]
+          }
+        },
+        {
+          "id": "cap",
+          "material_id": "leaf",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.06,
+              0,
+              0.34
+            ],
+            "scale": [
+              0.42,
+              0.45,
+              0.25
+            ]
+          }
+        }
+      ]
+    },
+    "lawn": {
+      "parts": [
+        {
+          "id": "floor",
+          "material_id": "floor",
+          "kind": "solid",
+          "primitive": "box",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              -0.1
+            ],
+            "scale": [
+              10,
+              6,
+              0.2
+            ]
+          }
+        }
+      ]
+    },
+    "flower": {
+      "parts": [
+        {
+          "id": "stem",
+          "material_id": "leaf",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0.16
+            ],
+            "scale": [
+              0.04,
+              0.04,
+              0.32
+            ]
+          }
+        },
+        {
+          "id": "petal",
+          "material_id": "pink",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0.34
+            ],
+            "scale": [
+              0.24,
+              0.11,
+              0.23
+            ]
+          }
+        },
+        {
+          "id": "pollen",
+          "material_id": "gold",
+          "kind": "solid",
+          "primitive": "sphere",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              -0.067,
+              0.34
+            ],
+            "scale": [
+              0.11,
+              0.054,
+              0.11
+            ]
+          }
+        }
+      ]
     }
   },
   "actions": {

@@ -35,6 +35,7 @@ def export_character(
             data = skin_glb(
                 data,
                 clips,
+                soft=kit.assets[name].soft,
                 rest={part.id: part.transform for part in kit.assets[name].parts},
             )
             metadata = dict(clips=list(clips), bones=len(kit.assets[name].parts) + 1)

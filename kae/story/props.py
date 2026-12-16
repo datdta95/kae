@@ -8,12 +8,17 @@ from ..core.validation import Name, Text
 from ..scene import Solid
 from ..scene.geometry import Data, Transform, Vector
 from .controls import Frame
+from .motion_math import fall
 
 if TYPE_CHECKING:
     from . import Take, Asset
 
 
 class Grip(Data):
+    drop_floor: float | None = Field(
+        default=None, ge=-1e12, le=1e12, exclude_if=lambda v: v is None
+    )
+    bounce: float = Field(default=0, ge=0, le=1, exclude_if=lambda v: v == 0)
     prop: Name
     actor: Name
     part: Text
@@ -74,15 +79,25 @@ def attach(
             t.scale = [shot.objects[g.actor].size] * 3
             return list(t.apply(tuple(g.offset)))
 
+        def grip_center(g: Grip, f: int) -> list[float]:
+            center = hand(g, min(f, g.end))
+            if g.drop_floor is not None and f > g.end:
+                if center[2] < g.drop_floor:
+                    raise ValueError("Release below floor")
+                center[2] = g.drop_floor + fall(
+                    center[2] - g.drop_floor, (f - g.end) / 24, g.bounce
+                )
+            return center
+
         for f in range(start, start + count):
             active = [g for g in grips if g.start <= f]
             center = obj.position
             if active:
                 g = active[-1]
-                center = hand(g, min(f, g.end))
+                center = grip_center(g, f)
                 if f < g.start + g.approach:
                     previous = (
-                        hand(active[-2], active[-2].end)
+                        grip_center(active[-2], g.start)
                         if len(active) > 1
                         else obj.position
                     )

@@ -16,7 +16,7 @@ from ..production import directory
 from ..scene.geometry import Data, Vector, primitive
 from . import Kit, Story
 from .motion_math import route
-from .voice import record
+from .voice import record, take
 from .score import Score, mix
 from .director import MOODS, camera_track, performance
 from .coverage import coverage_track
@@ -71,6 +71,7 @@ class Drop(Beat):
 
 
 class Say(Data):
+    wav: Text | None = Field(default=None, exclude_if=lambda v: v is None)
     mood: Literal["neutral", "joy", "gentle", "concern", "curious"] = "neutral"
     pause: int = Field(default=0, ge=0, le=72)
     pitch: int | None = Field(default=None, ge=0, le=100)
@@ -175,7 +176,9 @@ def travel(path: list, frames: int, ease: bool = False) -> list[list[float]]:
     ]
 
 
-def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
+def direct(
+    plan: Plan, kit: Kit, work: Path, *, root: Path | None = None
+) -> tuple[Story, list[dict]]:
     places = layout(plan, kit)
     objects = {
         k: o.model_dump(exclude={"obstacle"}) | dict(plays=[])
@@ -321,14 +324,17 @@ def direct(plan: Plan, kit: Kit, work: Path) -> tuple[Story, list[dict]]:
                 voice += "+" + profile.variant
                 ratio *= profile.pace
                 pitch = max(0, min(100, pitch + profile.pitch_shift))
-            rate, pcm, phones = record(
-                work / f"voice{index}.wav",
-                voice,
-                step.text,
-                max(80, min(350, round(step.speed * ratio))),
-                step.pitch if step.pitch is not None else pitch,
-                spread,
-            )
+            if step.wav is not None:
+                rate, pcm, phones = take(root or work, step.wav)
+            else:
+                rate, pcm, phones = record(
+                    work / f"voice{index}.wav",
+                    voice,
+                    step.text,
+                    max(80, min(350, round(step.speed * ratio))),
+                    step.pitch if step.pitch is not None else pitch,
+                    spread,
+                )
             duration = max(4, ceil(len(pcm) * 12 / rate) + 2)
             audio.append((start, rate, pcm))
             lines.append(
@@ -620,7 +626,7 @@ def publish(root: Path, plan: Plan, kit: Kit) -> dict:
     with TemporaryDirectory(dir=folder) as temp:
         work = Path(temp) / "plan"
         work.mkdir()
-        story, events = direct(plan, kit, work)
+        story, events = direct(plan, kit, work, root=root)
         from .compile import compile_take
 
         compile_take(story, story.shots[0], 1, story.shots[0].frames)

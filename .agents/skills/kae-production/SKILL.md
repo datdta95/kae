@@ -70,3 +70,7 @@ Tạo Plan riêng cho từng ngôn ngữ. Đặt cử chỉ theo mốc câu tron
 ## Cinema
 
 Dùng studio và cinema cùng nhau cho preview OpenGL. Giữ một workspace thử riêng, kiểm tra từng data.passed trước khi ghép và so với bản cũ theo cùng mốc câu. Xem docs/engine/cinema.md.
+
+## Phân biệt giọng nháp và giọng bàn giao
+
+Trước khi dựng bản chính, dùng $kae-voice để kiểm tra bảng giọng theo vai và ngôn ngữ. Agent bên ngoài chuẩn bị WAV độc lập. Đầu vào KAE chỉ gồm WAV và dữ liệu khai báo đã kiểm tra. Nếu Plan còn dùng giọng thử eSpeak NG, ghi rõ bản nháp và liệt kê các câu cần thay. Sau khi chốt WAV, dựng thử đoạn đối đáp trước khi dựng lại toàn phim.

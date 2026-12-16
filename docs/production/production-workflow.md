@@ -86,12 +86,12 @@ Agent chọn bản thu, kiểm tra mốc thoại, thứ tự đoạn và quyền
 
 | Bên thực hiện | Công việc |
 | --- | --- |
-| Agent bên ngoài | Chọn diễn viên, lời, giọng và nhịp. Theo ngoại lệ đã duyệt, agent có thể tạo WAV bằng VieNeu trong môi trường độc lập. Khi không dùng VieNeu, chọn bản thu hoặc eSpeak NG. Ghi nguồn và quyền sử dụng. |
+| Agent bên ngoài | Chọn diễn viên, lời, giọng và nhịp. Giữ giọng đã duyệt theo vai. Khi thử vai mới, ưu tiên Kokoro và Qwen3-TTS cho tiếng Anh, VieNeu cho tiếng Việt trong môi trường độc lập ngoài KAE và pipeline. Dùng bản thu khi cần đầu vào phi AI. eSpeak NG dành cho bản nháp. Ghi nguồn và quyền sử dụng. |
 | Agent qua CLI KAE | Dùng audio intake xác minh WAV. Tìm cấu hình bằng library search voice, nghe WAV của audio preview, thay cue và kiểm tra đoạn thoại trước điểm cắt. Đóng gói sau khi duyệt. |
 | KAE | Kiểm tra dữ liệu, xử lý WAV, điều khiển miệng và trộn âm. Không khởi chạy hay gọi dịch vụ tổng hợp giọng. |
 | Người duyệt | Nghe chất giọng, dấu tiếng Việt, độ rõ, sự nhất quán nhân vật và kiểm tra quyền phát hành. |
 
-Chỉ chuyển WAV và JSON đã kiểm tra. Giữ SDK, môi trường ảo và trọng số ngoài KAE. Khi công cụ ngoài gặp lỗi, báo rõ nguồn thay thế. [Quy trình mẫu](../engine/voice.md).
+Chỉ chuyển WAV và JSON đã kiểm tra. Giữ SDK, môi trường ảo và trọng số ngoài KAE. Khi công cụ ngoài gặp lỗi, báo vai còn thiếu và giữ nhãn nháp. Khi đổi WAV, cập nhật mốc thoại, khẩu hình, cử chỉ và phụ đề trước khi duyệt lại. [Quy trình mẫu](../engine/voice.md).
 
 ### Duyệt và xuất bản 0.16
 

@@ -25,3 +25,7 @@ Nếu có `story assemble`, mỗi shot cần preview 1920 × 1080 theo cửa s�
 ## Cinema
 
 Giữ từng bản thoại kèm SRT cùng tên và một luồng phụ đề có thể tắt. Kiểm tra từng tệp với scripts/checks/dub_review.py, số khung và số câu theo bản thực tế. Giải mã thử cả AAC và PCM. Xem docs/engine/cinema.md.
+
+## Phân biệt giọng nháp và giọng bàn giao
+
+Đối chiếu từng câu trên bản xuất với bảng giọng đã duyệt của $kae-voice. Kiểm tra cả hai vai qua điểm cắt, nghe câu cuối và đối chiếu phụ đề từng ngôn ngữ. Nếu còn eSpeak NG hoặc chưa xác nhận nguồn giọng, ghi rõ bản nháp và các câu còn chờ. Không tự đổi nguồn thoại để hoàn tất bàn giao.

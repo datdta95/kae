@@ -19,6 +19,7 @@ type RGB = Annotated[
 
 class Design(Data):
     id: Name
+    face: Literal["visor", "animal"] = "visor"
     template: Name = "walker"
     ears: Literal["long", "round", "pointed"] = "round"
     coat: RGB
@@ -83,7 +84,60 @@ def variant(source: Asset, d: Design) -> Asset:
                 t.scale[2] *= d.eyes
             elif p.id in ("shell", "visor", "jaw"):
                 t.scale[0] *= d.head_width
+    if d.face == "animal":
+        muzzle = index["visor"]
+        muzzle.material_id = d.id + "-cream"
+        muzzle.transform = Transform(
+            position=[0.0, -0.396, 1.588],
+            scale=[0.49 * d.head_width, 0.193, 0.265],
+        )
+        if "mouth" in index:
+            mouth = index["mouth"]
+            mouth.material_id = "dark"
+            mouth.transform.position = [0.0, -0.492, 1.55]
+        add(
+            "nose",
+            "pink" if d.ears == "long" else "dark",
+            [0.0, -0.493, 1.655],
+            [0.105 if d.ears == "long" else 0.16, 0.078, 0.082],
+            ["head", "torso"],
+        )
+        for part in a.parts:
+            if part.id.startswith(("arm", "thigh", "shin", "digit")):
+                part.material_id = coat
+            if part.id.startswith(("thigh", "shin")):
+                part.transform.scale[:2] = [0.225, 0.24]
+            if "eye" in part.groups:
+                pupil = "pupil" in part.groups
+                part.transform.position[1:] = [-0.458 if pupil else -0.405, 1.772]
+                part.transform.scale[1] = 0.053 if pupil else 0.136
+                if pupil:
+                    part.transform.scale[0] *= 1.55
+                    part.transform.scale[2] *= 1.38
+            if "cheek" in part.groups:
+                part.transform.position[1] = -0.339
+            if part.id.startswith("brow"):
+                part.transform.position[1:] = [-0.354, 1.933]
     for side, sign in (("L", -1), ("R", 1)):
+        if d.face == "animal":
+            if "shin" + side in index and "thigh" + side in index:
+                shin = index["shin" + side].transform
+                add(
+                    "knee" + side,
+                    coat,
+                    [*shin.position[:2], shin.position[2] + shin.scale[2] / 2],
+                    [0.226, 0.24, 0.225],
+                    ["joint" + side],
+                )
+            if "pupil" + side in index:
+                eye = index["pupil" + side].transform
+                add(
+                    "spark" + side,
+                    "white",
+                    [eye.position[0] - 0.014 * d.eyes, -0.486, 1.797],
+                    [0.037 * d.eyes, 0.018, 0.039 * d.eyes],
+                    ["eye", "torso"],
+                )
         ear = index["ear" + side]
         ear.material_id = coat
         x, z, w, h, angle = {
@@ -108,6 +162,13 @@ def variant(source: Asset, d: Design) -> Asset:
         palm = index["arm" + side]
         palm.transform.scale = [0.17, 0.2, 0.215]
         palm.transform.position[2] = 0.96
+        if d.face == "animal":
+            palm.transform.position[1:] = [-0.19, 0.86]
+            palm.transform.scale = [0.21, 0.215, 0.238]
+            for part in a.parts:
+                if "finger" + side in part.groups:
+                    part.transform.position[1:] = [-0.248, 0.781]
+                    part.transform.scale = [0.067, 0.104, 0.118]
         for prefix, z, mat in [("upper", 1.14, cloth), ("fore", 1.01, coat)]:
             add(
                 prefix + side,
@@ -166,6 +227,10 @@ def create(kit: Kit, request: Cast) -> Kit:
                 ),
             ]
         )
+        if d.face == "animal":
+            materials.append(
+                Material(id=d.id + "-cream", color=[1.0, 0.895, 0.72], roughness=0.86)
+            )
         assets[d.id] = variant(kit.assets[d.template], d)
     return Kit(
         schema_version=1,

@@ -129,7 +129,7 @@ def adjust(
                     else Transform()
                 )
                 for k, t in pose.items():
-                    if {"legL", "legR", "footL", "footR"} & set(
+                    if {"legL", "legR", "footL", "footR", "jointL", "jointR"} & set(
                         parts[k].groups
                     ) or k.startswith(("shoe", "shin", "thigh")):
                         continue

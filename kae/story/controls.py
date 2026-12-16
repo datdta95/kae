@@ -304,6 +304,15 @@ def bake(
         ids = {
             k for limb in controls.limbs for k in (limb.upper, limb.lower, limb.foot)
         }
+        joints = {
+            limb.lower: "knee" + side
+            for limb in controls.limbs
+            for side in ("L", "R")
+            if limb.lower == "shin" + side
+            and "knee" + side in parts
+            and "joint" + side in parts["knee" + side].groups
+        }
+        ids.update(joints.values())
         if controls.looks:
             ids.update(face)
         for group in groups.values():
@@ -339,6 +348,8 @@ def bake(
                 )
                 _segment(upper, root, knee)
                 _segment(lower, knee, end)
+                if limb.lower in joints:
+                    pose[joints[limb.lower]].position = list(knee)
                 foot.position = list(end)
             for plant in controls.plants:
                 w = plant.weight(f)

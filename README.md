@@ -173,3 +173,5 @@ Chạy `kae story plan --asset workshop --json < examples/errand.json` sau khi �
 [Xem cảnh dã ngoại ba đoạn với dàn vai thú và hai bản thoại](docs/engine/picnic.md).
 
 [Dựng lại bản Cinema, so sánh hiệu năng và kiểm tra hai bản lồng tiếng](docs/engine/cinema.md).
+
+[Dựng tập phim 5 phút từ bản thu ngoài và cảnh ngắn](docs/engine/harvest.md).

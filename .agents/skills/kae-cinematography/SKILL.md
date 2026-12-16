@@ -34,3 +34,7 @@ Thử camera bằng director trong Plan. Duyệt đường nhìn và hướng ch
 ## Cinema
 
 Bắt đầu bằng camera coverage, duyệt từng điểm cắt ở tốc độ thật. Với góc qua vai, điều chỉnh riêng theo hướng nhìn và khoảng cách hai vai. Xem cách đặt máy ở angle trong examples/picnic.py. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Nếu khung hội thoại che khuất thao tác, dựng insert có chủ thể, điểm ngắm và đường máy riêng. Duyệt điểm nối theo vị trí, hướng và tỷ lệ của đạo cụ. Xem docs/engine/harvest.md.

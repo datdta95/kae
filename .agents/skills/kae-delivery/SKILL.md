@@ -29,3 +29,7 @@ Giữ từng bản thoại kèm SRT cùng tên và một luồng phụ đề có
 ## Phân biệt giọng nháp và giọng bàn giao
 
 Đối chiếu từng câu trên bản xuất với bảng giọng đã duyệt của $kae-voice. Kiểm tra cả hai vai qua điểm cắt, nghe câu cuối và đối chiếu phụ đề từng ngôn ngữ. Nếu còn eSpeak NG hoặc chưa xác nhận nguồn giọng, ghi rõ bản nháp và các câu còn chờ. Không tự đổi nguồn thoại để hoàn tất bàn giao.
+
+## Dựng tập từ cảnh ngắn
+
+Với bản 720p truyền --width 1280 cho dub_review.py. Đo thời lượng từ số khung, số mẫu âm thanh và kiểm tra phụ đề đã nhúng so với SRT rời. Xem docs/engine/harvest.md.

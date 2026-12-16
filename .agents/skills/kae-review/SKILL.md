@@ -56,3 +56,7 @@ Kiểm tra khung sát lúc đổi người giữ đồ vật, trước và sau �
 ## Cinema
 
 Dùng scripts/checks/cinema_benchmark.py để đo cùng Story. Ghi số lượt, độ rộng, thiết bị và tác vụ chạy đồng thời. Dùng dub_review.py để so từng bản ghép với SRT. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Đọc từng báo cáo preview và review theo đúng ID, chiều rộng và Story. Kiểm tra lại phim đã ghép bằng dub_review.py với số câu theo kịch bản, gồm cả bản MKV và MP4. Xem docs/engine/harvest.md.

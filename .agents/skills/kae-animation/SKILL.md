@@ -50,3 +50,7 @@ Thử walk_to.gait bằng walk hoặc run với studio bật. Duyệt khung đ�
 ## Cinema
 
 Dùng nhóm breeze cho lá và cỏ, cloud cho mây, ripple cho gợn sáng và flutter cho vạt khăn. Đối chiếu cùng một khung giữa cửa sổ cắt và toàn cảnh. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Cinema giữ IK tay giữa các cue trên rig armChain. Khi hai grip liền nhau, kiểm tra cả vị trí trước và sau chuyển. Dùng nhóm rain và hover cho chuyển động phụ theo thời gian khung. Xem docs/engine/harvest.md.

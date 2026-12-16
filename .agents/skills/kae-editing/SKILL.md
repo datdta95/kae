@@ -22,3 +22,7 @@ Chạy `kae capabilities --json` từ gốc workspace, đối chiếu schema c�
 ## Cinema
 
 So sánh bản sửa theo đầu câu của mỗi bản lồng tiếng. Khi dựng qua vai, kiểm tra cắt tai, hướng đồng tử và vị trí đạo cụ hai bên điểm cắt. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Đặt cảnh cận theo mốc câu từng bản thoại. Thay đúng số khung ở giữa cảnh để giữ nhạc và phụ đề thẳng hàng. Không kéo dài bản ghép bằng cách cộng thêm thời lượng của cảnh cận. Xem docs/engine/harvest.md.

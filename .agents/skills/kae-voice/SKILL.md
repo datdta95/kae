@@ -38,3 +38,7 @@ Giữ cùng bảng voices theo vai qua các cảnh của mỗi ngôn ngữ. Đ�
 Với phim chính thức, dùng lại giọng đã duyệt cho từng vai và ngôn ngữ. Khi chưa chốt giọng Anh, agent bên ngoài thử Kokoro và Qwen3-TTS trên cùng đoạn đối đáp có đổi cảm xúc. Với tiếng Việt, ưu tiên VieNeu. Giữ toàn bộ công cụ và mô hình này ngoài KAE và pipeline. Tôn trọng yêu cầu đầu vào phi AI nếu có.
 
 Ghi nguồn, phiên bản, mã giọng, vai, ngôn ngữ, quyền sử dụng và trạng thái duyệt. Nếu nguồn ưu tiên không sẵn sàng, báo rõ vai còn thiếu và giữ nhãn nháp. eSpeak NG dùng để ráp cảnh. Khi nhận WAV đã chốt, đo lại độ dài, cập nhật mốc âm vị, cử chỉ và phụ đề từng bản. Nghe lại đoạn đối đáp đã phối trước khi bàn giao.
+
+## Dựng tập từ cảnh ngắn
+
+Đặt say.wav theo đường dẫn tương đối của workspace. Khi có WAV, KAE dùng thời lượng thực của bản thu và bỏ qua tổng hợp câu. Ước lượng độ mở miệng theo năng lượng là gần đúng. Kiểm tra từng vai và không suy ra chất lượng diễn xuất từ mức âm lượng. Xem docs/engine/harvest.md.

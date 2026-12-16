@@ -38,3 +38,7 @@ Khi duyệt Studio, kiểm tra răng cưa và độ sáng ở viền tai, mắt 
 ## Cinema
 
 Duyệt bóng từ nguồn sáng chính trong vùng quanh điểm ngắm. Kiểm tra viền tai ở lớp nền mờ và rung bóng khi bám nhân vật. So sánh Cinema với Studio bằng cùng một Story. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Với Take có cinema, dùng daylight theo thời điểm của cảnh. Phối màu background riêng, kiểm tra da mặt, đường viền và độ rõ mắt ở night và overcast. Xem docs/engine/harvest.md.

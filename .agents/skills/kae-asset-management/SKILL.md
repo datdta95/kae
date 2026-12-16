@@ -27,3 +27,7 @@ Xem thư viện ví dụ examples/animals-nine.json gồm cat, cow, rooster, fis
 ## Lập kế hoạch hành động và kiểm tra cảnh
 
 Xem examples/Avocado.json và examples/WaterBottle.json. Nhập bằng library import model với đường dẫn workspace khớp tệp GLB. Giữ nguồn, giấy phép CC0 và SHA-256. Đường model chỉ lưu màu lấy mẫu, không tự chuyển thành asset solid cho Plan.
+
+## Dựng tập từ cảnh ngắn
+
+Có thể nhập BarramundiFish và Lantern qua library import model bằng manifest trong examples. Xác minh SHA-256 và giữ tên tác giả. Phân biệt kho model GLB với kit hình khối khi dàn cảnh. Xem docs/engine/harvest.md.

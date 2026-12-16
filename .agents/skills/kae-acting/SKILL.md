@@ -46,3 +46,7 @@ Trong Plan bật studio, gán say.listener cho người nghe chính ở cảnh �
 ## Cinema
 
 Với coverage, kiểm tra tay nào đang giữ đạo cụ trước khi thêm gesture. Duyệt cả nhịp thở và chuyển động tai khi nhân vật nghe. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Duyệt khung thả và nhận đồ vật trước khi thêm cử chỉ. Dùng approach khi cần chỉ định nhịp trao cụ thể. Kiểm tra đầu ngón tay và hướng đạo cụ bằng mắt. Xem docs/engine/harvest.md.

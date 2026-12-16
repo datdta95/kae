@@ -50,3 +50,5 @@ Tra `kae schema show plan --json` và [định nghĩa hành động](../engine/p
 Cast hỗ trợ `face` bằng `visor` (mặc định) hoặc `animal` theo [ví dụ dã ngoại](../engine/picnic.md). Khi bật Studio, `say.listener` chỉ định [vai nghe](../engine/acting-studio.md).
 
 [Cinema](../engine/cinema.md) bổ sung `cinema` cho Plan và Take, `camera="coverage"`, `voices`, `score.birds`, `score.foley` và `accessory` cho thiết kế nhân vật. Các tùy chọn mới mặc định tắt.
+
+[Đầu vào bản thu và môi trường](../engine/harvest.md) gồm `say.wav` của Plan, `daylight` của Take, nhóm `hover` và `rain`, cùng cờ `layered` của Cast.

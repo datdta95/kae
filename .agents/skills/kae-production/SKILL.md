@@ -74,3 +74,7 @@ Dùng studio và cinema cùng nhau cho preview OpenGL. Giữ một workspace th�
 ## Phân biệt giọng nháp và giọng bàn giao
 
 Trước khi dựng bản chính, dùng $kae-voice để kiểm tra bảng giọng theo vai và ngôn ngữ. Agent bên ngoài chuẩn bị WAV độc lập. Đầu vào KAE chỉ gồm WAV và dữ liệu khai báo đã kiểm tra. Nếu Plan còn dùng giọng thử eSpeak NG, ghi rõ bản nháp và liệt kê các câu cần thay. Sau khi chốt WAV, dựng thử đoạn đối đáp trước khi dựng lại toàn phim.
+
+## Dựng tập từ cảnh ngắn
+
+Với bản thu đã chốt, đặt say.wav cho từng câu. Đối chiếu số câu có WAV với kịch bản trước khi chạy story plan. Chỉ giao bản dài khi các bản ghép giữ đúng tổng số khung đã duyệt. Xem docs/engine/harvest.md.

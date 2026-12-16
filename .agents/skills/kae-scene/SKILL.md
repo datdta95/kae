@@ -43,3 +43,7 @@ Bố trí các hàng asset bằng environment và prefix không trùng. Đánh d
 ## Cinema
 
 Dùng lại kit và bảng vai cho từng ngôn ngữ. Dàn tiền cảnh, trung cảnh và hậu cảnh ở độ sâu khác nhau. Kiểm tra cả gợn nước và bóng cây trong các góc máy hẹp. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Dùng lại kit theo từng giai đoạn phát triển của đạo cụ. Gắn hover cho từng bộ phận chuyển động chung, rain cho các giọt mưa. Duyệt vật ở tiền cảnh khi cắt giữa hai cỡ hình. Xem docs/engine/harvest.md.

@@ -67,3 +67,7 @@ Chọn face bằng animal cho mặt thú hoặc visor cho mặt máy trong Cast.
 ## Cinema
 
 Trong Cast, thử accessory bằng scarf hoặc overalls trên mẫu workshop. Xem điểm tiếp giáp với cổ, bàn tay và vai áo ở góc nghiêng. Xem docs/engine/cinema.md.
+
+## Dựng tập từ cảnh ngắn
+
+Thử layered trên recipe Cast ở examples/velvet.json. Đối chiếu vùng má, tóc mái và đường chỉ trang phục giữa các góc máy. Chốt cùng một biến thể cho các cảnh liên tục. Xem docs/engine/harvest.md.

@@ -26,7 +26,11 @@ def test_studio_is_opt_in_and_camera_matrix_is_reused() -> None:
         ):
             batches = {"box": [_GROUND], "sphere": [_SPHERE]}
             legacy = gpu.draw(batches, _CAMERA, _BG)
+            assert gpu._msaa is None
             studio = gpu.draw(batches, _CAMERA, _BG, studio=True)
+            if gpu.ctx.max_samples >= 4:
+                assert gpu._msaa.samples == 4
+            assert len(studio) == 160 * 90 * 3
             assert legacy != studio
             assert gpu.draw(batches, _CAMERA, _BG, studio=True) is studio
             assert gpu.draw(batches, _CAMERA, _BG) == legacy

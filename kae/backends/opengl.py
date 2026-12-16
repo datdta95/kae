@@ -70,13 +70,13 @@ void main(){
  if (studio) {
    float rough=max(roughness,.12);
    vec3 rim=normalize(vec3(.05,.8,.65));
-   vec3 ambient=base*mix(vec3(.12,.1,.09),vec3(.29,.34,.42),.5+.5*n.z);
-   vec3 lighting=ggx(n,eye,key,base,rough,metal)*vec3(2.8,2.5,2.25)
+   vec3 ambient=base*mix(vec3(.29,.22,.18),vec3(.48,.56,.69),.5+.5*n.z);
+   vec3 lighting=ggx(n,eye,key,base,rough,metal)*vec3(3.25,2.94,2.61)
        +ggx(n,eye,fill,base,rough,metal)*vec3(.7,.85,1.05);
    vec3 edge=vec3(.72,.8,1.)*.26*pow(1.-max(0.,dot(n,eye)),2.)
        *max(dot(n,rim),0.);
    vec3 shaded=max(vec3(0.),(ambient+lighting+edge)*contact_shadow(n));
-   result=vec4(pow(shaded/(1.+shaded),vec3(1./2.2)),1.);
+   result=vec4(pow(shaded/(1.+.68*shaded),vec3(1./2.2)),1.);
    return;
  }
  float light=max(0.,dot(n,key));
@@ -186,6 +186,8 @@ class Renderer:
             ctx.program(vertex_shader=_VERTEX, fragment_shader=_FRAGMENT)
         )
         self.fbo = keep(ctx.simple_framebuffer((width, width * 9 // 16), components=3))
+        self._stack = stack
+        self._msaa = None
         self.fbo.use()
         ctx.enable(ctx.DEPTH_TEST)
         self.instances = {}
@@ -231,7 +233,17 @@ class Renderer:
         frame_key = (tuple(encoded.items()), camera_key, tuple(background), studio)
         if self._frame is not None and frame_key == self._frame_key:
             return self._frame
-        self.fbo.clear(*background, depth=1)
+        # Allocate the multisampled surface only for studio shots.
+        target = self.fbo
+        if studio and self.ctx.max_samples >= 4:
+            if self._msaa is None:
+                self._msaa = self.ctx.simple_framebuffer(
+                    self.fbo.size, components=3, samples=4
+                )
+                self._stack.callback(self._msaa.release)
+            target = self._msaa
+        target.use()
+        target.clear(*background, depth=1)
         self.program["projection"].write(self._projection)
         self.program["studio"].value = studio
         if studio:
@@ -248,6 +260,8 @@ class Renderer:
                 self.instances[kind].write(data)
                 self._uploaded[kind] = data
             self.meshes[kind].render(instances=count)
+        if target is not self.fbo:
+            self.ctx.copy_framebuffer(self.fbo, target)
         frame = self.fbo.read(components=3, alignment=1)
         self._frame_key = frame_key
         self._frame = frame

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "encore",
+  "name": "Hello together",
+  "scene_id": "parade",
+  "fps": 12,
+  "duration_frames": 48,
+  "bindings": [
+    {
+      "object_id": "actor_character_ada",
+      "action": "greet",
+      "expression": "surprise",
+      "start_frame": 1,
+      "duration_frames": 48
+    },
+    {
+      "object_id": "actor_rio",
+      "action": "cheer",
+      "expression": "surprise",
+      "start_frame": 6,
+      "duration_frames": 43
+    },
+    {
+      "object_id": "actor_pip",
+      "action": "greet",
+      "expression": "surprise",
+      "start_frame": 12,
+      "duration_frames": 37
+    }
+  ]
+}

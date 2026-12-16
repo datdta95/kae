@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "id": "cheer",
+  "name": "Cheer",
+  "duration_frames": 48,
+  "keys": [
+    {
+      "frame": 1,
+      "joints": {
+        "left_arm": [
+          0,
+          7,
+          0
+        ],
+        "right_arm": [
+          0,
+          -7,
+          0
+        ],
+        "left_forearm": [
+          0,
+          1.54,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -1.54,
+          0
+        ],
+        "head": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 8,
+      "joints": {
+        "left_arm": [
+          0,
+          22,
+          0
+        ],
+        "right_arm": [
+          0,
+          -22,
+          0
+        ],
+        "left_forearm": [
+          0,
+          4.84,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -4.84,
+          0
+        ],
+        "head": [
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 15,
+      "joints": {
+        "left_arm": [
+          0,
+          117,
+          0
+        ],
+        "right_arm": [
+          0,
+          -117,
+          0
+        ],
+        "left_forearm": [
+          0,
+          25.74,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -25.74,
+          0
+        ],
+        "head": [
+          0,
+          -9,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 21,
+      "joints": {
+        "left_arm": [
+          0,
+          96,
+          0
+        ],
+        "right_arm": [
+          0,
+          -96,
+          0
+        ],
+        "left_forearm": [
+          0,
+          21.12,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -21.12,
+          0
+        ],
+        "head": [
+          0,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "joints": {
+        "left_arm": [
+          0,
+          119,
+          0
+        ],
+        "right_arm": [
+          0,
+          -119,
+          0
+        ],
+        "left_forearm": [
+          0,
+          26.18,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -26.18,
+          0
+        ],
+        "head": [
+          0,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 35,
+      "joints": {
+        "left_arm": [
+          0,
+          98,
+          0
+        ],
+        "right_arm": [
+          0,
+          -98,
+          0
+        ],
+        "left_forearm": [
+          0,
+          21.56,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -21.56,
+          0
+        ],
+        "head": [
+          0,
+          -6,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 42,
+      "joints": {
+        "left_arm": [
+          0,
+          118,
+          0
+        ],
+        "right_arm": [
+          0,
+          -118,
+          0
+        ],
+        "left_forearm": [
+          0,
+          25.96,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -25.96,
+          0
+        ],
+        "head": [
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 48,
+      "joints": {
+        "left_arm": [
+          0,
+          7,
+          0
+        ],
+        "right_arm": [
+          0,
+          -7,
+          0
+        ],
+        "left_forearm": [
+          0,
+          1.54,
+          0
+        ],
+        "right_forearm": [
+          0,
+          -1.54,
+          0
+        ],
+        "head": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

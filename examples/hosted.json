@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "id": "hosted",
+  "name": "Bàn trưng bày",
+  "materials": [
+    {
+      "id": "oak",
+      "color": [
+        0.58,
+        0.31,
+        0.12
+      ],
+      "roughness": 0.7
+    },
+    {
+      "id": "blue",
+      "color": [
+        0.08,
+        0.4,
+        0.8
+      ],
+      "metallic": 0.3
+    }
+  ],
+  "objects": [
+    {
+      "id": "base",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "oak",
+      "transform": {
+        "scale": [
+          4,
+          3,
+          0.2
+        ],
+        "position": [
+          0,
+          0,
+          -0.1
+        ]
+      }
+    },
+    {
+      "id": "drum",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.25
+        ],
+        "scale": [
+          0.75,
+          0.75,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "ball",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "oak",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.8
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    },
+    {
+      "id": "host",
+      "kind": "character",
+      "character_id": "character_ada",
+      "transform": {
+        "position": [
+          -0.6,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

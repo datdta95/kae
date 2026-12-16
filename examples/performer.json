@@ -1,0 +1,524 @@
+{
+  "schema_version": 2,
+  "id": "character_ada",
+  "name": "Ada",
+  "proportions": {
+    "height": 1.2,
+    "head_height": 0.3,
+    "head_width": 0.32,
+    "torso_height": 0.37,
+    "torso_width": 0.29,
+    "arm_length": 0.32
+  },
+  "colors": {
+    "head": "#df986b",
+    "torso": "#0e8d90",
+    "limbs": "#294164",
+    "nose": "#c56a44",
+    "mouth": "#452b2a"
+  },
+  "eyes": {
+    "size": 0.205,
+    "separation": 0.41,
+    "sclera": "#fffaf0",
+    "iris": "#221935"
+  },
+  "facial_features": {
+    "nose_size": 0.13,
+    "mouth_width": null
+  },
+  "personality": {
+    "summary": "Curious about how everyday objects work.",
+    "traits": [
+      "curious",
+      "patient"
+    ]
+  },
+  "expressions": [
+    "neutral",
+    "smile"
+  ],
+  "animation_clips": [],
+  "accessories": [
+    {
+      "id": "hair",
+      "primitive": "sphere",
+      "position": [
+        0,
+        0.023,
+        1.12
+      ],
+      "size": [
+        0.436,
+        0.36,
+        0.27
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "bun-1",
+      "primitive": "sphere",
+      "position": [
+        -0.195,
+        0.034,
+        1.216
+      ],
+      "size": [
+        0.19,
+        0.19,
+        0.195
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "ear-1",
+      "primitive": "sphere",
+      "position": [
+        -0.19,
+        0,
+        1.017
+      ],
+      "size": [
+        0.066,
+        0.07,
+        0.082
+      ],
+      "color": "#df986b"
+    },
+    {
+      "id": "blush-1",
+      "primitive": "sphere",
+      "position": [
+        -0.112,
+        -0.12,
+        0.977
+      ],
+      "size": [
+        0.05,
+        0.015,
+        0.025
+      ],
+      "color": "#f37664"
+    },
+    {
+      "id": "spark-1",
+      "primitive": "sphere",
+      "position": [
+        -0.08470000000000001,
+        -0.184,
+        1.027
+      ],
+      "size": [
+        0.011,
+        0.006,
+        0.011
+      ],
+      "color": "#ffffff"
+    },
+    {
+      "id": "shoe-1",
+      "primitive": "box",
+      "position": [
+        -0.087,
+        -0.045,
+        0.046
+      ],
+      "size": [
+        0.14,
+        0.245,
+        0.093
+      ],
+      "color": "#eb5934"
+    },
+    {
+      "id": "hand-1",
+      "primitive": "sphere",
+      "position": [
+        -0.2175,
+        0,
+        0.456
+      ],
+      "size": [
+        0.109,
+        0.14,
+        0.118
+      ],
+      "color": "#df986b"
+    },
+    {
+      "id": "strap-1",
+      "primitive": "box",
+      "position": [
+        -0.1,
+        -0.115,
+        0.721
+      ],
+      "size": [
+        0.045,
+        0.02,
+        0.23
+      ],
+      "color": "#ffbf21"
+    },
+    {
+      "id": "stud-1",
+      "primitive": "sphere",
+      "position": [
+        -0.1,
+        -0.134,
+        0.67
+      ],
+      "size": [
+        0.03,
+        0.015,
+        0.03
+      ],
+      "color": "#fff4c3"
+    },
+    {
+      "id": "bun1",
+      "primitive": "sphere",
+      "position": [
+        0.195,
+        0.034,
+        1.216
+      ],
+      "size": [
+        0.19,
+        0.19,
+        0.195
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "ear1",
+      "primitive": "sphere",
+      "position": [
+        0.19,
+        0,
+        1.017
+      ],
+      "size": [
+        0.066,
+        0.07,
+        0.082
+      ],
+      "color": "#df986b"
+    },
+    {
+      "id": "blush1",
+      "primitive": "sphere",
+      "position": [
+        0.112,
+        -0.12,
+        0.977
+      ],
+      "size": [
+        0.05,
+        0.015,
+        0.025
+      ],
+      "color": "#f37664"
+    },
+    {
+      "id": "spark1",
+      "primitive": "sphere",
+      "position": [
+        0.0727,
+        -0.184,
+        1.027
+      ],
+      "size": [
+        0.011,
+        0.006,
+        0.011
+      ],
+      "color": "#ffffff"
+    },
+    {
+      "id": "shoe1",
+      "primitive": "box",
+      "position": [
+        0.087,
+        -0.045,
+        0.046
+      ],
+      "size": [
+        0.14,
+        0.245,
+        0.093
+      ],
+      "color": "#eb5934"
+    },
+    {
+      "id": "hand1",
+      "primitive": "sphere",
+      "position": [
+        0.2175,
+        0,
+        0.456
+      ],
+      "size": [
+        0.109,
+        0.14,
+        0.118
+      ],
+      "color": "#df986b"
+    },
+    {
+      "id": "strap1",
+      "primitive": "box",
+      "position": [
+        0.1,
+        -0.115,
+        0.721
+      ],
+      "size": [
+        0.045,
+        0.02,
+        0.23
+      ],
+      "color": "#ffbf21"
+    },
+    {
+      "id": "stud1",
+      "primitive": "sphere",
+      "position": [
+        0.1,
+        -0.134,
+        0.67
+      ],
+      "size": [
+        0.03,
+        0.015,
+        0.03
+      ],
+      "color": "#fff4c3"
+    },
+    {
+      "id": "smile0",
+      "primitive": "sphere",
+      "position": [
+        -0.04,
+        -0.14400000000000002,
+        0.959
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile1",
+      "primitive": "sphere",
+      "position": [
+        -0.03,
+        -0.14300000000000002,
+        0.952
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile2",
+      "primitive": "sphere",
+      "position": [
+        -0.02,
+        -0.14200000000000002,
+        0.947
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile3",
+      "primitive": "sphere",
+      "position": [
+        -0.01,
+        -0.14100000000000001,
+        0.944
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile4",
+      "primitive": "sphere",
+      "position": [
+        0.0,
+        -0.14,
+        0.943
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile5",
+      "primitive": "sphere",
+      "position": [
+        0.01,
+        -0.14100000000000001,
+        0.944
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile6",
+      "primitive": "sphere",
+      "position": [
+        0.02,
+        -0.14200000000000002,
+        0.947
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile7",
+      "primitive": "sphere",
+      "position": [
+        0.03,
+        -0.14300000000000002,
+        0.952
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "smile8",
+      "primitive": "sphere",
+      "position": [
+        0.04,
+        -0.14400000000000002,
+        0.959
+      ],
+      "size": [
+        0.016,
+        0.013,
+        0.015
+      ],
+      "color": "#6b2031"
+    },
+    {
+      "id": "curl0",
+      "primitive": "sphere",
+      "position": [
+        -0.13,
+        -0.091,
+        1.163
+      ],
+      "size": [
+        0.149,
+        0.126,
+        0.135
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "curl1",
+      "primitive": "sphere",
+      "position": [
+        -0.061,
+        -0.091,
+        1.187
+      ],
+      "size": [
+        0.149,
+        0.126,
+        0.135
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "curl2",
+      "primitive": "sphere",
+      "position": [
+        0.023,
+        -0.091,
+        1.163
+      ],
+      "size": [
+        0.149,
+        0.126,
+        0.135
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "curl3",
+      "primitive": "sphere",
+      "position": [
+        0.113,
+        -0.091,
+        1.187
+      ],
+      "size": [
+        0.149,
+        0.126,
+        0.135
+      ],
+      "color": "#422138"
+    },
+    {
+      "id": "bib",
+      "primitive": "box",
+      "position": [
+        0,
+        -0.113,
+        0.54
+      ],
+      "size": [
+        0.28,
+        0.027,
+        0.215
+      ],
+      "color": "#ffbd20"
+    },
+    {
+      "id": "pocket",
+      "primitive": "box",
+      "position": [
+        0,
+        -0.135,
+        0.55
+      ],
+      "size": [
+        0.13,
+        0.02,
+        0.093
+      ],
+      "color": "#e55633"
+    }
+  ]
+}

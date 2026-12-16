@@ -1,0 +1,137 @@
+# A BEAUTIFUL MORNING
+narrator|Good morning, little friends!
+narrator|The sun is shining.
+narrator|The birds are singing.
+narrator|And here comes Bunny!
+narrator|Hop, hop, hop!
+narrator|Bunny is a little white rabbit.
+narrator|He has two long ears, a tiny pink nose, and a big happy smile.
+bunny|Hello, flowers!
+bunny|Hello, little birds!
+bunny|What a beautiful day!
+narrator|Bunny loves the forest.
+narrator|He loves the flowers.
+narrator|He loves the trees.
+narrator|And he loves making new friends!
+narrator|Suddenly...
+narrator|Something sparkles in the grass.
+bunny|Oh!
+bunny|What is that?
+bunny|A little light?
+bunny|Let's take a look!
+# THE LITTLE STAR
+narrator|Bunny walks closer.
+narrator|Step, step, step.
+narrator|Oh!
+narrator|It's a little star!
+narrator|But why is a star on the ground?
+star|Hello...
+star|Can you help me?
+bunny|Oh, hello, little star!
+bunny|Why are you here?
+star|I fell from the sky.
+star|I want to go home.
+star|But I don't know how.
+bunny|Oh, don't be sad!
+bunny|I can help you!
+star|Really?
+star|Thank you, Bunny!
+bunny|Of course!
+bunny|Friends help friends!
+narrator|Bunny smiles.
+narrator|The little star smiles, too.
+narrator|Now they have a mission!
+narrator|Let's help the little star go home!
+# ASKING TEDDY FOR HELP
+narrator|Bunny and the little star walk through the forest.
+narrator|Hop, hop, hop!
+narrator|They meet Teddy the bear.
+bunny|Hello, Teddy!
+bunny|Can you help us?
+teddy|Hello, Bunny!
+teddy|Hello, little star!
+teddy|What's wrong?
+bunny|Our little friend fell from the sky.
+bunny|We want to help her go home.
+teddy|Oh, dear!
+teddy|Let's think.
+teddy|Hmm...
+teddy|Hmm...
+teddy|I have an idea!
+bunny|What is it, Teddy?
+teddy|The little star belongs in the sky!
+teddy|Maybe we can help her reach the top of the hill.
+teddy|The hill is very high!
+star|Will I be able to go home?
+teddy|Don't worry!
+teddy|We will try together!
+bunny|Yes!
+bunny|Let's go!
+narrator|And so, the three friends walk toward the hill.
+narrator|Together!
+# THE BIG HILL
+narrator|The hill is very big.
+narrator|Bunny hops.
+narrator|Teddy walks.
+narrator|And the little star glows softly.
+narrator|Up, up, up!
+bunny|I am getting tired.
+bunny|Are you tired, Teddy?
+teddy|A little bit!
+teddy|But we can do it!
+star|I'm sorry.
+star|You are working so hard for me.
+bunny|That's okay!
+bunny|You are our friend!
+teddy|Friends help each other.
+teddy|Let's take a little rest.
+narrator|The three friends sit under a big tree.
+narrator|They look at the beautiful sky.
+narrator|The sun is going down.
+narrator|And the first little stars begin to appear.
+star|Look!
+star|The sky!
+star|My home!
+bunny|Yes!
+bunny|We are almost there!
+# HOME IN THE SKY
+narrator|At last, Bunny, Teddy, and the little star reach the top of the hill.
+narrator|The sky is dark and beautiful.
+narrator|The stars are twinkling.
+narrator|Twinkle, twinkle!
+star|I can see my family!
+star|But how can I get up there?
+bunny|Hmm...
+bunny|Let's try something!
+narrator|Bunny gently lifts the little star.
+narrator|Teddy gives a big, happy cheer.
+teddy|One...
+teddy|Two...
+teddy|Three!
+narrator|The little star begins to glow brighter and brighter.
+narrator|A gentle breeze blows.
+narrator|Whoosh!
+narrator|The little star floats up into the sky!
+star|I'm flying!
+star|I'm flying!
+star|Thank you, Bunny!
+star|Thank you, Teddy!
+bunny|Goodbye, little star!
+teddy|Have a wonderful night!
+star|Goodbye, my friends!
+star|I will shine for you every night!
+# A HAPPY GOODBYE
+narrator|Bunny and Teddy smile.
+narrator|They look up at the little star.
+narrator|It shines like a tiny golden lamp.
+narrator|Bunny waves.
+bunny|Good night, little star!
+teddy|Good night!
+narrator|Bunny learned something special today.
+narrator|Helping a friend feels wonderful.
+narrator|And friendship makes the world brighter!
+narrator|Now, little friends...
+narrator|Can you wave goodbye to the star?
+narrator|Goodbye!
+narrator|Good night!
+narrator|Sweet dreams!

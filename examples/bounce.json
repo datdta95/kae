@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "bounce-01",
+  "name": "Quả bóng qua ba bậc",
+  "timeline": {
+    "schema_version": 1,
+    "shots": [
+      {
+        "clip": "follow",
+        "count": 72,
+        "movie": {
+          "camera": {
+            "position": [
+              -0.32,
+              -5.65,
+              1.75
+            ],
+            "target": [
+              -0.32,
+              0,
+              0.89
+            ],
+            "lens_mm": 46
+          },
+          "camera_keys": [
+            {
+              "position": [
+                0.48,
+                -5.65,
+                1.6
+              ],
+              "target": [
+                0.48,
+                0,
+                0.89
+              ],
+              "lens_mm": 46,
+              "frame": 72
+            }
+          ],
+          "background": [
+            0.31,
+            0.78,
+            0.9
+          ]
+        },
+        "bodies": [
+          {
+            "target": "ball",
+            "velocity": [
+              1.31,
+              0,
+              0
+            ],
+            "restitution": 0.73,
+            "friction": 0.01,
+            "obstacles": [
+              "step0",
+              "step1",
+              "step2"
+            ]
+          }
+        ],
+        "interactions": [
+          {
+            "kind": "look",
+            "actor": "ada",
+            "target": "ball",
+            "end_frame": 72
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "file": "examples/bells.wav",
+        "start_frame": 1,
+        "gain": 0.17,
+        "sha256": "69e3949a70abec27d5d17168fb49a3411393ccbca1cd383acfacaf9a6962cfc4",
+        "loop": true
+      },
+      {
+        "file": "examples/ball-vi.wav",
+        "start_frame": 3,
+        "gain": 0.9,
+        "sha256": "f1da0f7ce6ddf895266444f808011d2455dc1e1fbee22f04cdbf76992508a96b",
+        "speech": {
+          "actor": "ada",
+          "text": "Nhìn này, quả bóng đỏ!",
+          "language": "vi",
+          "start_frame": 3,
+          "end_frame": 38
+        }
+      },
+      {
+        "file": "examples/ding.wav",
+        "start_frame": 12,
+        "gain": 0.26,
+        "sha256": "56c4519e57fa33ae7c7cea944301d9c7b1ce316cfacd2ad90505732291855054"
+      },
+      {
+        "file": "examples/ding.wav",
+        "start_frame": 28,
+        "gain": 0.21,
+        "sha256": "56c4519e57fa33ae7c7cea944301d9c7b1ce316cfacd2ad90505732291855054"
+      },
+      {
+        "file": "examples/ding.wav",
+        "start_frame": 43,
+        "gain": 0.18,
+        "sha256": "56c4519e57fa33ae7c7cea944301d9c7b1ce316cfacd2ad90505732291855054"
+      },
+      {
+        "file": "examples/ding.wav",
+        "start_frame": 56,
+        "gain": 0.15,
+        "sha256": "56c4519e57fa33ae7c7cea944301d9c7b1ce316cfacd2ad90505732291855054"
+      },
+      {
+        "file": "examples/ding.wav",
+        "start_frame": 67,
+        "gain": 0.1,
+        "sha256": "56c4519e57fa33ae7c7cea944301d9c7b1ce316cfacd2ad90505732291855054"
+      }
+    ]
+  }
+}

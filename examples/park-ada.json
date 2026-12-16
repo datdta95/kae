@@ -1,0 +1,365 @@
+{
+  "schema_version": 2,
+  "id": "park-ada",
+  "name": "ada in the park",
+  "materials": [
+    {
+      "id": "lime",
+      "color": [
+        0.18,
+        0.66,
+        0.48
+      ]
+    },
+    {
+      "id": "dark",
+      "color": [
+        0.07,
+        0.42,
+        0.47
+      ]
+    },
+    {
+      "id": "floor",
+      "color": [
+        0.96,
+        0.8,
+        0.5
+      ]
+    },
+    {
+      "id": "cream",
+      "color": [
+        1,
+        0.95,
+        0.79
+      ]
+    },
+    {
+      "id": "ruby",
+      "color": [
+        0.99,
+        0.17,
+        0.19
+      ]
+    },
+    {
+      "id": "gold",
+      "color": [
+        1,
+        0.66,
+        0.05
+      ]
+    },
+    {
+      "id": "indigo",
+      "color": [
+        0.25,
+        0.32,
+        0.68
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "kind": "character",
+      "id": "ada",
+      "character_id": "character_ada",
+      "transform": {
+        "position": [
+          -0.31,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "ball",
+      "primitive": "sphere",
+      "material_id": "ruby",
+      "transform": {
+        "position": [
+          0.3315000000000001,
+          -0.06,
+          0.955
+        ],
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "column",
+      "primitive": "cylinder",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          0.3315000000000001,
+          -0.06,
+          0.38749999999999996
+        ],
+        "scale": [
+          0.38,
+          0.38,
+          0.7749999999999999
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cap",
+      "primitive": "cylinder",
+      "material_id": "gold",
+      "transform": {
+        "position": [
+          0.3315000000000001,
+          -0.06,
+          0.8025
+        ],
+        "scale": [
+          0.44,
+          0.44,
+          0.055
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "stage",
+      "primitive": "cylinder",
+      "material_id": "floor",
+      "transform": {
+        "position": [
+          0,
+          0.2,
+          -0.06
+        ],
+        "scale": [
+          3.1,
+          2.6,
+          0.12
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill0",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          -2.2,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.4
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill1",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          -1.65,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          0.95
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill2",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          -1.1,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.15
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill3",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          -0.55,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.4
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill4",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          0.0,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          0.95
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill5",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          0.55,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.15
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill6",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          1.1,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.4
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill7",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          1.65,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          0.95
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill8",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          2.2,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.15
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cloud0",
+      "primitive": "sphere",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          0.6000000000000001,
+          2.2,
+          1.45
+        ],
+        "scale": [
+          0.43,
+          0.32,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cloud1",
+      "primitive": "sphere",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          0.81,
+          2.2,
+          1.51
+        ],
+        "scale": [
+          0.43,
+          0.32,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cloud2",
+      "primitive": "sphere",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          1.02,
+          2.2,
+          1.45
+        ],
+        "scale": [
+          0.43,
+          0.32,
+          0.22
+        ]
+      }
+    }
+  ]
+}

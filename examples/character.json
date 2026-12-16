@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "id": "character_ada",
+  "name": "Ada",
+  "proportions": {
+    "height": 1.2,
+    "head_height": 0.3,
+    "head_width": 0.32,
+    "torso_height": 0.37,
+    "torso_width": 0.29,
+    "arm_length": 0.32
+  },
+  "colors": {
+    "head": "#b97851",
+    "torso": "#245ab3",
+    "limbs": "#35445e",
+    "nose": "#b97851",
+    "mouth": "#452b2a"
+  },
+  "eyes": {
+    "size": 0.15,
+    "separation": 0.35,
+    "sclera": "#fffaf0",
+    "iris": "#2c4944"
+  },
+  "facial_features": {
+    "nose_size": 0.13,
+    "mouth_width": 0.26
+  },
+  "personality": {
+    "summary": "Curious about how everyday objects work.",
+    "traits": ["curious", "patient"]
+  },
+  "expressions": ["neutral", "smile"],
+  "animation_clips": []
+}

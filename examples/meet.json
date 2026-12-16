@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "meet",
+  "name": "Walk, pause, cheer and sit",
+  "segments": [
+    {
+      "action": "Walking_A",
+      "count": 42,
+      "blend": 0,
+      "loop": true
+    },
+    {
+      "action": "Idle",
+      "count": 18,
+      "blend": 6,
+      "loop": true
+    },
+    {
+      "action": "Cheer",
+      "count": 38,
+      "blend": 6,
+      "loop": false
+    },
+    {
+      "action": "Sit_Floor_Down",
+      "count": 26,
+      "blend": 5,
+      "loop": false
+    },
+    {
+      "action": "Sit_Floor_Idle",
+      "count": 17,
+      "blend": 4,
+      "loop": true
+    }
+  ]
+}

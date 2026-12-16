@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "surprise",
+  "name": "Surprise and smile",
+  "duration_frames": 48,
+  "keys": [
+    {
+      "frame": 1,
+      "smile": 0.25,
+      "mouth_open": 0,
+      "mouth_round": 0,
+      "blink": 0
+    },
+    {
+      "frame": 5,
+      "smile": 0.6,
+      "mouth_open": 0.5,
+      "mouth_round": 0.2,
+      "blink": 0
+    },
+    {
+      "frame": 7,
+      "smile": 0.5,
+      "mouth_open": 0,
+      "mouth_round": 0.1,
+      "blink": 1
+    },
+    {
+      "frame": 9,
+      "smile": 0.8,
+      "mouth_open": 0.8,
+      "mouth_round": 0.25,
+      "blink": 0
+    },
+    {
+      "frame": 12,
+      "smile": 1,
+      "mouth_open": 0.05,
+      "mouth_round": 0,
+      "blink": 0
+    },
+    {
+      "frame": 15,
+      "smile": 0.2,
+      "mouth_open": 0.85,
+      "mouth_round": 1,
+      "blink": 0
+    },
+    {
+      "frame": 18,
+      "smile": 0.6,
+      "mouth_open": 0.16,
+      "mouth_round": 0.3,
+      "blink": 0
+    },
+    {
+      "frame": 21,
+      "smile": 1,
+      "mouth_open": 0.75,
+      "mouth_round": 0,
+      "blink": 0
+    },
+    {
+      "frame": 24,
+      "smile": 1,
+      "mouth_open": 0,
+      "mouth_round": 0,
+      "blink": 0
+    },
+    {
+      "frame": 27,
+      "smile": 0.9,
+      "mouth_open": 0.1,
+      "mouth_round": 0,
+      "blink": 1
+    },
+    {
+      "frame": 29,
+      "smile": 0.95,
+      "mouth_open": 0.5,
+      "mouth_round": 0,
+      "blink": 0
+    },
+    {
+      "frame": 33,
+      "smile": 0.25,
+      "mouth_open": 0.83,
+      "mouth_round": 1,
+      "blink": 0
+    },
+    {
+      "frame": 35,
+      "smile": 0.6,
+      "mouth_open": 0.3,
+      "mouth_round": 0.34,
+      "blink": 0
+    },
+    {
+      "frame": 40,
+      "smile": 1,
+      "mouth_open": 0.64,
+      "mouth_round": 0,
+      "blink": 0
+    },
+    {
+      "frame": 46,
+      "smile": 1,
+      "mouth_open": 0.06,
+      "mouth_round": 0,
+      "blink": 0
+    }
+  ]
+}

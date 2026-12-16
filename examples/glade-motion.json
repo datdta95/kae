@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "arrival",
+  "scene_id": "glade",
+  "name": "Forest meeting",
+  "fps": 24,
+  "duration_frames": 120,
+  "tracks": [
+    {
+      "object_id": "host",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "position": [
+              -1.55,
+              0.64,
+              0
+            ],
+            "scale": [
+              0.84,
+              0.84,
+              0.84
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              25
+            ]
+          }
+        },
+        {
+          "frame": 37,
+          "transform": {
+            "position": [
+              -1.15382,
+              -0.20961,
+              0
+            ],
+            "scale": [
+              0.84,
+              0.84,
+              0.84
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              25
+            ]
+          }
+        },
+        {
+          "frame": 41,
+          "transform": {
+            "position": [
+              -1.13039,
+              -0.25985,
+              0
+            ],
+            "scale": [
+              0.84,
+              0.84,
+              0.84
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              25
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "friend",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "position": [
+              1.55,
+              0.64,
+              0
+            ],
+            "scale": [
+              1.015,
+              1.015,
+              1.015
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -25
+            ]
+          }
+        },
+        {
+          "frame": 37,
+          "transform": {
+            "position": [
+              1.07128,
+              -0.38661,
+              0
+            ],
+            "scale": [
+              1.015,
+              1.015,
+              1.015
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -25
+            ]
+          }
+        },
+        {
+          "frame": 41,
+          "transform": {
+            "position": [
+              1.04297,
+              -0.44732,
+              0
+            ],
+            "scale": [
+              1.015,
+              1.015,
+              1.015
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -25
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "object_id": "host",
+      "file": "examples/mage.glb",
+      "sequence": "meet",
+      "ground": true,
+      "plant": true
+    },
+    {
+      "object_id": "friend",
+      "file": "examples/rogue.glb",
+      "sequence": "meet",
+      "ground": true,
+      "plant": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "delight",
+  "name": "Delight",
+  "duration_frames": 48,
+  "keys": [
+    {
+      "frame": 1,
+      "smile": 0.12,
+      "blink": 0
+    },
+    {
+      "frame": 6,
+      "smile": 0.75,
+      "blink": 0
+    },
+    {
+      "frame": 8,
+      "smile": 0.87,
+      "blink": 1
+    },
+    {
+      "frame": 10,
+      "smile": 1,
+      "blink": 0
+    },
+    {
+      "frame": 31,
+      "smile": 1,
+      "blink": 0
+    },
+    {
+      "frame": 33,
+      "smile": 1,
+      "blink": 1
+    },
+    {
+      "frame": 35,
+      "smile": 1,
+      "blink": 0
+    },
+    {
+      "frame": 48,
+      "smile": 0.4,
+      "blink": 0
+    }
+  ]
+}

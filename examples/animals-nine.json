@@ -1,0 +1,9358 @@
+{
+ "id": "animals-nine",
+ "name": "Chín con vật",
+ "schema_version": 1,
+ "actions": {
+  "blink": {
+   "group": "eye",
+   "keys": [
+    {
+     "at": 0,
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "at": 0.41,
+     "scale": [
+      1,
+      1,
+      0.08
+     ]
+    },
+    {
+     "at": 0.6,
+     "scale": [
+      1,
+      1,
+      0.08
+     ]
+    },
+    {
+     "at": 1,
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "wingL": {
+   "group": "wingL",
+   "keys": [
+    {
+     "at": 0,
+     "position": [
+      -0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 0.25,
+     "position": [
+      -0.098,
+      0,
+      0.165
+     ],
+     "rotation_deg": [
+      0,
+      -35,
+      0
+     ]
+    },
+    {
+     "at": 0.5,
+     "position": [
+      -0.049,
+      0,
+      0.0825
+     ],
+     "rotation_deg": [
+      0,
+      -17.5,
+      0
+     ]
+    },
+    {
+     "at": 0.75,
+     "position": [
+      -0.09016,
+      0,
+      0.15180000000000002
+     ],
+     "rotation_deg": [
+      0,
+      -32.2,
+      0
+     ]
+    },
+    {
+     "at": 1,
+     "position": [
+      -0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "wingR": {
+   "group": "wingR",
+   "keys": [
+    {
+     "at": 0,
+     "position": [
+      0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 0.25,
+     "position": [
+      0.098,
+      0,
+      0.165
+     ],
+     "rotation_deg": [
+      0,
+      35,
+      0
+     ]
+    },
+    {
+     "at": 0.5,
+     "position": [
+      0.049,
+      0,
+      0.0825
+     ],
+     "rotation_deg": [
+      0,
+      17.5,
+      0
+     ]
+    },
+    {
+     "at": 0.75,
+     "position": [
+      0.09016,
+      0,
+      0.15180000000000002
+     ],
+     "rotation_deg": [
+      0,
+      32.2,
+      0
+     ]
+    },
+    {
+     "at": 1,
+     "position": [
+      0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "legL": {
+   "group": "legL",
+   "keys": [
+    {
+     "at": 0,
+     "position": [
+      -0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 0.25,
+     "position": [
+      -0.098,
+      0,
+      0.165
+     ],
+     "rotation_deg": [
+      -34,
+      -35,
+      0
+     ]
+    },
+    {
+     "at": 0.5,
+     "position": [
+      -0.049,
+      0,
+      0.0825
+     ],
+     "rotation_deg": [
+      -17.0,
+      -17.5,
+      0
+     ]
+    },
+    {
+     "at": 0.75,
+     "position": [
+      -0.09016,
+      0,
+      0.15180000000000002
+     ],
+     "rotation_deg": [
+      -31.28,
+      -32.2,
+      0
+     ]
+    },
+    {
+     "at": 1,
+     "position": [
+      -0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "legR": {
+   "group": "legR",
+   "keys": [
+    {
+     "at": 0,
+     "position": [
+      0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 0.25,
+     "position": [
+      0.098,
+      0,
+      0.165
+     ],
+     "rotation_deg": [
+      34,
+      35,
+      0
+     ]
+    },
+    {
+     "at": 0.5,
+     "position": [
+      0.049,
+      0,
+      0.0825
+     ],
+     "rotation_deg": [
+      17.0,
+      17.5,
+      0
+     ]
+    },
+    {
+     "at": 0.75,
+     "position": [
+      0.09016,
+      0,
+      0.15180000000000002
+     ],
+     "rotation_deg": [
+      31.28,
+      32.2,
+      0
+     ]
+    },
+    {
+     "at": 1,
+     "position": [
+      0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "tail": {
+   "group": "tail",
+   "keys": [
+    {
+     "at": 0,
+     "position": [
+      0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 0.25,
+     "position": [
+      0.098,
+      0,
+      0.165
+     ],
+     "rotation_deg": [
+      0,
+      35,
+      0
+     ]
+    },
+    {
+     "at": 0.5,
+     "position": [
+      0.049,
+      0,
+      0.0825
+     ],
+     "rotation_deg": [
+      0,
+      17.5,
+      0
+     ]
+    },
+    {
+     "at": 0.75,
+     "position": [
+      0.09016,
+      0,
+      0.15180000000000002
+     ],
+     "rotation_deg": [
+      0,
+      32.2,
+      0
+     ]
+    },
+    {
+     "at": 1,
+     "position": [
+      0.0,
+      0,
+      0.0
+     ],
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "breathe": {
+   "group": null,
+   "keys": [
+    {
+     "at": 0,
+     "position": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "at": 0.45,
+     "position": [
+      0,
+      0,
+      0.021
+     ]
+    },
+    {
+     "at": 1,
+     "position": [
+      0,
+      0,
+      0.0
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "frog": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c13",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.54,
+       0,
+       0.32
+      ],
+      "scale": [
+       0.58,
+       0.6,
+       0.6
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c14",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.5,
+       -0.26,
+       0.11
+      ],
+      "scale": [
+       0.56,
+       0.61,
+       0.19
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c15",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.395,
+       -0.04,
+       1.34
+      ],
+      "scale": [
+       0.658,
+       0.68,
+       0.69
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c16",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.395,
+       -0.255,
+       1.37
+      ],
+      "scale": [
+       0.503,
+       0.39,
+       0.5
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c13",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.54,
+       0,
+       0.32
+      ],
+      "scale": [
+       0.58,
+       0.6,
+       0.6
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c14",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.5,
+       -0.26,
+       0.11
+      ],
+      "scale": [
+       0.56,
+       0.61,
+       0.19
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c15",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.395,
+       -0.04,
+       1.34
+      ],
+      "scale": [
+       0.658,
+       0.68,
+       0.69
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c16",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.395,
+       -0.255,
+       1.37
+      ],
+      "scale": [
+       0.503,
+       0.39,
+       0.5
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c17",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.64
+      ],
+      "scale": [
+       1.35,
+       1.07,
+       1.14
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c18",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.29,
+       0.58
+      ],
+      "scale": [
+       0.94,
+       0.64,
+       0.96
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c19",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.19,
+       0.99
+      ],
+      "scale": [
+       1.61,
+       1.16,
+       0.85
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c20",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.39,
+       -0.443,
+       1.39
+      ],
+      "scale": [
+       0.215,
+       0.135,
+       0.255
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c21",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.42200000000000004,
+       -0.509,
+       1.436
+      ],
+      "scale": [
+       0.072,
+       0.03,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c22",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.5,
+       -0.417,
+       1.23
+      ],
+      "scale": [
+       0.18,
+       0.078,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c20",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.39,
+       -0.443,
+       1.39
+      ],
+      "scale": [
+       0.215,
+       0.135,
+       0.255
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c21",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.358,
+       -0.509,
+       1.436
+      ],
+      "scale": [
+       0.072,
+       0.03,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c22",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.5,
+       -0.417,
+       1.23
+      ],
+      "scale": [
+       0.18,
+       0.078,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       -0.28200000000000003,
+       -0.632,
+       0.972
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       -0.235,
+       -0.676,
+       0.9500000000000001
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       -0.188,
+       -0.712,
+       0.932
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       -0.14100000000000001,
+       -0.74,
+       0.918
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       -0.094,
+       -0.76,
+       0.908
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       -0.047,
+       -0.772,
+       0.902
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.0,
+       -0.776,
+       0.9
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.047,
+       -0.772,
+       0.902
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.094,
+       -0.76,
+       0.908
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.14100000000000001,
+       -0.74,
+       0.918
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.188,
+       -0.712,
+       0.932
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.235,
+       -0.676,
+       0.9500000000000001
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c23",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.28200000000000003,
+       -0.632,
+       0.972
+      ],
+      "scale": [
+       0.066,
+       0.038,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p29"
+  },
+  "duck": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c24",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingL"
+     ],
+     "transform": {
+      "position": [
+       -0.62,
+       0,
+       0.53
+      ],
+      "scale": [
+       0.5,
+       0.62,
+       0.88
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c25",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.31,
+       -0.06,
+       -0.15
+      ],
+      "scale": [
+       0.44,
+       0.69,
+       0.164
+      ],
+      "rotation_deg": [
+       25,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c24",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingR"
+     ],
+     "transform": {
+      "position": [
+       0.62,
+       0,
+       0.53
+      ],
+      "scale": [
+       0.5,
+       0.62,
+       0.88
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c25",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.31,
+       -0.06,
+       -0.15
+      ],
+      "scale": [
+       0.44,
+       0.69,
+       0.164
+      ],
+      "rotation_deg": [
+       25,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c26",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.49
+      ],
+      "scale": [
+       1.47,
+       1.44,
+       1.245
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c27",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.36,
+       0.45
+      ],
+      "scale": [
+       1.12,
+       0.81,
+       1
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c28",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.19,
+       1.37
+      ],
+      "scale": [
+       1.41,
+       1.23,
+       1.32
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c29",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.045,
+       -0.15,
+       2
+      ],
+      "scale": [
+       0.17,
+       0.17,
+       0.37
+      ],
+      "rotation_deg": [
+       0,
+       30,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c20",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.287,
+       -0.734,
+       1.43
+      ],
+      "scale": [
+       0.215,
+       0.135,
+       0.255
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c21",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.31899999999999995,
+       -0.8,
+       1.476
+      ],
+      "scale": [
+       0.072,
+       0.03,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c22",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.39699999999999996,
+       -0.708,
+       1.27
+      ],
+      "scale": [
+       0.18,
+       0.078,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c20",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.287,
+       -0.734,
+       1.43
+      ],
+      "scale": [
+       0.215,
+       0.135,
+       0.255
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c21",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.255,
+       -0.8,
+       1.476
+      ],
+      "scale": [
+       0.072,
+       0.03,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c22",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.39699999999999996,
+       -0.708,
+       1.27
+      ],
+      "scale": [
+       0.18,
+       0.078,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c30",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.83,
+       1.222
+      ],
+      "scale": [
+       0.74,
+       0.58,
+       0.225
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c31",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.31,
+       -0.01,
+       -0.017
+      ],
+      "scale": [
+       0.103,
+       0.13,
+       0.49
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c31",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.31,
+       -0.01,
+       -0.017
+      ],
+      "scale": [
+       0.103,
+       0.13,
+       0.49
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p14"
+  },
+  "fish": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c32",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       -0.88,
+       0,
+       0.42
+      ],
+      "scale": [
+       0.38,
+       0.28,
+       0.76
+      ],
+      "rotation_deg": [
+       0,
+       38,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c33",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.2,
+       -0.32,
+       0.54
+      ],
+      "scale": [
+       0.45,
+       0.34,
+       0.32
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c34",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.31,
+       -0.346,
+       0.82
+      ],
+      "scale": [
+       0.23,
+       0.12,
+       0.26
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c35",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.33,
+       -0.39,
+       0.82
+      ],
+      "scale": [
+       0.18,
+       0.115,
+       0.21
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c4",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.36,
+       -0.45,
+       0.87
+      ],
+      "scale": [
+       0.064,
+       0.03,
+       0.062
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c32",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       -0.88,
+       0,
+       0.78
+      ],
+      "scale": [
+       0.38,
+       0.28,
+       0.76
+      ],
+      "rotation_deg": [
+       0,
+       -38,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c33",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.2,
+       0.32,
+       0.54
+      ],
+      "scale": [
+       0.45,
+       0.34,
+       0.32
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c34",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.31,
+       0.346,
+       0.82
+      ],
+      "scale": [
+       0.23,
+       0.12,
+       0.26
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c35",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.33,
+       0.39,
+       0.82
+      ],
+      "scale": [
+       0.18,
+       0.115,
+       0.21
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c4",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.36,
+       0.45,
+       0.87
+      ],
+      "scale": [
+       0.064,
+       0.03,
+       0.062
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c36",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.65
+      ],
+      "scale": [
+       1.55,
+       0.85,
+       1.123
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c37",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.16,
+       0,
+       0.65
+      ],
+      "scale": [
+       0.35,
+       0.89,
+       1.18
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c38",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.1,
+       0,
+       1.14
+      ],
+      "scale": [
+       0.58,
+       0.25,
+       0.34
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c39",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0.69,
+       -0.1,
+       0.562
+      ],
+      "scale": [
+       0.24,
+       0.38,
+       0.14
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p13"
+  },
+  "zebra": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.24300000000000002,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.24300000000000002,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.41500000000000004,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.41500000000000004,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.24300000000000002,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.24300000000000002,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.41500000000000004,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.41500000000000004,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.82
+      ],
+      "scale": [
+       1.16,
+       1.04,
+       1.11
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.321,
+       -0.369,
+       0.58
+      ],
+      "scale": [
+       0.532,
+       0.16,
+       0.109
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       -37
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.321,
+       -0.369,
+       0.826
+      ],
+      "scale": [
+       0.532,
+       0.16,
+       0.109
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       -37
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.321,
+       -0.369,
+       1.072
+      ],
+      "scale": [
+       0.532,
+       0.16,
+       0.109
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       -37
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.243,
+       -0.28,
+       0.265
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.243,
+       -0.28,
+       0.34600000000000003
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.243,
+       -0.28,
+       0.42700000000000005
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.243,
+       -0.28,
+       0.508
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.321,
+       -0.369,
+       0.58
+      ],
+      "scale": [
+       0.532,
+       0.16,
+       0.109
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       37
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.321,
+       -0.369,
+       0.826
+      ],
+      "scale": [
+       0.532,
+       0.16,
+       0.109
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       37
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.321,
+       -0.369,
+       1.072
+      ],
+      "scale": [
+       0.532,
+       0.16,
+       0.109
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       37
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.243,
+       -0.28,
+       0.265
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.243,
+       -0.28,
+       0.34600000000000003
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.243,
+       -0.28,
+       0.42700000000000005
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.243,
+       -0.28,
+       0.508
+      ],
+      "scale": [
+       0.284,
+       0.297,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.12,
+       1.58
+      ],
+      "scale": [
+       1.39,
+       1.061,
+       1.16
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.512,
+       -0.047,
+       2.078
+      ],
+      "scale": [
+       0.292,
+       0.264,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       -23,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.525,
+       -0.159,
+       2.119
+      ],
+      "scale": [
+       0.162,
+       0.096,
+       0.39
+      ],
+      "rotation_deg": [
+       0,
+       -23,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.507,
+       -0.415,
+       1.826
+      ],
+      "scale": [
+       0.363,
+       0.137,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       -26,
+       -48
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.507,
+       -0.415,
+       1.673
+      ],
+      "scale": [
+       0.363,
+       0.137,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       -26,
+       -48
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.507,
+       -0.415,
+       1.52
+      ],
+      "scale": [
+       0.363,
+       0.137,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       -26,
+       -48
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.178,
+       -0.501,
+       1.9540000000000002
+      ],
+      "scale": [
+       0.105,
+       0.208,
+       0.37
+      ],
+      "rotation_deg": [
+       0,
+       27,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p30",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.412,
+       -0.523,
+       1.482
+      ],
+      "scale": [
+       0.207,
+       0.077,
+       0.101
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p31",
+     "material_id": "c84",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.512,
+       -0.047,
+       2.078
+      ],
+      "scale": [
+       0.292,
+       0.264,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       23,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p32",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.525,
+       -0.159,
+       2.119
+      ],
+      "scale": [
+       0.162,
+       0.096,
+       0.39
+      ],
+      "rotation_deg": [
+       0,
+       23,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p33",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.507,
+       -0.415,
+       1.826
+      ],
+      "scale": [
+       0.363,
+       0.137,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       26,
+       48
+      ]
+     }
+    },
+    {
+     "id": "p34",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.507,
+       -0.415,
+       1.673
+      ],
+      "scale": [
+       0.363,
+       0.137,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       26,
+       48
+      ]
+     }
+    },
+    {
+     "id": "p35",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.507,
+       -0.415,
+       1.52
+      ],
+      "scale": [
+       0.363,
+       0.137,
+       0.082
+      ],
+      "rotation_deg": [
+       0,
+       26,
+       48
+      ]
+     }
+    },
+    {
+     "id": "p36",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.178,
+       -0.501,
+       1.9540000000000002
+      ],
+      "scale": [
+       0.105,
+       0.208,
+       0.37
+      ],
+      "rotation_deg": [
+       0,
+       -27,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p37",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.412,
+       -0.523,
+       1.482
+      ],
+      "scale": [
+       0.207,
+       0.077,
+       0.101
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p38",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.13,
+       -0.106,
+       2.19
+      ],
+      "scale": [
+       0.196,
+       0.447,
+       0.397
+      ],
+      "rotation_deg": [
+       0,
+       -5.8500000000000005,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p39",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.106,
+       2.19
+      ],
+      "scale": [
+       0.196,
+       0.447,
+       0.397
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p40",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.13,
+       -0.106,
+       2.19
+      ],
+      "scale": [
+       0.196,
+       0.447,
+       0.397
+      ],
+      "rotation_deg": [
+       0,
+       5.8500000000000005,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p41",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.527,
+       1.967
+      ],
+      "scale": [
+       0.116,
+       0.208,
+       0.423
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p42",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.278,
+       -0.608,
+       1.647
+      ],
+      "scale": [
+       0.188,
+       0.125,
+       0.23312
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p43",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.30600000000000005,
+       -0.667,
+       1.684
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p44",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.24500000000000002,
+       -0.666,
+       1.603
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p45",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.278,
+       -0.608,
+       1.647
+      ],
+      "scale": [
+       0.188,
+       0.125,
+       0.23312
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p46",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.25,
+       -0.667,
+       1.684
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p47",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.31100000000000005,
+       -0.666,
+       1.603
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p48",
+     "material_id": "c89",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.589,
+       1.344
+      ],
+      "scale": [
+       0.89,
+       0.513,
+       0.494
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p49",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.137,
+       -0.828,
+       1.3820000000000001
+      ],
+      "scale": [
+       0.078,
+       0.038,
+       0.098
+      ],
+      "rotation_deg": [
+       0,
+       -18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p50",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.137,
+       -0.828,
+       1.3820000000000001
+      ],
+      "scale": [
+       0.078,
+       0.038,
+       0.098
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p51",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.829,
+       1.262
+      ],
+      "scale": [
+       0.185,
+       0.052,
+       0.039
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p51"
+  },
+  "cow": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.24300000000000002,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.24300000000000002,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.41500000000000004,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.41500000000000004,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.24300000000000002,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.24300000000000002,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.41500000000000004,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.61
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.41500000000000004,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.82
+      ],
+      "scale": [
+       1.16,
+       1.04,
+       1.11
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.37,
+       -0.334,
+       0.714
+      ],
+      "scale": [
+       0.37,
+       0.186,
+       0.476
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       -40
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.37,
+       -0.334,
+       0.9299999999999999
+      ],
+      "scale": [
+       0.37,
+       0.186,
+       0.476
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       40
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c91",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.025,
+       1.112
+      ],
+      "scale": [
+       1.12,
+       1.08,
+       0.159
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.583,
+       1.008
+      ],
+      "scale": [
+       0.203,
+       0.174,
+       0.208
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.658,
+       0.976
+      ],
+      "scale": [
+       0.116,
+       0.028,
+       0.032
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.12,
+       1.59
+      ],
+      "scale": [
+       1.39,
+       1.061,
+       1.16
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.696,
+       -0.043,
+       1.874
+      ],
+      "scale": [
+       0.597,
+       0.297,
+       0.296
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.762,
+       -0.16,
+       1.889
+      ],
+      "scale": [
+       0.347,
+       0.094,
+       0.145
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c93",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.311,
+       -0.064,
+       2.148
+      ],
+      "scale": [
+       0.14,
+       0.17,
+       0.416
+      ],
+      "rotation_deg": [
+       0,
+       -16,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.412,
+       -0.523,
+       1.492
+      ],
+      "scale": [
+       0.207,
+       0.077,
+       0.101
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.696,
+       -0.043,
+       1.874
+      ],
+      "scale": [
+       0.597,
+       0.297,
+       0.296
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.762,
+       -0.16,
+       1.889
+      ],
+      "scale": [
+       0.347,
+       0.094,
+       0.145
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c93",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.311,
+       -0.064,
+       2.148
+      ],
+      "scale": [
+       0.14,
+       0.17,
+       0.416
+      ],
+      "rotation_deg": [
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.412,
+       -0.523,
+       1.492
+      ],
+      "scale": [
+       0.207,
+       0.077,
+       0.101
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c85",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.339,
+       -0.474,
+       1.827
+      ],
+      "scale": [
+       0.496,
+       0.221,
+       0.502
+      ],
+      "rotation_deg": [
+       0,
+       -17,
+       -32
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.281,
+       -0.58,
+       1.679
+      ],
+      "scale": [
+       0.272,
+       0.153,
+       0.321
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.278,
+       -0.608,
+       1.657
+      ],
+      "scale": [
+       0.188,
+       0.125,
+       0.23312
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.30600000000000005,
+       -0.667,
+       1.694
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.24500000000000002,
+       -0.666,
+       1.613
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.278,
+       -0.608,
+       1.657
+      ],
+      "scale": [
+       0.188,
+       0.125,
+       0.23312
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.25,
+       -0.667,
+       1.694
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p30",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.31100000000000005,
+       -0.666,
+       1.613
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p31",
+     "material_id": "c94",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.589,
+       1.354
+      ],
+      "scale": [
+       0.89,
+       0.513,
+       0.494
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p32",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.137,
+       -0.828,
+       1.3920000000000001
+      ],
+      "scale": [
+       0.078,
+       0.038,
+       0.098
+      ],
+      "rotation_deg": [
+       0,
+       -18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p33",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.137,
+       -0.828,
+       1.3920000000000001
+      ],
+      "scale": [
+       0.078,
+       0.038,
+       0.098
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p34",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.829,
+       1.272
+      ],
+      "scale": [
+       0.185,
+       0.052,
+       0.039
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p34"
+  },
+  "giraffe": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.24300000000000002,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.84
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.24300000000000002,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.41500000000000004,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.84
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.41500000000000004,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.24300000000000002,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.84
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.24300000000000002,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.41500000000000004,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.84
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.41500000000000004,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.95
+      ],
+      "scale": [
+       1.16,
+       1.04,
+       1.11
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.128,
+       -0.202,
+       1.3539999999999999
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       -28
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.128,
+       -0.202,
+       1.7089999999999999
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       -28
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.128,
+       -0.202,
+       2.064
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       -28
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.128,
+       -0.202,
+       2.419
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       -28
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.128,
+       -0.202,
+       2.774
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       -28
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.28,
+       -0.43,
+       0.78
+      ],
+      "scale": [
+       0.245,
+       0.145,
+       0.215
+      ],
+      "rotation_deg": [
+       0,
+       30,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.43,
+       -0.314,
+       1.1
+      ],
+      "scale": [
+       0.245,
+       0.145,
+       0.215
+      ],
+      "rotation_deg": [
+       0,
+       30,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       -0.112,
+       -0.468,
+       1.19
+      ],
+      "scale": [
+       0.245,
+       0.145,
+       0.215
+      ],
+      "rotation_deg": [
+       0,
+       30,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       2.21
+      ],
+      "scale": [
+       0.51,
+       0.56,
+       2.72
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.128,
+       -0.202,
+       1.566
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       28
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.128,
+       -0.202,
+       1.921
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       28
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.128,
+       -0.202,
+       2.276
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       28
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.128,
+       -0.202,
+       2.631
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       28
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.128,
+       -0.202,
+       2.9859999999999998
+      ],
+      "scale": [
+       0.19,
+       0.11,
+       0.246
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       28
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.28,
+       -0.43,
+       0.78
+      ],
+      "scale": [
+       0.245,
+       0.145,
+       0.215
+      ],
+      "rotation_deg": [
+       0,
+       -30,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.43,
+       -0.314,
+       1.1
+      ],
+      "scale": [
+       0.245,
+       0.145,
+       0.215
+      ],
+      "rotation_deg": [
+       0,
+       -30,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0.112,
+       -0.468,
+       1.19
+      ],
+      "scale": [
+       0.245,
+       0.145,
+       0.215
+      ],
+      "rotation_deg": [
+       0,
+       -30,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.12,
+       3.69
+      ],
+      "scale": [
+       1.26,
+       1.061,
+       1.16
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.696,
+       -0.043,
+       3.9739999999999998
+      ],
+      "scale": [
+       0.597,
+       0.297,
+       0.296
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.762,
+       -0.16,
+       3.989
+      ],
+      "scale": [
+       0.347,
+       0.094,
+       0.145
+      ],
+      "rotation_deg": [
+       0,
+       22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.311,
+       -0.064,
+       4.248
+      ],
+      "scale": [
+       0.14,
+       0.17,
+       0.416
+      ],
+      "rotation_deg": [
+       0,
+       -16,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p30",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.36,
+       -0.074,
+       4.404
+      ],
+      "scale": [
+       0.19,
+       0.196,
+       0.19
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p31",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.412,
+       -0.491,
+       3.592
+      ],
+      "scale": [
+       0.207,
+       0.077,
+       0.101
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p32",
+     "material_id": "c92",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.696,
+       -0.043,
+       3.9739999999999998
+      ],
+      "scale": [
+       0.597,
+       0.297,
+       0.296
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p33",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.762,
+       -0.16,
+       3.989
+      ],
+      "scale": [
+       0.347,
+       0.094,
+       0.145
+      ],
+      "rotation_deg": [
+       0,
+       -22,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p34",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.311,
+       -0.064,
+       4.248
+      ],
+      "scale": [
+       0.14,
+       0.17,
+       0.416
+      ],
+      "rotation_deg": [
+       0,
+       16,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p35",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.36,
+       -0.074,
+       4.404
+      ],
+      "scale": [
+       0.19,
+       0.196,
+       0.19
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p36",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.412,
+       -0.491,
+       3.592
+      ],
+      "scale": [
+       0.207,
+       0.077,
+       0.101
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p37",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.199,
+       -0.528,
+       4.0
+      ],
+      "scale": [
+       0.181,
+       0.119,
+       0.17
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p38",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.161,
+       -0.547,
+       4.01
+      ],
+      "scale": [
+       0.24,
+       0.121,
+       0.18
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p39",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.278,
+       -0.608,
+       3.757
+      ],
+      "scale": [
+       0.176,
+       0.125,
+       0.21824
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p40",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.30600000000000005,
+       -0.667,
+       3.794
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p41",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.24500000000000002,
+       -0.666,
+       3.713
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p42",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.278,
+       -0.608,
+       3.757
+      ],
+      "scale": [
+       0.176,
+       0.125,
+       0.21824
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p43",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.25,
+       -0.667,
+       3.794
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p44",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.31100000000000005,
+       -0.666,
+       3.713
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p45",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.589,
+       3.4539999999999997
+      ],
+      "scale": [
+       0.794,
+       0.513,
+       0.494
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p46",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.137,
+       -0.828,
+       3.492
+      ],
+      "scale": [
+       0.078,
+       0.038,
+       0.098
+      ],
+      "rotation_deg": [
+       0,
+       -18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p47",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.137,
+       -0.828,
+       3.492
+      ],
+      "scale": [
+       0.078,
+       0.038,
+       0.098
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p48",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.829,
+       3.372
+      ],
+      "scale": [
+       0.185,
+       0.052,
+       0.039
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p48"
+  },
+  "elephant": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.28400000000000003,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.644
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c98",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.28400000000000003,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.45599999999999996,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.644
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c98",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.45599999999999996,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.28400000000000003,
+       -0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.644
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c98",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.28400000000000003,
+       -0.31200000000000006,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.45599999999999996,
+       0.28,
+       0.34
+      ],
+      "scale": [
+       0.275,
+       0.295,
+       0.644
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c98",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.45599999999999996,
+       0.24800000000000003,
+       0.11
+      ],
+      "scale": [
+       0.302,
+       0.352,
+       0.22
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0.02,
+       0.854
+      ],
+      "scale": [
+       1.244,
+       1.096,
+       1.167
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c99",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.427,
+       0.754
+      ],
+      "scale": [
+       0.769,
+       0.25,
+       0.78
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.738,
+       0.006,
+       1.64
+      ],
+      "scale": [
+       0.773,
+       0.407,
+       1.243
+      ],
+      "rotation_deg": [
+       0,
+       -17,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c100",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.757,
+       -0.112,
+       1.631
+      ],
+      "scale": [
+       0.603,
+       0.296,
+       0.97
+      ],
+      "rotation_deg": [
+       0,
+       -17,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.794,
+       -0.202,
+       1.634
+      ],
+      "scale": [
+       0.397,
+       0.163,
+       0.644
+      ],
+      "rotation_deg": [
+       0,
+       -17,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.738,
+       0.006,
+       1.64
+      ],
+      "scale": [
+       0.773,
+       0.407,
+       1.243
+      ],
+      "rotation_deg": [
+       0,
+       17,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c100",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.757,
+       -0.112,
+       1.631
+      ],
+      "scale": [
+       0.603,
+       0.296,
+       0.97
+      ],
+      "rotation_deg": [
+       0,
+       17,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.794,
+       -0.202,
+       1.634
+      ],
+      "scale": [
+       0.397,
+       0.163,
+       0.644
+      ],
+      "rotation_deg": [
+       0,
+       17,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.138,
+       1.692
+      ],
+      "scale": [
+       1.456,
+       1.205,
+       1.352
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.31,
+       -0.698,
+       1.759
+      ],
+      "scale": [
+       0.194,
+       0.125,
+       0.24056
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.338,
+       -0.7569999999999999,
+       1.7959999999999998
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.277,
+       -0.756,
+       1.7149999999999999
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.31,
+       -0.698,
+       1.759
+      ],
+      "scale": [
+       0.194,
+       0.125,
+       0.24056
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.282,
+       -0.7569999999999999,
+       1.7959999999999998
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.34299999999999997,
+       -0.756,
+       1.7149999999999999
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.454,
+       -0.59,
+       1.535
+      ],
+      "scale": [
+       0.227,
+       0.087,
+       0.139
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -36
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.254,
+       -0.627,
+       1.336
+      ],
+      "scale": [
+       0.114,
+       0.171,
+       0.271
+      ],
+      "rotation_deg": [
+       0,
+       26,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.454,
+       -0.59,
+       1.535
+      ],
+      "scale": [
+       0.227,
+       0.087,
+       0.139
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       36
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.254,
+       -0.627,
+       1.336
+      ],
+      "scale": [
+       0.114,
+       0.171,
+       0.271
+      ],
+      "rotation_deg": [
+       0,
+       -26,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.67,
+       1.392
+      ],
+      "scale": [
+       0.36,
+       0.052,
+       0.039
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.78,
+       1.577
+      ],
+      "scale": [
+       0.344,
+       0.344,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.802,
+       1.46
+      ],
+      "scale": [
+       0.32899999999999996,
+       0.32899999999999996,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p30",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.8240000000000001,
+       1.345
+      ],
+      "scale": [
+       0.31399999999999995,
+       0.31399999999999995,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p31",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.015,
+       -0.8460000000000001,
+       1.23
+      ],
+      "scale": [
+       0.299,
+       0.299,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p32",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.046,
+       -0.868,
+       1.127
+      ],
+      "scale": [
+       0.284,
+       0.284,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p33",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.108,
+       -0.89,
+       1.03
+      ],
+      "scale": [
+       0.26899999999999996,
+       0.26899999999999996,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p34",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.211,
+       -0.912,
+       0.972
+      ],
+      "scale": [
+       0.254,
+       0.254,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p35",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.313,
+       -0.934,
+       0.985
+      ],
+      "scale": [
+       0.239,
+       0.239,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p36",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.397,
+       -0.956,
+       1.039
+      ],
+      "scale": [
+       0.22399999999999998,
+       0.22399999999999998,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p37",
+     "material_id": "c97",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.433,
+       -0.978,
+       1.116
+      ],
+      "scale": [
+       0.20899999999999996,
+       0.20899999999999996,
+       0.276
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p38",
+     "material_id": "c101",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.438,
+       -0.99,
+       1.196
+      ],
+      "scale": [
+       0.264,
+       0.242,
+       0.163
+      ],
+      "rotation_deg": [
+       0,
+       -15,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p39",
+     "material_id": "c102",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.397,
+       -1.063,
+       1.239
+      ],
+      "scale": [
+       0.05,
+       0.079,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p40",
+     "material_id": "c102",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "trunk"
+     ],
+     "transform": {
+      "position": [
+       0.481,
+       -1.063,
+       1.239
+      ],
+      "scale": [
+       0.05,
+       0.079,
+       0.042
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p27"
+  },
+  "cat": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.723
+      ],
+      "scale": [
+       1.09,
+       0.929,
+       1.099
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.372,
+       0.719
+      ],
+      "scale": [
+       0.675,
+       0.23,
+       0.776
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.416,
+       0.29,
+       0.396
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.588,
+       0.29,
+       0.372
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.729,
+       0.29,
+       0.42
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.856,
+       0.29,
+       0.532
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.923,
+       0.29,
+       0.685
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.963,
+       0.29,
+       0.86
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.939,
+       0.29,
+       1.023
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       -16,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.846,
+       0.29,
+       1.163
+      ],
+      "scale": [
+       0.235,
+       0.237,
+       0.294
+      ],
+      "rotation_deg": [
+       0,
+       -16,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.408,
+       0.0,
+       0.365
+      ],
+      "scale": [
+       0.437,
+       0.613,
+       0.58
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.235,
+       -0.338,
+       0.437
+      ],
+      "scale": [
+       0.25,
+       0.321,
+       0.732
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.237,
+       -0.389,
+       0.127
+      ],
+      "scale": [
+       0.338,
+       0.423,
+       0.254
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.49,
+       -0.046,
+       1.96
+      ],
+      "scale": [
+       0.559,
+       0.47,
+       0.322
+      ],
+      "rotation_deg": [
+       0,
+       12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.522,
+       -0.046,
+       2.0789999999999997
+      ],
+      "scale": [
+       0.42900000000000005,
+       0.381,
+       0.271
+      ],
+      "rotation_deg": [
+       0,
+       12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.554,
+       -0.046,
+       2.198
+      ],
+      "scale": [
+       0.29900000000000004,
+       0.292,
+       0.22000000000000003
+      ],
+      "rotation_deg": [
+       0,
+       12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.586,
+       -0.046,
+       2.317
+      ],
+      "scale": [
+       0.16900000000000004,
+       0.20299999999999996,
+       0.169
+      ],
+      "rotation_deg": [
+       0,
+       12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.557,
+       -0.206,
+       2.096
+      ],
+      "scale": [
+       0.212,
+       0.124,
+       0.37
+      ],
+      "rotation_deg": [
+       0,
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.408,
+       0.0,
+       0.365
+      ],
+      "scale": [
+       0.437,
+       0.613,
+       0.58
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.235,
+       -0.338,
+       0.437
+      ],
+      "scale": [
+       0.25,
+       0.321,
+       0.732
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.237,
+       -0.389,
+       0.127
+      ],
+      "scale": [
+       0.338,
+       0.423,
+       0.254
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.49,
+       -0.046,
+       1.96
+      ],
+      "scale": [
+       0.559,
+       0.47,
+       0.322
+      ],
+      "rotation_deg": [
+       0,
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.522,
+       -0.046,
+       2.0789999999999997
+      ],
+      "scale": [
+       0.42900000000000005,
+       0.381,
+       0.271
+      ],
+      "rotation_deg": [
+       0,
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.554,
+       -0.046,
+       2.198
+      ],
+      "scale": [
+       0.29900000000000004,
+       0.292,
+       0.22000000000000003
+      ],
+      "rotation_deg": [
+       0,
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.586,
+       -0.046,
+       2.317
+      ],
+      "scale": [
+       0.16900000000000004,
+       0.20299999999999996,
+       0.169
+      ],
+      "rotation_deg": [
+       0,
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.557,
+       -0.206,
+       2.096
+      ],
+      "scale": [
+       0.212,
+       0.124,
+       0.37
+      ],
+      "rotation_deg": [
+       0,
+       12,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c103",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.119,
+       1.547
+      ],
+      "scale": [
+       1.55,
+       1.275,
+       1.31
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.125,
+       -0.72,
+       1.366
+      ],
+      "scale": [
+       0.393,
+       0.18,
+       0.3
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.458,
+       -0.626,
+       1.405
+      ],
+      "scale": [
+       0.225,
+       0.071,
+       0.116
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -32
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.625,
+       -0.664,
+       1.266
+      ],
+      "scale": [
+       0.475,
+       0.022,
+       0.023
+      ],
+      "rotation_deg": [
+       0,
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p30",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.625,
+       -0.664,
+       1.388
+      ],
+      "scale": [
+       0.475,
+       0.022,
+       0.023
+      ],
+      "rotation_deg": [
+       0,
+       9,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p31",
+     "material_id": "c96",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.125,
+       -0.72,
+       1.366
+      ],
+      "scale": [
+       0.393,
+       0.18,
+       0.3
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p32",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.458,
+       -0.626,
+       1.405
+      ],
+      "scale": [
+       0.225,
+       0.071,
+       0.116
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       32
+      ]
+     }
+    },
+    {
+     "id": "p33",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.625,
+       -0.664,
+       1.266
+      ],
+      "scale": [
+       0.475,
+       0.022,
+       0.023
+      ],
+      "rotation_deg": [
+       0,
+       9,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p34",
+     "material_id": "c90",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.625,
+       -0.664,
+       1.388
+      ],
+      "scale": [
+       0.475,
+       0.022,
+       0.023
+      ],
+      "rotation_deg": [
+       0,
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p35",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.166,
+       -0.572,
+       1.986
+      ],
+      "scale": [
+       0.097,
+       0.2,
+       0.34
+      ],
+      "rotation_deg": [
+       0,
+       -14,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p36",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.0,
+       -0.572,
+       1.986
+      ],
+      "scale": [
+       0.097,
+       0.2,
+       0.34
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p37",
+     "material_id": "c95",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.166,
+       -0.572,
+       1.986
+      ],
+      "scale": [
+       0.097,
+       0.2,
+       0.34
+      ],
+      "rotation_deg": [
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p38",
+     "material_id": "c104",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.814,
+       1.46
+      ],
+      "scale": [
+       0.16,
+       0.097,
+       0.094
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p39",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.303,
+       -0.709,
+       1.633
+      ],
+      "scale": [
+       0.234,
+       0.125,
+       0.29016000000000003
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p40",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.331,
+       -0.768,
+       1.67
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p41",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.27,
+       -0.767,
+       1.589
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p42",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.303,
+       -0.709,
+       1.633
+      ],
+      "scale": [
+       0.234,
+       0.125,
+       0.29016000000000003
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p43",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.27499999999999997,
+       -0.768,
+       1.67
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p44",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.33599999999999997,
+       -0.767,
+       1.589
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p45",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.804,
+       1.321
+      ],
+      "scale": [
+       0.146,
+       0.052,
+       0.039
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p45"
+  },
+  "rooster": {
+   "parts": [
+    {
+     "id": "p0",
+     "material_id": "c105",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.626,
+       0.41,
+       1.282
+      ],
+      "scale": [
+       0.306,
+       0.42,
+       1.025
+      ],
+      "rotation_deg": [
+       0,
+       33,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p1",
+     "material_id": "c106",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.681,
+       0.41,
+       1.084
+      ],
+      "scale": [
+       0.306,
+       0.42,
+       1.025
+      ],
+      "rotation_deg": [
+       0,
+       53,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p2",
+     "material_id": "c107",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "tail"
+     ],
+     "transform": {
+      "position": [
+       0.571,
+       0.41,
+       0.856
+      ],
+      "scale": [
+       0.306,
+       0.42,
+       1.025
+      ],
+      "rotation_deg": [
+       0,
+       75,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p3",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.236,
+       -0.021,
+       0.313
+      ],
+      "scale": [
+       0.116,
+       0.151,
+       0.478
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p4",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.32899999999999996,
+       -0.163,
+       0.072
+      ],
+      "scale": [
+       0.114,
+       0.418,
+       0.144
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -33
+      ]
+     }
+    },
+    {
+     "id": "p5",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.236,
+       -0.163,
+       0.072
+      ],
+      "scale": [
+       0.114,
+       0.418,
+       0.144
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p6",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legL"
+     ],
+     "transform": {
+      "position": [
+       -0.143,
+       -0.163,
+       0.072
+      ],
+      "scale": [
+       0.114,
+       0.418,
+       0.144
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       33
+      ]
+     }
+    },
+    {
+     "id": "p7",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.236,
+       -0.021,
+       0.313
+      ],
+      "scale": [
+       0.116,
+       0.151,
+       0.478
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p8",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.143,
+       -0.163,
+       0.072
+      ],
+      "scale": [
+       0.114,
+       0.418,
+       0.144
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -33
+      ]
+     }
+    },
+    {
+     "id": "p9",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.236,
+       -0.163,
+       0.072
+      ],
+      "scale": [
+       0.114,
+       0.418,
+       0.144
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "legR"
+     ],
+     "transform": {
+      "position": [
+       0.32899999999999996,
+       -0.163,
+       0.072
+      ],
+      "scale": [
+       0.114,
+       0.418,
+       0.144
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       33
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "material_id": "c109",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       0,
+       0.857
+      ],
+      "scale": [
+       1.179,
+       1.104,
+       1.105
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "material_id": "c108",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "body"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.403,
+       0.922
+      ],
+      "scale": [
+       0.935,
+       0.398,
+       0.931
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p13",
+     "material_id": "c110",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingL"
+     ],
+     "transform": {
+      "position": [
+       -0.547,
+       -0.138,
+       0.904
+      ],
+      "scale": [
+       0.387,
+       0.58,
+       0.781
+      ],
+      "rotation_deg": [
+       0,
+       -14,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "material_id": "c111",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingL"
+     ],
+     "transform": {
+      "position": [
+       -0.444,
+       -0.374,
+       0.779
+      ],
+      "scale": [
+       0.135,
+       0.128,
+       0.316
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "material_id": "c111",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingL"
+     ],
+     "transform": {
+      "position": [
+       -0.532,
+       -0.374,
+       0.8370000000000001
+      ],
+      "scale": [
+       0.135,
+       0.128,
+       0.316
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "material_id": "c111",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingL"
+     ],
+     "transform": {
+      "position": [
+       -0.62,
+       -0.374,
+       0.895
+      ],
+      "scale": [
+       0.135,
+       0.128,
+       0.316
+      ],
+      "rotation_deg": [
+       0,
+       18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p17",
+     "material_id": "c110",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingR"
+     ],
+     "transform": {
+      "position": [
+       0.547,
+       -0.138,
+       0.904
+      ],
+      "scale": [
+       0.387,
+       0.58,
+       0.781
+      ],
+      "rotation_deg": [
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "material_id": "c111",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingR"
+     ],
+     "transform": {
+      "position": [
+       0.444,
+       -0.374,
+       0.779
+      ],
+      "scale": [
+       0.135,
+       0.128,
+       0.316
+      ],
+      "rotation_deg": [
+       0,
+       -18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p19",
+     "material_id": "c111",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingR"
+     ],
+     "transform": {
+      "position": [
+       0.532,
+       -0.374,
+       0.8370000000000001
+      ],
+      "scale": [
+       0.135,
+       0.128,
+       0.316
+      ],
+      "rotation_deg": [
+       0,
+       -18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "material_id": "c111",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "wingR"
+     ],
+     "transform": {
+      "position": [
+       0.62,
+       -0.374,
+       0.895
+      ],
+      "scale": [
+       0.135,
+       0.128,
+       0.316
+      ],
+      "rotation_deg": [
+       0,
+       -18,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "material_id": "c112",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.159,
+       1.313
+      ],
+      "scale": [
+       1.058,
+       1.004,
+       0.874
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p22",
+     "material_id": "c113",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.218,
+       1.653
+      ],
+      "scale": [
+       1.197,
+       1.008,
+       0.966
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "material_id": "c114",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.198,
+       -0.199,
+       2.039
+      ],
+      "scale": [
+       0.263,
+       0.298,
+       0.534
+      ],
+      "rotation_deg": [
+       0,
+       -24,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "material_id": "c114",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.0,
+       -0.199,
+       2.12
+      ],
+      "scale": [
+       0.263,
+       0.298,
+       0.534
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "material_id": "c114",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.198,
+       -0.199,
+       2.039
+      ],
+      "scale": [
+       0.263,
+       0.298,
+       0.534
+      ],
+      "rotation_deg": [
+       0,
+       24,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p26",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.235,
+       -0.689,
+       1.699
+      ],
+      "scale": [
+       0.166,
+       0.125,
+       0.20584000000000002
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p27",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.263,
+       -0.748,
+       1.736
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p28",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       -0.20199999999999999,
+       -0.747,
+       1.655
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p29",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.235,
+       -0.689,
+       1.699
+      ],
+      "scale": [
+       0.166,
+       0.125,
+       0.20584000000000002
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p30",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.207,
+       -0.748,
+       1.736
+      ],
+      "scale": [
+       0.064,
+       0.036,
+       0.068
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p31",
+     "material_id": "c88",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "eye"
+     ],
+     "transform": {
+      "position": [
+       0.268,
+       -0.747,
+       1.655
+      ],
+      "scale": [
+       0.028,
+       0.018,
+       0.028
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p32",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.375,
+       -0.612,
+       1.55
+      ],
+      "scale": [
+       0.175,
+       0.071,
+       0.099
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       -35
+      ]
+     }
+    },
+    {
+     "id": "p33",
+     "material_id": "c114",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       -0.064,
+       -0.68,
+       1.252
+      ],
+      "scale": [
+       0.17,
+       0.209,
+       0.333
+      ],
+      "rotation_deg": [
+       0,
+       14,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p34",
+     "material_id": "c86",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.375,
+       -0.612,
+       1.55
+      ],
+      "scale": [
+       0.175,
+       0.071,
+       0.099
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       35
+      ]
+     }
+    },
+    {
+     "id": "p35",
+     "material_id": "c114",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0.064,
+       -0.68,
+       1.252
+      ],
+      "scale": [
+       0.17,
+       0.209,
+       0.333
+      ],
+      "rotation_deg": [
+       0,
+       -14,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p36",
+     "material_id": "c115",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.735,
+       1.444
+      ],
+      "scale": [
+       0.292,
+       0.295,
+       0.148
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p37",
+     "material_id": "c116",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "head"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.765,
+       1.531
+      ],
+      "scale": [
+       0.401,
+       0.432,
+       0.204
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "p38",
+     "material_id": "c87",
+     "kind": "solid",
+     "primitive": "sphere",
+     "groups": [
+      "mouth"
+     ],
+     "transform": {
+      "position": [
+       0,
+       -0.946,
+       1.47
+      ],
+      "scale": [
+       0.237,
+       0.052,
+       0.039
+      ],
+      "rotation_deg": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mouth": "p38"
+  }
+ },
+ "materials": [
+  {
+   "id": "c4",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "c13",
+   "color": [
+    0.3137254901960784,
+    0.7254901960784313,
+    0.396078431372549
+   ]
+  },
+  {
+   "id": "c14",
+   "color": [
+    0.6,
+    0.8745098039215686,
+    0.35294117647058826
+   ]
+  },
+  {
+   "id": "c15",
+   "color": [
+    0.4117647058823529,
+    0.803921568627451,
+    0.3176470588235294
+   ]
+  },
+  {
+   "id": "c16",
+   "color": [
+    1.0,
+    0.996078431372549,
+    0.8823529411764706
+   ]
+  },
+  {
+   "id": "c17",
+   "color": [
+    0.3843137254901961,
+    0.7764705882352941,
+    0.2980392156862745
+   ]
+  },
+  {
+   "id": "c18",
+   "color": [
+    1.0,
+    0.9372549019607843,
+    0.6666666666666666
+   ]
+  },
+  {
+   "id": "c19",
+   "color": [
+    0.5176470588235295,
+    0.8588235294117647,
+    0.3215686274509804
+   ]
+  },
+  {
+   "id": "c20",
+   "color": [
+    0.18823529411764706,
+    0.12549019607843137,
+    0.21176470588235294
+   ]
+  },
+  {
+   "id": "c21",
+   "color": [
+    1.0,
+    0.996078431372549,
+    0.9803921568627451
+   ]
+  },
+  {
+   "id": "c22",
+   "color": [
+    1.0,
+    0.5686274509803921,
+    0.5333333333333333
+   ]
+  },
+  {
+   "id": "c23",
+   "color": [
+    0.2549019607843137,
+    0.2627450980392157,
+    0.19607843137254902
+   ]
+  },
+  {
+   "id": "c24",
+   "color": [
+    1.0,
+    0.7176470588235294,
+    0.13333333333333333
+   ]
+  },
+  {
+   "id": "c25",
+   "color": [
+    1.0,
+    0.4627450980392157,
+    0.0784313725490196
+   ]
+  },
+  {
+   "id": "c26",
+   "color": [
+    1.0,
+    0.792156862745098,
+    0.1450980392156863
+   ]
+  },
+  {
+   "id": "c27",
+   "color": [
+    1.0,
+    0.9450980392156862,
+    0.6549019607843137
+   ]
+  },
+  {
+   "id": "c28",
+   "color": [
+    1.0,
+    0.8745098039215686,
+    0.2196078431372549
+   ]
+  },
+  {
+   "id": "c29",
+   "color": [
+    1.0,
+    0.796078431372549,
+    0.15294117647058825
+   ]
+  },
+  {
+   "id": "c30",
+   "color": [
+    0.9882352941176471,
+    0.4549019607843137,
+    0.08627450980392157
+   ]
+  },
+  {
+   "id": "c31",
+   "color": [
+    1.0,
+    0.5450980392156862,
+    0.1450980392156863
+   ]
+  },
+  {
+   "id": "c32",
+   "color": [
+    1.0,
+    0.5137254901960784,
+    0.19607843137254902
+   ]
+  },
+  {
+   "id": "c33",
+   "color": [
+    1.0,
+    0.8156862745098039,
+    0.3568627450980392
+   ]
+  },
+  {
+   "id": "c34",
+   "color": [
+    1.0,
+    0.792156862745098,
+    0.4196078431372549
+   ]
+  },
+  {
+   "id": "c35",
+   "color": [
+    0.1803921568627451,
+    0.10196078431372549,
+    0.20392156862745098
+   ]
+  },
+  {
+   "id": "c36",
+   "color": [
+    1.0,
+    0.38823529411764707,
+    0.30196078431372547
+   ]
+  },
+  {
+   "id": "c37",
+   "color": [
+    1.0,
+    0.8823529411764706,
+    0.611764705882353
+   ]
+  },
+  {
+   "id": "c38",
+   "color": [
+    1.0,
+    0.5529411764705883,
+    0.1450980392156863
+   ]
+  },
+  {
+   "id": "c39",
+   "color": [
+    0.7372549019607844,
+    0.27450980392156865,
+    0.32941176470588235
+   ]
+  },
+  {
+   "id": "c84",
+   "color": [
+    0.9803921568627451,
+    0.9647058823529412,
+    0.9372549019607843
+   ]
+  },
+  {
+   "id": "c85",
+   "color": [
+    0.20392156862745098,
+    0.19215686274509805,
+    0.2784313725490196
+   ]
+  },
+  {
+   "id": "c86",
+   "color": [
+    0.9882352941176471,
+    0.5725490196078431,
+    0.5882352941176471
+   ]
+  },
+  {
+   "id": "c87",
+   "color": [
+    0.18823529411764706,
+    0.10588235294117647,
+    0.19607843137254902
+   ]
+  },
+  {
+   "id": "c88",
+   "color": [
+    1.0,
+    0.9921568627450981,
+    0.9803921568627451
+   ]
+  },
+  {
+   "id": "c89",
+   "color": [
+    0.5686274509803921,
+    0.5294117647058824,
+    0.592156862745098
+   ]
+  },
+  {
+   "id": "c90",
+   "color": [
+    0.4,
+    0.23921568627450981,
+    0.24705882352941178
+   ]
+  },
+  {
+   "id": "c91",
+   "color": [
+    0.20392156862745098,
+    0.7098039215686275,
+    0.6705882352941176
+   ]
+  },
+  {
+   "id": "c92",
+   "color": [
+    1.0,
+    0.7450980392156863,
+    0.2627450980392157
+   ]
+  },
+  {
+   "id": "c93",
+   "color": [
+    0.9333333333333333,
+    0.7411764705882353,
+    0.4627450980392157
+   ]
+  },
+  {
+   "id": "c94",
+   "color": [
+    1.0,
+    0.6784313725490196,
+    0.6627450980392157
+   ]
+  },
+  {
+   "id": "c95",
+   "color": [
+    0.7686274509803922,
+    0.33725490196078434,
+    0.14901960784313725
+   ]
+  },
+  {
+   "id": "c96",
+   "color": [
+    1.0,
+    0.9411764705882353,
+    0.796078431372549
+   ]
+  },
+  {
+   "id": "c97",
+   "color": [
+    0.5333333333333333,
+    0.6509803921568628,
+    0.8745098039215686
+   ]
+  },
+  {
+   "id": "c98",
+   "color": [
+    0.4,
+    0.5529411764705883,
+    0.8196078431372549
+   ]
+  },
+  {
+   "id": "c99",
+   "color": [
+    0.6470588235294118,
+    0.7647058823529411,
+    0.9372549019607843
+   ]
+  },
+  {
+   "id": "c100",
+   "color": [
+    0.7176470588235294,
+    0.5411764705882353,
+    0.792156862745098
+   ]
+  },
+  {
+   "id": "c101",
+   "color": [
+    0.6196078431372549,
+    0.7294117647058823,
+    0.9294117647058824
+   ]
+  },
+  {
+   "id": "c102",
+   "color": [
+    0.3254901960784314,
+    0.34901960784313724,
+    0.5294117647058824
+   ]
+  },
+  {
+   "id": "c103",
+   "color": [
+    0.9607843137254902,
+    0.5411764705882353,
+    0.19215686274509805
+   ]
+  },
+  {
+   "id": "c104",
+   "color": [
+    0.4745098039215686,
+    0.24313725490196078,
+    0.2549019607843137
+   ]
+  },
+  {
+   "id": "c105",
+   "color": [
+    0.09019607843137255,
+    0.4549019607843137,
+    0.44313725490196076
+   ]
+  },
+  {
+   "id": "c106",
+   "color": [
+    0.13725490196078433,
+    0.34509803921568627,
+    0.47058823529411764
+   ]
+  },
+  {
+   "id": "c107",
+   "color": [
+    0.23529411764705882,
+    0.2196078431372549,
+    0.4
+   ]
+  },
+  {
+   "id": "c108",
+   "color": [
+    0.996078431372549,
+    0.6274509803921569,
+    0.21176470588235294
+   ]
+  },
+  {
+   "id": "c109",
+   "color": [
+    0.7843137254901961,
+    0.3058823529411765,
+    0.16470588235294117
+   ]
+  },
+  {
+   "id": "c110",
+   "color": [
+    0.9215686274509803,
+    0.4235294117647059,
+    0.1450980392156863
+   ]
+  },
+  {
+   "id": "c111",
+   "color": [
+    1.0,
+    0.7647058823529411,
+    0.2901960784313726
+   ]
+  },
+  {
+   "id": "c112",
+   "color": [
+    1.0,
+    0.8117647058823529,
+    0.396078431372549
+   ]
+  },
+  {
+   "id": "c113",
+   "color": [
+    1.0,
+    0.8588235294117647,
+    0.49019607843137253
+   ]
+  },
+  {
+   "id": "c114",
+   "color": [
+    0.9098039215686274,
+    0.15294117647058825,
+    0.22745098039215686
+   ]
+  },
+  {
+   "id": "c115",
+   "color": [
+    0.9725490196078431,
+    0.5490196078431373,
+    0.11372549019607843
+   ]
+  },
+  {
+   "id": "c116",
+   "color": [
+    1.0,
+    0.7137254901960784,
+    0.1803921568627451
+   ]
+  }
+ ]
+}

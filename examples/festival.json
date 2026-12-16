@@ -1,0 +1,536 @@
+{
+  "schema_version": 2,
+  "id": "festival",
+  "name": "The meadow chorus",
+  "materials": [
+    {
+      "id": "grass",
+      "color": [
+        0.46,
+        0.74,
+        0.38
+      ]
+    },
+    {
+      "id": "hill",
+      "color": [
+        0.34,
+        0.65,
+        0.46
+      ]
+    },
+    {
+      "id": "far",
+      "color": [
+        0.45,
+        0.73,
+        0.59
+      ]
+    },
+    {
+      "id": "cream",
+      "color": [
+        1,
+        0.88,
+        0.61
+      ]
+    },
+    {
+      "id": "blue",
+      "color": [
+        0.12,
+        0.39,
+        0.45
+      ]
+    },
+    {
+      "id": "cloud",
+      "color": [
+        1,
+        0.98,
+        0.9
+      ]
+    },
+    {
+      "id": "stone",
+      "color": [
+        0.68,
+        0.78,
+        0.65
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "host",
+      "kind": "model",
+      "model_id": "mage",
+      "transform": {
+        "position": [
+          -2.13,
+          0,
+          0
+        ],
+        "scale": [
+          0.87,
+          0.87,
+          0.87
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          10
+        ]
+      },
+      "hide_meshes": [
+        "1H_Wand",
+        "2H_Staff",
+        "Spellbook",
+        "Spellbook_open"
+      ]
+    },
+    {
+      "id": "visitor",
+      "kind": "model",
+      "model_id": "cow",
+      "transform": {
+        "position": [
+          0.14,
+          -0.23,
+          0.015
+        ],
+        "scale": [
+          0.265,
+          0.265,
+          0.265
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          -55
+        ]
+      },
+      "hide_meshes": []
+    },
+    {
+      "kind": "model",
+      "id": "friend",
+      "model_id": "rogue",
+      "hide_meshes": [
+        "1H_Crossbow",
+        "2H_Crossbow",
+        "Knife",
+        "Knife_Offhand",
+        "Throwable"
+      ],
+      "transform": {
+        "position": [
+          2.04,
+          0,
+          0
+        ],
+        "scale": [
+          1.02,
+          1.02,
+          1.02
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          -10
+        ]
+      }
+    },
+    {
+      "id": "pine0",
+      "kind": "model",
+      "model_id": "pine",
+      "transform": {
+        "position": [
+          -4.06,
+          1.9,
+          -0.24
+        ],
+        "scale": [
+          1.18,
+          1.18,
+          1.18
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hide_meshes": []
+    },
+    {
+      "id": "pine1",
+      "kind": "model",
+      "model_id": "pine",
+      "transform": {
+        "position": [
+          -3.132,
+          2.4,
+          -0.24
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hide_meshes": []
+    },
+    {
+      "id": "pine2",
+      "kind": "model",
+      "model_id": "pine",
+      "transform": {
+        "position": [
+          3.6656,
+          2.1,
+          -0.24
+        ],
+        "scale": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hide_meshes": []
+    },
+    {
+      "id": "pine3",
+      "kind": "model",
+      "model_id": "pine",
+      "transform": {
+        "position": [
+          4.582,
+          1.8,
+          -0.24
+        ],
+        "scale": [
+          1.34,
+          1.34,
+          1.34
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hide_meshes": []
+    },
+    {
+      "id": "pine4",
+      "kind": "model",
+      "model_id": "pine",
+      "transform": {
+        "position": [
+          0.35,
+          3,
+          -0.24
+        ],
+        "scale": [
+          0.59,
+          0.59,
+          0.59
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hide_meshes": []
+    },
+    {
+      "id": "meadow",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "grass",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.42
+        ],
+        "scale": [
+          50,
+          50,
+          0.36
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "base-1.570",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.16
+        ],
+        "scale": [
+          6.55,
+          3.9,
+          0.19
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "base-1.571",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.045
+        ],
+        "scale": [
+          6.55,
+          3.9,
+          0.09
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hill0",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "hill",
+      "transform": {
+        "position": [
+          -4,
+          5,
+          0
+        ],
+        "scale": [
+          7,
+          3,
+          3.7
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hill1",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "hill",
+      "transform": {
+        "position": [
+          2.3,
+          6,
+          0
+        ],
+        "scale": [
+          9,
+          3,
+          3
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hill2",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "far",
+      "transform": {
+        "position": [
+          -1,
+          8,
+          0
+        ],
+        "scale": [
+          8,
+          3,
+          4.6
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud00",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -4.212,
+          5,
+          2.52
+        ],
+        "scale": [
+          1.06,
+          0.6,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud01",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -3.744,
+          5,
+          2.67
+        ],
+        "scale": [
+          1.06,
+          0.6,
+          0.5900000000000001
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud02",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -3.276,
+          5,
+          2.52
+        ],
+        "scale": [
+          1.06,
+          0.6,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud10",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          3.276,
+          5,
+          2.52
+        ],
+        "scale": [
+          1.06,
+          0.6,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud11",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          3.744,
+          5,
+          2.67
+        ],
+        "scale": [
+          1.06,
+          0.6,
+          0.5900000000000001
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud12",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          4.212,
+          5,
+          2.52
+        ],
+        "scale": [
+          1.06,
+          0.6,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kae"
+version = "1.0.0rc1"
+requires-python = ">=3.13"
+dependencies = ["pydantic==2.12.5"]
+
+[project.optional-dependencies]
+opengl = ["moderngl==5.13.0", "numpy==2.4.6"]
+geometry = ["trimesh==5.2.5", "manifold3d==3.5.5", "numpy==2.4.6"]
+dev = ["pytest>=9,<10", "ruff>=0.15,<1"]
+
+[project.scripts]
+kae = "kae.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kae", "kae.*"]

@@ -1,0 +1,1246 @@
+{
+  "schema_version": 2,
+  "id": "glade",
+  "name": "Sunset glade",
+  "materials": [
+    {
+      "id": "lawn",
+      "color": [
+        0.45,
+        0.69,
+        0.32
+      ]
+    },
+    {
+      "id": "lemon",
+      "color": [
+        0.99,
+        0.81,
+        0.23
+      ]
+    },
+    {
+      "id": "pink",
+      "color": [
+        0.98,
+        0.38,
+        0.31
+      ]
+    },
+    {
+      "id": "hill",
+      "color": [
+        0.27,
+        0.57,
+        0.43
+      ]
+    },
+    {
+      "id": "far",
+      "color": [
+        0.34,
+        0.65,
+        0.61
+      ]
+    },
+    {
+      "id": "cloud",
+      "color": [
+        1,
+        0.96,
+        0.83
+      ]
+    },
+    {
+      "id": "sun",
+      "color": [
+        1,
+        0.8,
+        0.26
+      ]
+    },
+    {
+      "id": "rock",
+      "color": [
+        0.46,
+        0.52,
+        0.49
+      ]
+    },
+    {
+      "id": "leaf",
+      "color": [
+        0.23,
+        0.55,
+        0.29
+      ]
+    },
+    {
+      "id": "path",
+      "color": [
+        0.96,
+        0.77,
+        0.47
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "host",
+      "kind": "model",
+      "model_id": "mage",
+      "transform": {
+        "position": [
+          -1.55,
+          0.64,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          0.84
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          25
+        ]
+      },
+      "hide_meshes": [
+        "Mage_Cape",
+        "1H_Wand",
+        "2H_Staff",
+        "Spellbook",
+        "Spellbook_open"
+      ]
+    },
+    {
+      "kind": "model",
+      "id": "friend",
+      "model_id": "rogue",
+      "hide_meshes": [
+        "Rogue_Cape",
+        "1H_Crossbow",
+        "2H_Crossbow",
+        "Knife",
+        "Knife_Offhand",
+        "Throwable"
+      ],
+      "transform": {
+        "position": [
+          1.55,
+          0.64,
+          0
+        ],
+        "scale": [
+          1.015,
+          1.015,
+          1.015
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          -25
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "model_id": "pine",
+      "id": "pine0",
+      "transform": {
+        "position": [
+          -3.2,
+          2.7,
+          -0.1
+        ],
+        "scale": [
+          1.38,
+          1.38,
+          1.38
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "model_id": "pine",
+      "id": "pine1",
+      "transform": {
+        "position": [
+          -2.53,
+          2.35,
+          -0.1
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "model_id": "pine",
+      "id": "pine2",
+      "transform": {
+        "position": [
+          2.46,
+          2.65,
+          -0.1
+        ],
+        "scale": [
+          0.81,
+          0.81,
+          0.81
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "model_id": "pine",
+      "id": "pine3",
+      "transform": {
+        "position": [
+          3.18,
+          2.25,
+          -0.1
+        ],
+        "scale": [
+          1.27,
+          1.27,
+          1.27
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "model_id": "pine",
+      "id": "pine4",
+      "transform": {
+        "position": [
+          -4.05,
+          0.9,
+          -0.1
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "model",
+      "model_id": "pine",
+      "id": "pine5",
+      "transform": {
+        "position": [
+          4.3,
+          1,
+          -0.1
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lawn8",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "lawn",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.21
+        ],
+        "scale": [
+          70,
+          70,
+          0.4
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "path9",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "path",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.04
+        ],
+        "scale": [
+          5.6,
+          3,
+          0.08
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "sun10",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sun",
+      "transform": {
+        "position": [
+          0,
+          6.9,
+          2.36
+        ],
+        "scale": [
+          1.22,
+          1.22,
+          1.22
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "far11",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "far",
+      "transform": {
+        "position": [
+          -3.9,
+          6,
+          0
+        ],
+        "scale": [
+          6.3,
+          2.8,
+          3
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "far12",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "far",
+      "transform": {
+        "position": [
+          3.6,
+          6,
+          0
+        ],
+        "scale": [
+          6.7,
+          2.8,
+          3.4
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "far13",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "far",
+      "transform": {
+        "position": [
+          0,
+          8,
+          0
+        ],
+        "scale": [
+          11,
+          2.8,
+          2.35
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hill14",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "hill",
+      "transform": {
+        "position": [
+          -2.8,
+          4.4,
+          0
+        ],
+        "scale": [
+          5,
+          2.8,
+          1.86
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hill15",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "hill",
+      "transform": {
+        "position": [
+          2.8,
+          4.6,
+          0
+        ],
+        "scale": [
+          5,
+          2.8,
+          2.1
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud16",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -2.47,
+          6.1,
+          2.43
+        ],
+        "scale": [
+          0.83,
+          0.53,
+          0.33
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud17",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -2.06,
+          6.1,
+          2.5500000000000003
+        ],
+        "scale": [
+          0.83,
+          0.53,
+          0.49
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud18",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -1.6500000000000001,
+          6.1,
+          2.43
+        ],
+        "scale": [
+          0.83,
+          0.53,
+          0.33
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud19",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          1.99,
+          6.1,
+          2.43
+        ],
+        "scale": [
+          0.83,
+          0.53,
+          0.33
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud20",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          2.4,
+          6.1,
+          2.5500000000000003
+        ],
+        "scale": [
+          0.83,
+          0.53,
+          0.49
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud21",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          2.81,
+          6.1,
+          2.43
+        ],
+        "scale": [
+          0.83,
+          0.53,
+          0.33
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf22",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.4,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock23",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          -2.36,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.27
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf24",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.65,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.61
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock25",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          -2.6399999999999997,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf26",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.9,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock27",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          -2.92,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.27
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf28",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -3.15,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.61
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock29",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          -3.2,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf30",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -1.94,
+          -1.12,
+          0.13
+        ],
+        "scale": [
+          0.035,
+          0.035,
+          0.26
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pink31",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "pink",
+      "transform": {
+        "position": [
+          -1.94,
+          -1.12,
+          0.26
+        ],
+        "scale": [
+          0.16,
+          0.16,
+          0.16
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf32",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.22,
+          -1.02,
+          0.18
+        ],
+        "scale": [
+          0.035,
+          0.035,
+          0.36
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud33",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          -2.22,
+          -1.02,
+          0.36
+        ],
+        "scale": [
+          0.16,
+          0.16,
+          0.16
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf34",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.5,
+          -0.92,
+          0.13
+        ],
+        "scale": [
+          0.035,
+          0.035,
+          0.26
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lemon35",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "lemon",
+      "transform": {
+        "position": [
+          -2.5,
+          -0.92,
+          0.26
+        ],
+        "scale": [
+          0.16,
+          0.16,
+          0.16
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf36",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.4,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock37",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          2.36,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.27
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf38",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.65,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.61
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock39",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          2.6399999999999997,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf40",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.9,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock41",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          2.92,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.27
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf42",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          3.15,
+          0.9,
+          0.09
+        ],
+        "scale": [
+          0.55,
+          0.5,
+          0.61
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rock43",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rock",
+      "transform": {
+        "position": [
+          3.2,
+          -0.46,
+          0.025
+        ],
+        "scale": [
+          0.45,
+          0.41,
+          0.45
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf44",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          1.94,
+          -1.12,
+          0.13
+        ],
+        "scale": [
+          0.035,
+          0.035,
+          0.26
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pink45",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "pink",
+      "transform": {
+        "position": [
+          1.94,
+          -1.12,
+          0.26
+        ],
+        "scale": [
+          0.16,
+          0.16,
+          0.16
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf46",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.22,
+          -1.02,
+          0.18
+        ],
+        "scale": [
+          0.035,
+          0.035,
+          0.36
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cloud47",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "cloud",
+      "transform": {
+        "position": [
+          2.22,
+          -1.02,
+          0.36
+        ],
+        "scale": [
+          0.16,
+          0.16,
+          0.16
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "leaf48",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.5,
+          -0.92,
+          0.13
+        ],
+        "scale": [
+          0.035,
+          0.035,
+          0.26
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lemon49",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "lemon",
+      "transform": {
+        "position": [
+          2.5,
+          -0.92,
+          0.26
+        ],
+        "scale": [
+          0.16,
+          0.16,
+          0.16
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

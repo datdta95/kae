@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "file": "examples/turn-vi.wav",
+  "sha256": "d53b129b51ba68080aea34fb8414996db1aed011122e692e585182dc78eda8df",
+  "start_frame": 45,
+  "speech": {
+    "actor": "rio",
+    "text": "Đến lượt tớ!",
+    "language": "vi",
+    "phonemes": [
+      {
+        "ms": 13,
+        "phone": "d_"
+      },
+      {
+        "ms": 13,
+        "phone": ",@:"
+      },
+      {
+        "ms": 77,
+        "phone": "N"
+      },
+      {
+        "ms": 190,
+        "phone": "_|"
+      },
+      {
+        "ms": 190,
+        "phone": "l"
+      },
+      {
+        "ms": 269,
+        "phone": "'y@"
+      },
+      {
+        "ms": 349,
+        "phone": "kh"
+      },
+      {
+        "ms": 398,
+        "phone": "_|"
+      },
+      {
+        "ms": 440,
+        "phone": "t["
+      },
+      {
+        "ms": 461,
+        "phone": "'@:"
+      },
+      {
+        "ms": 746,
+        "phone": "_|"
+      },
+      {
+        "ms": 746,
+        "phone": "_:"
+      },
+      {
+        "ms": 754,
+        "phone": "_"
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "id": "turn",
+  "name": "Turn",
+  "scene_id": "meadow",
+  "fps": 24,
+  "duration_frames": 48,
+  "tracks": [
+    {
+      "object_id": "host",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "position": [
+              -1.57,
+              0,
+              0
+            ],
+            "scale": [
+              0.96,
+              0.96,
+              0.96
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              12
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 22,
+          "transform": {
+            "position": [
+              -1.57,
+              0,
+              0
+            ],
+            "scale": [
+              0.96,
+              0.96,
+              0.96
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              42
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 46,
+          "transform": {
+            "position": [
+              -1.57,
+              0,
+              0
+            ],
+            "scale": [
+              0.96,
+              0.96,
+              0.96
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              12
+            ]
+          },
+          "interpolation": "ease"
+        }
+      ]
+    },
+    {
+      "object_id": "visitor",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "position": [
+              1.58,
+              0,
+              0.024
+            ],
+            "scale": [
+              0.373,
+              0.373,
+              0.373
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -72
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 22,
+          "transform": {
+            "position": [
+              1.58,
+              0,
+              0.024
+            ],
+            "scale": [
+              0.373,
+              0.373,
+              0.373
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -35
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 46,
+          "transform": {
+            "position": [
+              1.58,
+              0,
+              0.024
+            ],
+            "scale": [
+              0.373,
+              0.373,
+              0.373
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              -72
+            ]
+          },
+          "interpolation": "ease"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "id": "pip",
+  "name": "Pip",
+  "proportions": {
+    "height": 1.02,
+    "head_height": 0.34,
+    "head_width": 0.39,
+    "torso_height": 0.36,
+    "torso_width": 0.32,
+    "arm_length": 0.33
+  },
+  "colors": {
+    "head": "#ffb683",
+    "torso": "#6c46b0",
+    "limbs": "#253460",
+    "nose": "#ffb683",
+    "mouth": "#52162e"
+  },
+  "eyes": {
+    "size": 0.23,
+    "separation": 0.41,
+    "sclera": "#fffaf0",
+    "iris": "#221935"
+  },
+  "facial_features": {
+    "nose_size": 0.13,
+    "mouth_width": 0.26
+  },
+  "personality": {
+    "summary": "Pip enjoys music.",
+    "traits": [
+      "cheerful"
+    ]
+  },
+  "expressions": [
+    "neutral",
+    "smile"
+  ],
+  "animation_clips": [],
+  "accessories": [
+    {
+      "id": "hair",
+      "position": [
+        0,
+        0.025,
+        0.94
+      ],
+      "size": [
+        0.44951,
+        0.3978,
+        0.28
+      ],
+      "color": "#bd422b",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "cap",
+      "position": [
+        0,
+        0,
+        0.98
+      ],
+      "size": [
+        0.47338,
+        0.44,
+        0.25
+      ],
+      "color": "#ffb921",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "brim",
+      "position": [
+        0,
+        -0.14,
+        0.95
+      ],
+      "size": [
+        0.46543,
+        0.34,
+        0.048
+      ],
+      "color": "#ffa219",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "pom",
+      "position": [
+        0,
+        0,
+        1.104
+      ],
+      "size": [
+        0.107,
+        0.107,
+        0.107
+      ],
+      "color": "#f04339",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "leftear",
+      "position": [
+        -0.19492,
+        0,
+        0.83966
+      ],
+      "size": [
+        0.08,
+        0.067,
+        0.096
+      ],
+      "color": "#ffb683",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "lefthand",
+      "position": [
+        -0.204,
+        0,
+        0.3366
+      ],
+      "size": [
+        0.127,
+        0.13,
+        0.135
+      ],
+      "color": "#ffb683",
+      "primitive": "sphere",
+      "attachment": "left_forearm"
+    },
+    {
+      "id": "leftshoe",
+      "position": [
+        -0.0816,
+        -0.042,
+        0.046
+      ],
+      "size": [
+        0.14,
+        0.24,
+        0.092
+      ],
+      "color": "#6c46b0",
+      "primitive": "box",
+      "attachment": "left_shin"
+    },
+    {
+      "id": "rightear",
+      "position": [
+        0.19492,
+        0,
+        0.83966
+      ],
+      "size": [
+        0.08,
+        0.067,
+        0.096
+      ],
+      "color": "#ffb683",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "righthand",
+      "position": [
+        0.204,
+        0,
+        0.3366
+      ],
+      "size": [
+        0.127,
+        0.13,
+        0.135
+      ],
+      "color": "#ffb683",
+      "primitive": "sphere",
+      "attachment": "right_forearm"
+    },
+    {
+      "id": "rightshoe",
+      "position": [
+        0.0816,
+        -0.042,
+        0.046
+      ],
+      "size": [
+        0.14,
+        0.24,
+        0.092
+      ],
+      "color": "#6c46b0",
+      "primitive": "box",
+      "attachment": "right_shin"
+    },
+    {
+      "id": "stripe0",
+      "position": [
+        0,
+        -0.10608,
+        0.44186
+      ],
+      "size": [
+        0.3264,
+        0.016,
+        0.032
+      ],
+      "color": "#ffe597",
+      "primitive": "box",
+      "attachment": "torso"
+    },
+    {
+      "id": "stripe1",
+      "position": [
+        0,
+        -0.10608,
+        0.38862
+      ],
+      "size": [
+        0.3264,
+        0.016,
+        0.032
+      ],
+      "color": "#ffe597",
+      "primitive": "box",
+      "attachment": "torso"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "hello-animals",
+  "shots": [
+    {
+      "id": "hello",
+      "frames": 120,
+      "movie": {
+        "camera": {"position":[0,-10,2.25],"target":[0,0,1.19],"lens_mm":49},
+        "camera_keys":[{"frame":120,"position":[0,-9.45,2.08],"target":[0,0,1.21],"lens_mm":49}],
+        "background":[0.57,0.84,0.91]
+      },
+      "objects": {
+        "left":{"asset":"cat","position":[-2,0,0],"plays":[{"action":"blink","start":20,"end":25},{"action":"tail","end":120,"repeat":3}]},
+        "center":{"asset":"duck","plays":[{"action":"blink","start":41,"end":46},{"action":"wingL","end":120,"repeat":3}]},
+        "right":{"asset":"cow","position":[2,0,0],"plays":[{"action":"blink","start":70,"end":75},{"action":"breathe","end":120,"repeat":3}]}
+      }
+    }
+  ]
+}

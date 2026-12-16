@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "id": "lift-rio",
+  "name": "Red ball rio",
+  "scene_id": "park-rio",
+  "fps": 24,
+  "duration_frames": 30,
+  "poses": [
+    {
+      "object_id": "rio",
+      "keys": [
+        {
+          "frame": 1,
+          "joints": {
+            "left_arm": [
+              0,
+              60,
+              0
+            ],
+            "left_forearm": [
+              0,
+              0,
+              0
+            ],
+            "right_arm": [
+              -9,
+              -12,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 5,
+          "joints": {
+            "left_arm": [
+              0,
+              90,
+              0
+            ],
+            "left_forearm": [
+              0,
+              0,
+              0
+            ],
+            "right_arm": [
+              -9,
+              -12,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 12,
+          "joints": {
+            "left_arm": [
+              0,
+              109,
+              0
+            ],
+            "left_forearm": [
+              0,
+              28,
+              0
+            ],
+            "right_arm": [
+              -9,
+              -12,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 19,
+          "joints": {
+            "left_arm": [
+              0,
+              118,
+              0
+            ],
+            "left_forearm": [
+              0,
+              13,
+              0
+            ],
+            "right_arm": [
+              -9,
+              -12,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 25,
+          "joints": {
+            "left_arm": [
+              0,
+              101,
+              0
+            ],
+            "left_forearm": [
+              0,
+              19,
+              0
+            ],
+            "right_arm": [
+              -9,
+              -12,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 30,
+          "joints": {
+            "left_arm": [
+              0,
+              108,
+              0
+            ],
+            "left_forearm": [
+              0,
+              9,
+              0
+            ],
+            "right_arm": [
+              -9,
+              -12,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -5
+            ]
+          },
+          "smile": 0.58
+        }
+      ]
+    }
+  ]
+}

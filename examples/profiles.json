@@ -1,0 +1,155 @@
+{
+  "voice": [
+    {
+      "schema_version": 1,
+      "id": "clear",
+      "name": "Rõ lời",
+      "pitch_semitones": 0,
+      "tempo": 1.0,
+      "gain": 1.0,
+      "tags": [
+        "tự nhiên"
+      ],
+      "language": "vi"
+    },
+    {
+      "schema_version": 1,
+      "id": "spark",
+      "name": "Rộn ràng",
+      "pitch_semitones": 2,
+      "tempo": 1.06,
+      "gain": 1.0,
+      "tags": [
+        "nhanh"
+      ],
+      "language": "vi"
+    },
+    {
+      "schema_version": 1,
+      "id": "warm",
+      "name": "Ấm áp",
+      "pitch_semitones": -2,
+      "tempo": 0.97,
+      "gain": 1.0,
+      "tags": [
+        "trầm"
+      ],
+      "language": "vi"
+    },
+    {
+      "schema_version": 1,
+      "id": "bright",
+      "name": "Trong sáng",
+      "pitch_semitones": 3,
+      "tempo": 1.03,
+      "gain": 1.0,
+      "tags": [
+        "sáng"
+      ],
+      "language": "vi",
+      "processor": "soundtouch"
+    },
+    {
+      "schema_version": 1,
+      "id": "quiet",
+      "name": "Điềm tĩnh",
+      "pitch_semitones": -1,
+      "tempo": 0.92,
+      "gain": 1.0,
+      "tags": [
+        "chậm"
+      ],
+      "language": "vi",
+      "processor": "soundtouch"
+    },
+    {
+      "schema_version": 1,
+      "id": "quick",
+      "name": "Nhanh nhẹn",
+      "pitch_semitones": 1,
+      "tempo": 1.12,
+      "gain": 1.0,
+      "tags": [
+        "nhanh"
+      ],
+      "language": "vi",
+      "processor": "soundtouch"
+    },
+    {
+      "schema_version": 1,
+      "id": "deep",
+      "name": "Trầm sâu",
+      "pitch_semitones": -4,
+      "tempo": 0.94,
+      "gain": 1.0,
+      "tags": [
+        "trầm"
+      ],
+      "language": "vi",
+      "processor": "rubberband"
+    },
+    {
+      "schema_version": 1,
+      "id": "light",
+      "name": "Nhẹ nhàng",
+      "pitch_semitones": 2,
+      "tempo": 0.94,
+      "gain": 1.0,
+      "tags": [
+        "chậm"
+      ],
+      "language": "vi",
+      "processor": "rubberband"
+    },
+    {
+      "schema_version": 1,
+      "id": "bold",
+      "name": "Dứt khoát",
+      "pitch_semitones": -3,
+      "tempo": 1.08,
+      "gain": 1.0,
+      "tags": [
+        "nhanh"
+      ],
+      "language": "vi",
+      "processor": "rubberband"
+    },
+    {
+      "schema_version": 1,
+      "id": "high",
+      "name": "Cao vút",
+      "pitch_semitones": 4,
+      "tempo": 1.09,
+      "gain": 1.0,
+      "tags": [
+        "sáng"
+      ],
+      "language": "vi",
+      "processor": "soundtouch"
+    }
+  ],
+  "sound": [
+    {
+      "schema_version": 1,
+      "id": "chime",
+      "name": "Chuông sáng",
+      "pitch_semitones": 3,
+      "tempo": 1.04,
+      "gain": 1.0,
+      "tags": [
+        "chuông"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "slow-bell",
+      "name": "Chuông trầm",
+      "pitch_semitones": -3,
+      "tempo": 0.92,
+      "gain": 1.0,
+      "tags": [
+        "chuông"
+      ]
+    }
+  ]
+}

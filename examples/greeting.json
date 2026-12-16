@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "hello",
+  "name": "Hello together",
+  "scene_id": "trio",
+  "fps": 12,
+  "duration_frames": 60,
+  "bindings": [
+    {
+      "object_id": "actor_character_ada",
+      "action": "greet",
+      "expression": "delight",
+      "start_frame": 1,
+      "duration_frames": 60
+    },
+    {
+      "object_id": "actor_rio",
+      "action": "cheer",
+      "expression": "delight",
+      "start_frame": 6,
+      "duration_frames": 55
+    },
+    {
+      "object_id": "actor_pip",
+      "action": "greet",
+      "expression": "delight",
+      "start_frame": 12,
+      "duration_frames": 49
+    }
+  ]
+}

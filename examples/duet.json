@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "duet",
+  "name": "Chuyền bóng",
+  "timeline": {
+    "schema_version": 1,
+    "shots": [
+      {
+        "clip": "lift-ada",
+        "count": 42,
+        "movie": {
+          "camera": {
+            "position": [
+              0,
+              -3.05,
+              1.0
+            ],
+            "target": [
+              0,
+              0,
+              0.8049999999999999
+            ],
+            "lens_mm": 51
+          },
+          "background": [
+            0.31,
+            0.78,
+            0.9
+          ],
+          "camera_keys": [
+            {
+              "position": [
+                0,
+                -2.7,
+                1.0
+              ],
+              "target": [
+                0,
+                0,
+                0.8049999999999999
+              ],
+              "lens_mm": 51,
+              "frame": 42
+            }
+          ]
+        },
+        "interactions": [
+          {
+            "kind": "right_hand",
+            "actor": "ada",
+            "target": "ball",
+            "offset": [
+              0.04,
+              -0.06,
+              0.115
+            ],
+            "start_frame": 1,
+            "end_frame": 34
+          },
+          {
+            "kind": "look",
+            "actor": "ada",
+            "target": "ball",
+            "start_frame": 27,
+            "end_frame": 36
+          }
+        ]
+      },
+      {
+        "clip": "lift-rio",
+        "count": 30,
+        "movie": {
+          "camera": {
+            "position": [
+              0,
+              -3.48,
+              1.2551999999999999
+            ],
+            "target": [
+              0,
+              0,
+              1.0602
+            ],
+            "lens_mm": 51
+          },
+          "background": [
+            1,
+            0.7,
+            0.47
+          ],
+          "camera_keys": [
+            {
+              "position": [
+                0,
+                -3.2,
+                1.2551999999999999
+              ],
+              "target": [
+                0,
+                0,
+                1.0602
+              ],
+              "lens_mm": 51,
+              "frame": 30
+            }
+          ]
+        },
+        "interactions": [
+          {
+            "kind": "left_hand",
+            "actor": "rio",
+            "target": "ball",
+            "offset": [
+              -0.04,
+              -0.06,
+              0.115
+            ],
+            "start_frame": 5,
+            "end_frame": 30
+          },
+          {
+            "kind": "look",
+            "actor": "rio",
+            "target": "ball",
+            "start_frame": 1,
+            "end_frame": 6
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "file": "examples/bells.wav",
+        "start_frame": 1,
+        "gain": 0.17,
+        "sha256": "69e3949a70abec27d5d17168fb49a3411393ccbca1cd383acfacaf9a6962cfc4",
+        "loop": true
+      },
+      {
+        "file": "examples/ding.wav",
+        "start_frame": 33,
+        "gain": 0.34,
+        "sha256": "56c4519e57fa33ae7c7cea944301d9c7b1ce316cfacd2ad90505732291855054"
+      },
+      {
+        "file": "examples/ball-vi.wav",
+        "start_frame": 3,
+        "gain": 0.9,
+        "sha256": "f1da0f7ce6ddf895266444f808011d2455dc1e1fbee22f04cdbf76992508a96b",
+        "speech": {
+          "actor": "ada",
+          "text": "Nhìn này, quả bóng đỏ!",
+          "language": "vi",
+          "start_frame": 3,
+          "end_frame": 38,
+          "phonemes": [
+            {
+              "ms": 0,
+              "phone": "n^"
+            },
+            {
+              "ms": 116,
+              "phone": "'i"
+            },
+            {
+              "ms": 156,
+              "phone": "n"
+            },
+            {
+              "ms": 231,
+              "phone": "_|"
+            },
+            {
+              "ms": 231,
+              "phone": "n"
+            },
+            {
+              "ms": 333,
+              "phone": "'a"
+            },
+            {
+              "ms": 408,
+              "phone": "j"
+            },
+            {
+              "ms": 464,
+              "phone": "_|"
+            },
+            {
+              "ms": 464,
+              "phone": "_:"
+            },
+            {
+              "ms": 635,
+              "phone": "_"
+            },
+            {
+              "ms": 677,
+              "phone": "k"
+            },
+            {
+              "ms": 728,
+              "phone": "w"
+            },
+            {
+              "ms": 797,
+              "phone": "'a:"
+            },
+            {
+              "ms": 951,
+              "phone": "_|"
+            },
+            {
+              "ms": 951,
+              "phone": "_"
+            },
+            {
+              "ms": 985,
+              "phone": "b"
+            },
+            {
+              "ms": 1011,
+              "phone": "'O#"
+            },
+            {
+              "ms": 1069,
+              "phone": "N"
+            },
+            {
+              "ms": 1188,
+              "phone": "_|"
+            },
+            {
+              "ms": 1223,
+              "phone": "d_"
+            },
+            {
+              "ms": 1223,
+              "phone": "'O"
+            },
+            {
+              "ms": 1476,
+              "phone": "_|"
+            },
+            {
+              "ms": 1476,
+              "phone": "_:"
+            },
+            {
+              "ms": 1484,
+              "phone": "_"
+            }
+          ]
+        }
+      },
+      {
+        "file": "examples/ball-en.wav",
+        "start_frame": 45,
+        "gain": 0.9,
+        "sha256": "8c63dd13b590a5fec892557bf99dec0d5e719794fab29b4b2d83d5527c279eb8",
+        "speech": {
+          "actor": "rio",
+          "text": "It's my turn!",
+          "language": "en",
+          "start_frame": 45,
+          "end_frame": 66,
+          "phonemes": [
+            {
+              "ms": 0,
+              "phone": "I"
+            },
+            {
+              "ms": 104,
+              "phone": "t"
+            },
+            {
+              "ms": 152,
+              "phone": "s"
+            },
+            {
+              "ms": 230,
+              "phone": "m"
+            },
+            {
+              "ms": 288,
+              "phone": "aI"
+            },
+            {
+              "ms": 408,
+              "phone": "t"
+            },
+            {
+              "ms": 451,
+              "phone": "'3:"
+            },
+            {
+              "ms": 668,
+              "phone": "n"
+            },
+            {
+              "ms": 774,
+              "phone": "_:"
+            },
+            {
+              "ms": 782,
+              "phone": "_"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

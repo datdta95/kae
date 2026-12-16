@@ -1,0 +1,267 @@
+{
+  "schema_version": 2,
+  "id": "rio",
+  "name": "Rio",
+  "proportions": {
+    "height": 1.48,
+    "head_height": 0.26,
+    "head_width": 0.27,
+    "torso_height": 0.34,
+    "torso_width": 0.245,
+    "arm_length": 0.31
+  },
+  "colors": {
+    "head": "#9d553c",
+    "torso": "#f47038",
+    "limbs": "#253460",
+    "nose": "#9d553c",
+    "mouth": "#52162e"
+  },
+  "eyes": {
+    "size": 0.23,
+    "separation": 0.41,
+    "sclera": "#fffaf0",
+    "iris": "#221935"
+  },
+  "facial_features": {
+    "nose_size": 0.13,
+    "mouth_width": 0.26
+  },
+  "personality": {
+    "summary": "Rio enjoys music.",
+    "traits": [
+      "cheerful"
+    ]
+  },
+  "expressions": [
+    "neutral",
+    "smile"
+  ],
+  "animation_clips": [],
+  "accessories": [
+    {
+      "id": "hair",
+      "position": [
+        0,
+        0.025,
+        1.4
+      ],
+      "size": [
+        0.45155,
+        0.3996,
+        0.28
+      ],
+      "color": "#331e32",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "coil0",
+      "position": [
+        -0.156,
+        -0.073,
+        1.445
+      ],
+      "size": [
+        0.157,
+        0.16,
+        0.16
+      ],
+      "color": "#331e32",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "coil1",
+      "position": [
+        -0.078,
+        -0.073,
+        1.465
+      ],
+      "size": [
+        0.157,
+        0.16,
+        0.16
+      ],
+      "color": "#331e32",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "coil2",
+      "position": [
+        0.0,
+        -0.073,
+        1.445
+      ],
+      "size": [
+        0.157,
+        0.16,
+        0.16
+      ],
+      "color": "#331e32",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "coil3",
+      "position": [
+        0.078,
+        -0.073,
+        1.465
+      ],
+      "size": [
+        0.157,
+        0.16,
+        0.16
+      ],
+      "color": "#331e32",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "coil4",
+      "position": [
+        0.156,
+        -0.073,
+        1.445
+      ],
+      "size": [
+        0.157,
+        0.16,
+        0.16
+      ],
+      "color": "#331e32",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "leftear",
+      "position": [
+        -0.1958,
+        0,
+        1.2799
+      ],
+      "size": [
+        0.08,
+        0.067,
+        0.096
+      ],
+      "color": "#9d553c",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "lefthand",
+      "position": [
+        -0.22662,
+        0,
+        0.6364
+      ],
+      "size": [
+        0.127,
+        0.13,
+        0.135
+      ],
+      "color": "#9d553c",
+      "primitive": "sphere",
+      "attachment": "left_forearm"
+    },
+    {
+      "id": "leftshoe",
+      "position": [
+        -0.09065,
+        -0.042,
+        0.046
+      ],
+      "size": [
+        0.14,
+        0.24,
+        0.092
+      ],
+      "color": "#f47038",
+      "primitive": "box",
+      "attachment": "left_shin"
+    },
+    {
+      "id": "rightear",
+      "position": [
+        0.1958,
+        0,
+        1.2799
+      ],
+      "size": [
+        0.08,
+        0.067,
+        0.096
+      ],
+      "color": "#9d553c",
+      "primitive": "sphere",
+      "attachment": "head"
+    },
+    {
+      "id": "righthand",
+      "position": [
+        0.22662,
+        0,
+        0.6364
+      ],
+      "size": [
+        0.127,
+        0.13,
+        0.135
+      ],
+      "color": "#9d553c",
+      "primitive": "sphere",
+      "attachment": "right_forearm"
+    },
+    {
+      "id": "rightshoe",
+      "position": [
+        0.09065,
+        -0.042,
+        0.046
+      ],
+      "size": [
+        0.14,
+        0.24,
+        0.092
+      ],
+      "color": "#f47038",
+      "primitive": "box",
+      "attachment": "right_shin"
+    },
+    {
+      "id": "stripe0",
+      "position": [
+        0,
+        -0.11784,
+        0.77818
+      ],
+      "size": [
+        0.3626,
+        0.016,
+        0.032
+      ],
+      "color": "#ffe597",
+      "primitive": "box",
+      "attachment": "torso"
+    },
+    {
+      "id": "stripe1",
+      "position": [
+        0,
+        -0.11784,
+        0.70522
+      ],
+      "size": [
+        0.3626,
+        0.016,
+        0.032
+      ],
+      "color": "#ffe597",
+      "primitive": "box",
+      "attachment": "torso"
+    }
+  ]
+}

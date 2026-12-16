@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "hosted_greeting",
+  "name": "Ada chào và quả bóng nảy",
+  "scene_id": "hosted",
+  "fps": 24,
+  "duration_frames": 120,
+  "tracks": [
+    {
+      "object_id": "host",
+      "keyframes": [
+        {"frame": 1, "transform": {"position": [-0.6, 0, 0]}, "interpolation": "ease"},
+        {"frame": 11, "transform": {"position": [-0.6, 0, 0.02], "rotation_deg": [5, 0, 3], "scale": [1.03, 1.03, 0.92]}, "interpolation": "ease"},
+        {"frame": 23, "transform": {"position": [-0.6, 0, 0.17], "rotation_deg": [-3, -6, -9], "scale": [0.98, 0.98, 1.03]}, "interpolation": "bezier", "bezier": [0.12, 0.86]},
+        {"frame": 37, "transform": {"position": [-0.6, 0, 0.03], "rotation_deg": [6, 0, 5], "scale": [1.02, 1.02, 0.94]}, "interpolation": "ease"},
+        {"frame": 49, "transform": {"position": [-0.6, 0, 0.1], "rotation_deg": [-3, 5, 9]}, "interpolation": "ease"},
+        {"frame": 63, "transform": {"position": [-0.6, 0, 0.03], "rotation_deg": [3, -4, -7]}, "interpolation": "ease"},
+        {"frame": 76, "transform": {"position": [-0.6, 0, 0], "rotation_deg": [0, 0, 3]}, "interpolation": "ease"},
+        {"frame": 92, "transform": {"position": [-0.6, 0, 0]}},
+        {"frame": 120, "transform": {"position": [-0.6, 0, 0]}}
+      ]
+    },
+    {
+      "object_id": "ball",
+      "keyframes": [
+        {"frame": 1, "transform": {"position": [1, 0, 0.8], "scale": [0.6, 0.6, 0.6]}, "interpolation": "ease"},
+        {"frame": 7, "transform": {"position": [1, 0, 0.74], "scale": [0.66, 0.66, 0.48]}, "interpolation": "bezier", "bezier": [0.55, 1]},
+        {"frame": 19, "transform": {"position": [1, 0, 1.42], "scale": [0.6, 0.6, 0.6]}, "interpolation": "bezier", "bezier": [0, 0.35]},
+        {"frame": 31, "transform": {"position": [1, 0, 0.8], "scale": [0.6, 0.6, 0.6]}},
+        {"frame": 34, "transform": {"position": [1, 0, 0.75], "scale": [0.65, 0.65, 0.5]}, "interpolation": "bezier", "bezier": [0.52, 1]},
+        {"frame": 45, "transform": {"position": [1, 0, 1.27], "scale": [0.6, 0.6, 0.6]}, "interpolation": "bezier", "bezier": [0, 0.38]},
+        {"frame": 56, "transform": {"position": [1, 0, 0.8], "scale": [0.6, 0.6, 0.6]}},
+        {"frame": 59, "transform": {"position": [1, 0, 0.765], "scale": [0.63, 0.63, 0.53]}, "interpolation": "bezier", "bezier": [0.52, 1]},
+        {"frame": 68, "transform": {"position": [1, 0, 1.14], "scale": [0.6, 0.6, 0.6]}, "interpolation": "bezier", "bezier": [0, 0.38]},
+        {"frame": 77, "transform": {"position": [1, 0, 0.8], "scale": [0.6, 0.6, 0.6]}},
+        {"frame": 80, "transform": {"position": [1, 0, 0.78], "scale": [0.62, 0.62, 0.56]}, "interpolation": "ease"},
+        {"frame": 87, "transform": {"position": [1, 0, 0.97], "scale": [0.6, 0.6, 0.6]}, "interpolation": "ease"},
+        {"frame": 94, "transform": {"position": [1, 0, 0.8], "scale": [0.6, 0.6, 0.6]}},
+        {"frame": 120, "transform": {"position": [1, 0, 0.8], "scale": [0.6, 0.6, 0.6]}}
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "object_id": "host",
+      "states": ["idle", "greeting", "settling"],
+      "initial_state": "idle",
+      "transitions": [
+        {"frame": 8, "from_state": "idle", "to_state": "greeting"},
+        {"frame": 65, "from_state": "greeting", "to_state": "settling"},
+        {"frame": 92, "from_state": "settling", "to_state": "idle"}
+      ]
+    }
+  ]
+}

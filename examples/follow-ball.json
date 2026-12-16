@@ -1,0 +1,340 @@
+{
+  "schema_version": 2,
+  "id": "follow",
+  "name": "Follow the bounce",
+  "scene_id": "steps",
+  "fps": 24,
+  "duration_frames": 72,
+  "poses": [
+    {
+      "object_id": "ada",
+      "curve": "continuous",
+      "keys": [
+        {
+          "frame": 1,
+          "joints": {
+            "left_arm": [
+              -8,
+              20,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -10,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 9,
+          "joints": {
+            "left_arm": [
+              -8,
+              65,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -24,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 16,
+          "joints": {
+            "left_arm": [
+              -8,
+              90,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -45,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 24,
+          "joints": {
+            "left_arm": [
+              -8,
+              55,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -68,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 31,
+          "joints": {
+            "left_arm": [
+              -8,
+              39,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -90,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 38,
+          "joints": {
+            "left_arm": [
+              -8,
+              19,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -113,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 45,
+          "joints": {
+            "left_arm": [
+              -8,
+              10,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -80,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 52,
+          "joints": {
+            "left_arm": [
+              -8,
+              20,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -40,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 54,
+          "joints": {
+            "left_arm": [
+              -8,
+              25,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -35,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 1
+        },
+        {
+          "frame": 56,
+          "joints": {
+            "left_arm": [
+              -8,
+              29,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -30,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 64,
+          "joints": {
+            "left_arm": [
+              -8,
+              39,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -20,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        },
+        {
+          "frame": 72,
+          "joints": {
+            "left_arm": [
+              -8,
+              45,
+              0
+            ],
+            "right_arm": [
+              -8,
+              -18,
+              0
+            ],
+            "left_forearm": [
+              -5,
+              12,
+              0
+            ],
+            "right_forearm": [
+              -5,
+              -18,
+              0
+            ]
+          },
+          "smile": 0.76,
+          "blink": 0
+        }
+      ]
+    }
+  ]
+}

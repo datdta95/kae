@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "id": "animal-acting",
+  "shots": [
+    {
+      "id": "jump",
+      "frames": 96,
+      "movie": {
+        "camera": {
+          "position": [
+            0,
+            -8.3,
+            2.1
+          ],
+          "target": [
+            0,
+            0,
+            1.36
+          ],
+          "lens_mm": 49
+        },
+        "camera_keys": [
+          {
+            "frame": 96,
+            "position": [
+              0,
+              -8.1,
+              1.98
+            ],
+            "target": [
+              0,
+              0,
+              1.36
+            ],
+            "lens_mm": 49
+          }
+        ],
+        "background": [
+          0.65,
+          0.85,
+          0.75
+        ]
+      },
+      "objects": {
+        "cat": {
+          "asset": "cat",
+          "position": [
+            -1.15,
+            0,
+            0
+          ],
+          "size": 1,
+          "plays": [
+            {
+              "action": "kae-swish",
+              "start": 1,
+              "end": 96,
+              "repeat": 3
+            },
+            {
+              "action": "kae-listen",
+              "start": 5,
+              "end": 38,
+              "repeat": 1
+            },
+            {
+              "action": "kae-blink",
+              "start": 39,
+              "end": 45,
+              "repeat": 1
+            },
+            {
+              "action": "kae-surprised",
+              "start": 52,
+              "end": 76,
+              "repeat": 1
+            },
+            {
+              "action": "kae-happy",
+              "start": 76,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        },
+        "frog": {
+          "asset": "frog",
+          "position": [
+            1.1,
+            0,
+            0
+          ],
+          "size": 1.12,
+          "plays": [
+            {
+              "action": "kae-think",
+              "start": 3,
+              "end": 26,
+              "repeat": 1
+            },
+            {
+              "action": "kae-hop",
+              "start": 28,
+              "end": 76,
+              "repeat": 2
+            },
+            {
+              "action": "kae-happy",
+              "start": 74,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wings",
+      "frames": 96,
+      "movie": {
+        "camera": {
+          "position": [
+            0,
+            -8.3,
+            2.1
+          ],
+          "target": [
+            0,
+            0,
+            1.36
+          ],
+          "lens_mm": 49
+        },
+        "camera_keys": [
+          {
+            "frame": 96,
+            "position": [
+              0,
+              -8.1,
+              1.98
+            ],
+            "target": [
+              0,
+              0,
+              1.36
+            ],
+            "lens_mm": 49
+          }
+        ],
+        "background": [
+          1,
+          0.8,
+          0.54
+        ]
+      },
+      "objects": {
+        "duck": {
+          "asset": "duck",
+          "position": [
+            -1.12,
+            0,
+            0.3
+          ],
+          "size": 0.94,
+          "plays": [
+            {
+              "action": "kae-flap",
+              "start": 4,
+              "end": 52,
+              "repeat": 3
+            },
+            {
+              "action": "kae-blink",
+              "start": 55,
+              "end": 61,
+              "repeat": 1
+            },
+            {
+              "action": "kae-listen",
+              "start": 61,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        },
+        "rooster": {
+          "asset": "rooster",
+          "position": [
+            1.12,
+            0,
+            0
+          ],
+          "size": 1,
+          "plays": [
+            {
+              "action": "kae-listen",
+              "start": 6,
+              "end": 41,
+              "repeat": 1
+            },
+            {
+              "action": "kae-happy",
+              "start": 39,
+              "end": 68,
+              "repeat": 1
+            },
+            {
+              "action": "kae-flap",
+              "start": 48,
+              "end": 96,
+              "repeat": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "steps",
+      "frames": 96,
+      "movie": {
+        "camera": {
+          "position": [
+            0,
+            -8.3,
+            2.1
+          ],
+          "target": [
+            0,
+            0,
+            1.36
+          ],
+          "lens_mm": 49
+        },
+        "camera_keys": [
+          {
+            "frame": 96,
+            "position": [
+              0,
+              -8.1,
+              1.98
+            ],
+            "target": [
+              0,
+              0,
+              1.36
+            ],
+            "lens_mm": 49
+          }
+        ],
+        "background": [
+          0.78,
+          0.8,
+          0.97
+        ]
+      },
+      "objects": {
+        "zebra": {
+          "asset": "zebra",
+          "position": [
+            -1.8,
+            0,
+            0
+          ],
+          "size": 0.88,
+          "plays": [
+            {
+              "action": "kae-run",
+              "start": 1,
+              "end": 65,
+              "repeat": 4
+            },
+            {
+              "action": "kae-happy",
+              "start": 66,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        },
+        "giraffe": {
+          "asset": "giraffe",
+          "position": [
+            0,
+            0,
+            0.08
+          ],
+          "size": 0.56,
+          "plays": [
+            {
+              "action": "kae-think",
+              "start": 6,
+              "end": 32,
+              "repeat": 1
+            },
+            {
+              "action": "kae-listen",
+              "start": 34,
+              "end": 68,
+              "repeat": 1
+            },
+            {
+              "action": "kae-blink",
+              "start": 77,
+              "end": 83,
+              "repeat": 1
+            }
+          ]
+        },
+        "cow": {
+          "asset": "cow",
+          "position": [
+            1.8,
+            0,
+            0
+          ],
+          "size": 0.88,
+          "plays": [
+            {
+              "action": "kae-sad",
+              "start": 1,
+              "end": 31,
+              "repeat": 1
+            },
+            {
+              "action": "kae-walk",
+              "start": 31,
+              "end": 79,
+              "repeat": 2
+            },
+            {
+              "action": "kae-happy",
+              "start": 74,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "friends",
+      "frames": 96,
+      "movie": {
+        "camera": {
+          "position": [
+            0,
+            -8.3,
+            2.1
+          ],
+          "target": [
+            0,
+            0,
+            1.36
+          ],
+          "lens_mm": 49
+        },
+        "camera_keys": [
+          {
+            "frame": 96,
+            "position": [
+              0,
+              -8.1,
+              1.98
+            ],
+            "target": [
+              0,
+              0,
+              1.36
+            ],
+            "lens_mm": 49
+          }
+        ],
+        "background": [
+          0.55,
+          0.82,
+          0.97
+        ]
+      },
+      "objects": {
+        "elephant": {
+          "asset": "elephant",
+          "position": [
+            -1.28,
+            0,
+            0
+          ],
+          "size": 1,
+          "plays": [
+            {
+              "action": "kae-idle",
+              "start": 1,
+              "end": 96,
+              "repeat": 2
+            },
+            {
+              "action": "kae-sad",
+              "start": 3,
+              "end": 35,
+              "repeat": 1
+            },
+            {
+              "action": "kae-blink",
+              "start": 40,
+              "end": 46,
+              "repeat": 1
+            },
+            {
+              "action": "kae-happy",
+              "start": 54,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        },
+        "fish": {
+          "asset": "fish",
+          "position": [
+            1.32,
+            0,
+            0
+          ],
+          "size": 1.1,
+          "plays": [
+            {
+              "action": "kae-swish",
+              "start": 1,
+              "end": 96,
+              "repeat": 5
+            },
+            {
+              "action": "kae-hop",
+              "start": 24,
+              "end": 61,
+              "repeat": 1
+            },
+            {
+              "action": "kae-happy",
+              "start": 62,
+              "end": 96,
+              "repeat": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

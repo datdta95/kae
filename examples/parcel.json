@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "duration_frames": 120,
+  "actors": {"coral": -2.35, "sky": 2.35},
+  "props": {"gift": [-0.75, 0.66]},
+  "actions": [
+    {"kind": "look_at", "actor": "coral", "target": "gift", "start": 1, "end": 120},
+    {"kind": "look_at", "actor": "sky", "target": "gift", "start": 1, "end": 120},
+    {"kind": "walk", "actor": "coral", "x": -1.40, "start": 1, "end": 28},
+    {"kind": "pick_up", "actor": "coral", "prop": "gift", "start": 29, "end": 45},
+    {"kind": "run", "actor": "sky", "x": 1.10, "start": 32, "end": 49},
+    {"kind": "give", "actor": "coral", "partner": "sky", "prop": "gift", "start": 51, "end": 74},
+    {"kind": "receive", "actor": "sky", "partner": "coral", "prop": "gift", "start": 51, "end": 74},
+    {"kind": "jump", "actor": "sky", "height": 0.63, "start": 80, "end": 102},
+    {"kind": "jump", "actor": "coral", "height": 0.38, "start": 90, "end": 110}
+  ]
+}

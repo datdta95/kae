@@ -1,0 +1,1036 @@
+{
+  "schema_version": 2,
+  "id": "parade",
+  "name": "Balloon parade",
+  "materials": [
+    {
+      "id": "oak",
+      "color": [
+        1,
+        0.78,
+        0.44
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "blue",
+      "color": [
+        0.1,
+        0.48,
+        0.69
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "red",
+      "color": [
+        0.98,
+        0.27,
+        0.16
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "white",
+      "color": [
+        1,
+        0.97,
+        0.8
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "sky",
+      "color": [
+        0.32,
+        0.8,
+        0.78
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "leaf",
+      "color": [
+        0.14,
+        0.57,
+        0.53
+      ],
+      "roughness": 0.8
+    },
+    {
+      "id": "sun",
+      "color": [
+        1,
+        0.68,
+        0.08
+      ]
+    },
+    {
+      "id": "rose",
+      "color": [
+        1,
+        0.25,
+        0.39
+      ]
+    },
+    {
+      "id": "mint",
+      "color": [
+        0.29,
+        0.77,
+        0.59
+      ]
+    },
+    {
+      "id": "ivory",
+      "color": [
+        1,
+        0.97,
+        0.89
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.33
+        ],
+        "scale": [
+          600,
+          600,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "hill0",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.35,
+          2.3,
+          -0.19
+        ],
+        "scale": [
+          1.6,
+          1.6,
+          2.72
+        ]
+      }
+    },
+    {
+      "id": "hill1",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          -1.95,
+          2.58,
+          -0.19
+        ],
+        "scale": [
+          0.96,
+          0.96,
+          1.632
+        ]
+      }
+    },
+    {
+      "id": "hill2",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -1.66,
+          2.27,
+          -0.19
+        ],
+        "scale": [
+          0.74,
+          0.74,
+          1.258
+        ]
+      }
+    },
+    {
+      "id": "hill3",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.44,
+          2.42,
+          -0.19
+        ],
+        "scale": [
+          1.76,
+          1.76,
+          2.992
+        ]
+      }
+    },
+    {
+      "id": "hill4",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          2,
+          2.58,
+          -0.19
+        ],
+        "scale": [
+          1.24,
+          1.24,
+          2.108
+        ]
+      }
+    },
+    {
+      "id": "hill5",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          1.76,
+          2.5,
+          -0.19
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          1.428
+        ]
+      }
+    },
+    {
+      "id": "actor_character_ada",
+      "kind": "character",
+      "character_id": "character_ada",
+      "transform": {
+        "position": [
+          -1.23,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "character_ada0",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "red",
+      "transform": {
+        "position": [
+          -1.23,
+          0,
+          -0.135
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "id": "character_ada1",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          -1.23,
+          0,
+          -0.023
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.046
+        ]
+      }
+    },
+    {
+      "id": "actor_rio",
+      "kind": "character",
+      "character_id": "rio",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rio0",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.135
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "id": "rio1",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.023
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.046
+        ]
+      }
+    },
+    {
+      "id": "actor_pip",
+      "kind": "character",
+      "character_id": "pip",
+      "transform": {
+        "position": [
+          1.23,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pip0",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "oak",
+      "transform": {
+        "position": [
+          1.23,
+          0,
+          -0.135
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "id": "pip1",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          1.23,
+          0,
+          -0.023
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.046
+        ]
+      }
+    },
+    {
+      "id": "decor16",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rose",
+      "transform": {
+        "position": [
+          -2.85,
+          1.65,
+          1.55
+        ],
+        "scale": [
+          0.47,
+          0.47,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "decor17",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rose",
+      "transform": {
+        "position": [
+          -2.85,
+          1.65,
+          1.27
+        ],
+        "scale": [
+          0.075,
+          0.075,
+          0.065
+        ]
+      }
+    },
+    {
+      "id": "decor18",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          -2.85,
+          1.65,
+          0.545
+        ],
+        "scale": [
+          0.012,
+          0.012,
+          1.4300000000000002
+        ]
+      }
+    },
+    {
+      "id": "decor19",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sun",
+      "transform": {
+        "position": [
+          -2.45,
+          1.88,
+          1.83
+        ],
+        "scale": [
+          0.47,
+          0.47,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "decor20",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sun",
+      "transform": {
+        "position": [
+          -2.45,
+          1.88,
+          1.55
+        ],
+        "scale": [
+          0.075,
+          0.075,
+          0.065
+        ]
+      }
+    },
+    {
+      "id": "decor21",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          -2.45,
+          1.88,
+          0.685
+        ],
+        "scale": [
+          0.012,
+          0.012,
+          1.71
+        ]
+      }
+    },
+    {
+      "id": "decor22",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          -2.29,
+          1.37,
+          1.24
+        ],
+        "scale": [
+          0.47,
+          0.47,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "decor23",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          -2.29,
+          1.37,
+          0.96
+        ],
+        "scale": [
+          0.075,
+          0.075,
+          0.065
+        ]
+      }
+    },
+    {
+      "id": "decor24",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          -2.29,
+          1.37,
+          0.39
+        ],
+        "scale": [
+          0.012,
+          0.012,
+          1.12
+        ]
+      }
+    },
+    {
+      "id": "decor25",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rose",
+      "transform": {
+        "position": [
+          2.66,
+          1.7,
+          1.84
+        ],
+        "scale": [
+          0.47,
+          0.47,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "decor26",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "rose",
+      "transform": {
+        "position": [
+          2.66,
+          1.7,
+          1.56
+        ],
+        "scale": [
+          0.075,
+          0.075,
+          0.065
+        ]
+      }
+    },
+    {
+      "id": "decor27",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          2.66,
+          1.7,
+          0.6900000000000001
+        ],
+        "scale": [
+          0.012,
+          0.012,
+          1.7200000000000002
+        ]
+      }
+    },
+    {
+      "id": "decor28",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sun",
+      "transform": {
+        "position": [
+          2.23,
+          1.45,
+          1.52
+        ],
+        "scale": [
+          0.47,
+          0.47,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "decor29",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sun",
+      "transform": {
+        "position": [
+          2.23,
+          1.45,
+          1.24
+        ],
+        "scale": [
+          0.075,
+          0.075,
+          0.065
+        ]
+      }
+    },
+    {
+      "id": "decor30",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          2.23,
+          1.45,
+          0.53
+        ],
+        "scale": [
+          0.012,
+          0.012,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "decor31",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          2.8,
+          1.3,
+          1.17
+        ],
+        "scale": [
+          0.47,
+          0.47,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "decor32",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          2.8,
+          1.3,
+          0.8899999999999999
+        ],
+        "scale": [
+          0.075,
+          0.075,
+          0.065
+        ]
+      }
+    },
+    {
+      "id": "decor33",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          2.8,
+          1.3,
+          0.355
+        ],
+        "scale": [
+          0.012,
+          0.012,
+          1.0499999999999998
+        ]
+      }
+    },
+    {
+      "id": "decor34",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          -2.52,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "decor35",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.1,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          1.12
+        ]
+      }
+    },
+    {
+      "id": "decor36",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          -1.68,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "decor37",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -1.26,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "decor38",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          -0.84,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          1.12
+        ]
+      }
+    },
+    {
+      "id": "decor39",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -0.42,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "decor40",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          0.0,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "decor41",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          0.42,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          1.12
+        ]
+      }
+    },
+    {
+      "id": "decor42",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          0.84,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "decor43",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          1.26,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "decor44",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          1.68,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          1.12
+        ]
+      }
+    },
+    {
+      "id": "decor45",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.1,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "decor46",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "mint",
+      "transform": {
+        "position": [
+          2.52,
+          2.6,
+          -0.1
+        ],
+        "scale": [
+          0.93,
+          0.7,
+          0.84
+        ]
+      }
+    },
+    {
+      "id": "decor47",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          -1.72,
+          3.1,
+          1.88
+        ],
+        "scale": [
+          0.42,
+          0.28,
+          0.21
+        ]
+      }
+    },
+    {
+      "id": "decor48",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          -1.16,
+          3.1,
+          1.88
+        ],
+        "scale": [
+          0.44,
+          0.28,
+          0.22
+        ]
+      }
+    },
+    {
+      "id": "decor49",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          -1.43,
+          3.1,
+          1.95
+        ],
+        "scale": [
+          0.64,
+          0.28,
+          0.32
+        ]
+      }
+    },
+    {
+      "id": "decor50",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          0.77,
+          3.1,
+          1.7
+        ],
+        "scale": [
+          0.42,
+          0.28,
+          0.21
+        ]
+      }
+    },
+    {
+      "id": "decor51",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          1.33,
+          3.1,
+          1.7
+        ],
+        "scale": [
+          0.44,
+          0.28,
+          0.22
+        ]
+      }
+    },
+    {
+      "id": "decor52",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "ivory",
+      "transform": {
+        "position": [
+          1.06,
+          3.1,
+          1.77
+        ],
+        "scale": [
+          0.64,
+          0.28,
+          0.32
+        ]
+      }
+    }
+  ],
+  "studio": {
+    "rotation_deg": 0,
+    "shadow": 0.18,
+    "exposure": 0.82
+  }
+}

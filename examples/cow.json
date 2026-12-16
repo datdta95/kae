@@ -1,0 +1,9 @@
+{
+  "schema_version": 1, "id": "cow", "name": "Cow",
+  "file": "examples/cow.glb", "category": "character",
+  "author": "Quaternius",
+  "source": "https://github.com/trebeljahr/quaternius-showcase/blob/main/public/glb/animals_pack/Cow.glb",
+  "license": "CC0-1.0",
+  "license_url": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+  "sha256": "23f82a318dd3c05f94b8c4d377752a33d4dabefd244f6f4548102aee36be183e"
+}

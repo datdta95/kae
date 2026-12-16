@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "relay",
+  "name": "Rogue performs Mage's greeting",
+  "scene_id": "glade",
+  "fps": 24,
+  "duration_frames": 48,
+  "bindings": [
+    {
+      "object_id": "host",
+      "file": "examples/mage.glb",
+      "action": "Idle",
+      "ground": true,
+      "loop": true
+    },
+    {
+      "object_id": "friend",
+      "file": "examples/rogue.glb",
+      "sequence": "salute",
+      "donor_id": "mage",
+      "donor_file": "examples/mage.glb",
+      "ground": true
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "camera": {
+    "position": [
+      0,
+      -6.5,
+      1.75
+    ],
+    "target": [
+      0,
+      0,
+      0.696
+    ],
+    "lens_mm": 54
+  },
+  "background": [
+    0.22,
+    0.69,
+    0.87
+  ],
+  "camera_keys": [
+    {
+      "frame": 13,
+      "position": [
+        -0.65,
+        -5.65,
+        1.4
+      ],
+      "target": [
+        -0.12,
+        0,
+        0.8
+      ],
+      "lens_mm": 50,
+      "transition": "smooth"
+    },
+    {
+      "frame": 14,
+      "position": [
+        -1.73,
+        -2.32,
+        1.16
+      ],
+      "target": [
+        -1.23,
+        0,
+        1.02
+      ],
+      "lens_mm": 59,
+      "transition": "cut"
+    },
+    {
+      "frame": 25,
+      "position": [
+        -1.02,
+        -2.1,
+        1.1
+      ],
+      "target": [
+        -1.23,
+        0,
+        1.02
+      ],
+      "lens_mm": 61,
+      "transition": "smooth"
+    },
+    {
+      "frame": 26,
+      "position": [
+        0.45,
+        -2.42,
+        1.37
+      ],
+      "target": [
+        0,
+        0,
+        1.18
+      ],
+      "lens_mm": 55,
+      "transition": "cut"
+    },
+    {
+      "frame": 36,
+      "position": [
+        -0.22,
+        -2.78,
+        1.5
+      ],
+      "target": [
+        0,
+        0,
+        1.07
+      ],
+      "lens_mm": 55,
+      "transition": "linear"
+    },
+    {
+      "frame": 37,
+      "position": [
+        0.72,
+        -5.52,
+        1.57
+      ],
+      "target": [
+        0.05,
+        0,
+        0.81
+      ],
+      "lens_mm": 49,
+      "transition": "cut"
+    },
+    {
+      "frame": 48,
+      "position": [
+        0,
+        -6.62,
+        1.78
+      ],
+      "target": [
+        0,
+        0,
+        0.71
+      ],
+      "lens_mm": 53,
+      "transition": "smooth"
+    }
+  ]
+}

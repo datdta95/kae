@@ -1,0 +1,8 @@
+{
+  "schema_version": 1, "id": "pine", "name": "Pine",
+  "file": "examples/pine.fbx", "category": "environment",
+  "author": "KAE", "source": "KAE original example, examples/pine.fbx",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sha256": "f135852d1c2f5113923e98b2b1dd46b287df6c388efcd75a49301252cc120bbd"
+}

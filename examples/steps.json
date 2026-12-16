@@ -1,0 +1,442 @@
+{
+  "schema_version": 2,
+  "id": "steps",
+  "name": "Rainbow steps",
+  "materials": [
+    {
+      "id": "lime",
+      "color": [
+        0.18,
+        0.66,
+        0.48
+      ]
+    },
+    {
+      "id": "dark",
+      "color": [
+        0.07,
+        0.42,
+        0.47
+      ]
+    },
+    {
+      "id": "floor",
+      "color": [
+        0.96,
+        0.8,
+        0.5
+      ]
+    },
+    {
+      "id": "cream",
+      "color": [
+        1,
+        0.95,
+        0.79
+      ]
+    },
+    {
+      "id": "ruby",
+      "color": [
+        0.99,
+        0.17,
+        0.19
+      ]
+    },
+    {
+      "id": "gold",
+      "color": [
+        1,
+        0.66,
+        0.05
+      ]
+    },
+    {
+      "id": "indigo",
+      "color": [
+        0.25,
+        0.32,
+        0.68
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "kind": "character",
+      "id": "ada",
+      "character_id": "character_ada",
+      "transform": {
+        "position": [
+          0.05,
+          0.65,
+          0
+        ],
+        "scale": [
+          1.32,
+          1.32,
+          1.32
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "ball",
+      "primitive": "sphere",
+      "material_id": "ruby",
+      "transform": {
+        "position": [
+          -1.57,
+          -0.38,
+          1.67
+        ],
+        "scale": [
+          0.32,
+          0.32,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill0",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          -2.2,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.4
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill1",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          -1.65,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          0.95
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill2",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          -1.1,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.15
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill3",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          -0.55,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.4
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill4",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          0.0,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          0.95
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill5",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          0.55,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.15
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill6",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          1.1,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.4
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill7",
+      "primitive": "sphere",
+      "material_id": "lime",
+      "transform": {
+        "position": [
+          1.65,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          0.95
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "hill8",
+      "primitive": "sphere",
+      "material_id": "dark",
+      "transform": {
+        "position": [
+          2.2,
+          1.8,
+          -0.07
+        ],
+        "scale": [
+          1,
+          1,
+          1.15
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cloud0",
+      "primitive": "sphere",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          0.6000000000000001,
+          2.2,
+          1.45
+        ],
+        "scale": [
+          0.43,
+          0.32,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cloud1",
+      "primitive": "sphere",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          0.81,
+          2.2,
+          1.51
+        ],
+        "scale": [
+          0.43,
+          0.32,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "solid",
+      "id": "cloud2",
+      "primitive": "sphere",
+      "material_id": "cream",
+      "transform": {
+        "position": [
+          1.02,
+          2.2,
+          1.45
+        ],
+        "scale": [
+          0.43,
+          0.32,
+          0.22
+        ]
+      }
+    },
+    {
+      "id": "ground",
+      "kind": "solid",
+      "material_id": "floor",
+      "primitive": "box",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.09
+        ],
+        "scale": [
+          12,
+          9,
+          0.18
+        ]
+      }
+    },
+    {
+      "id": "step0",
+      "kind": "solid",
+      "material_id": "indigo",
+      "primitive": "box",
+      "transform": {
+        "position": [
+          -1.01,
+          -0.38,
+          0.29
+        ],
+        "scale": [
+          0.85,
+          0.68,
+          0.58
+        ]
+      }
+    },
+    {
+      "id": "step1",
+      "kind": "solid",
+      "material_id": "dark",
+      "primitive": "box",
+      "transform": {
+        "position": [
+          -0.12,
+          -0.38,
+          0.185
+        ],
+        "scale": [
+          0.79,
+          0.68,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "step2",
+      "kind": "solid",
+      "material_id": "gold",
+      "primitive": "box",
+      "transform": {
+        "position": [
+          0.7,
+          -0.38,
+          0.1
+        ],
+        "scale": [
+          0.62,
+          0.68,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "puff0",
+      "kind": "solid",
+      "material_id": "cream",
+      "primitive": "sphere",
+      "transform": {
+        "position": [
+          -1.45,
+          2.4,
+          1.36
+        ],
+        "scale": [
+          0.44,
+          0.35,
+          0.24
+        ]
+      }
+    },
+    {
+      "id": "puff1",
+      "kind": "solid",
+      "material_id": "cream",
+      "primitive": "sphere",
+      "transform": {
+        "position": [
+          -1.24,
+          2.4,
+          1.4200000000000002
+        ],
+        "scale": [
+          0.44,
+          0.35,
+          0.24
+        ]
+      }
+    },
+    {
+      "id": "puff2",
+      "kind": "solid",
+      "material_id": "cream",
+      "primitive": "sphere",
+      "transform": {
+        "position": [
+          -1.03,
+          2.4,
+          1.36
+        ],
+        "scale": [
+          0.44,
+          0.35,
+          0.24
+        ]
+      }
+    }
+  ]
+}

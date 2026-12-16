@@ -1,0 +1,9 @@
+{
+  "schema_version": 1, "id": "mage", "name": "Mage",
+  "file": "examples/mage.glb", "category": "character",
+  "author": "Kay Lousberg",
+  "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/main/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "license": "CC0-1.0",
+  "license_url": "https://kaylousberg.itch.io/kaykit-adventurers",
+  "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d"
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "id": "hosted",
+  "name": "Bàn trưng bày",
+  "materials": [
+    {
+      "id": "oak",
+      "color": [
+        1,
+        0.8,
+        0.41
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "blue",
+      "color": [
+        0.1,
+        0.48,
+        0.69
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "red",
+      "color": [
+        0.98,
+        0.27,
+        0.16
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "white",
+      "color": [
+        1,
+        0.97,
+        0.8
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "sky",
+      "color": [
+        0.36,
+        0.78,
+        0.76
+      ],
+      "roughness": 0.42
+    }
+  ],
+  "objects": [
+    {
+      "id": "base",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "oak",
+      "transform": {
+        "scale": [
+          3.55,
+          3,
+          0.2
+        ],
+        "position": [
+          0,
+          0,
+          -0.1
+        ]
+      }
+    },
+    {
+      "id": "drum",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.25
+        ],
+        "scale": [
+          0.75,
+          0.75,
+          0.46
+        ]
+      }
+    },
+    {
+      "id": "ball",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "red",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.8
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    },
+    {
+      "id": "host",
+      "kind": "character",
+      "character_id": "character_ada",
+      "transform": {
+        "position": [
+          -0.6,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "floor",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.33
+        ],
+        "scale": [
+          600,
+          600,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "rim_top",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.46
+        ],
+        "scale": [
+          0.78,
+          0.78,
+          0.08
+        ]
+      }
+    },
+    {
+      "id": "rim_bottom",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.04
+        ],
+        "scale": [
+          0.78,
+          0.78,
+          0.08
+        ]
+      }
+    },
+    {
+      "id": "band",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "oak",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0.25
+        ],
+        "scale": [
+          0.76,
+          0.76,
+          0.035
+        ]
+      }
+    }
+  ]
+}

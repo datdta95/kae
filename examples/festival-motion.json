@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "chorus",
+  "name": "Meadow cheers",
+  "scene_id": "festival",
+  "fps": 24,
+  "duration_frames": 72,
+  "bindings": [
+    {
+      "object_id": "host",
+      "action": "Cheer",
+      "file": "examples/mage.glb",
+      "loop": true
+    },
+    {
+      "object_id": "friend",
+      "action": "Cheer",
+      "file": "examples/rogue.glb",
+      "donor_id": "mage",
+      "donor_file": "examples/mage.glb",
+      "loop": true
+    },
+    {
+      "object_id": "visitor",
+      "action": "AnimalArmature|Eating",
+      "file": "examples/cow.glb",
+      "loop": true
+    }
+  ]
+}

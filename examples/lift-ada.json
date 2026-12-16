@@ -1,0 +1,278 @@
+{
+  "schema_version": 2,
+  "id": "lift-ada",
+  "name": "Red ball ada",
+  "scene_id": "park-ada",
+  "fps": 24,
+  "duration_frames": 42,
+  "poses": [
+    {
+      "object_id": "ada",
+      "keys": [
+        {
+          "frame": 1,
+          "joints": {
+            "right_arm": [
+              0,
+              -92,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -10,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 8,
+          "joints": {
+            "right_arm": [
+              0,
+              -105,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -22,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 9,
+          "joints": {
+            "right_arm": [
+              0,
+              -106,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -22,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "blink": 0,
+          "smile": 0.58
+        },
+        {
+          "frame": 10,
+          "joints": {
+            "right_arm": [
+              0,
+              -107,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -22,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "blink": 1,
+          "smile": 0.58
+        },
+        {
+          "frame": 11,
+          "joints": {
+            "right_arm": [
+              0,
+              -108,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -22,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "blink": 0,
+          "smile": 0.58
+        },
+        {
+          "frame": 16,
+          "joints": {
+            "right_arm": [
+              0,
+              -118,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -18,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 22,
+          "joints": {
+            "right_arm": [
+              0,
+              -112,
+              0
+            ],
+            "right_forearm": [
+              0,
+              -17,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 33,
+          "joints": {
+            "right_arm": [
+              0,
+              -90,
+              0
+            ],
+            "right_forearm": [
+              0,
+              0,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 36,
+          "joints": {
+            "right_arm": [
+              0,
+              -90,
+              0
+            ],
+            "right_forearm": [
+              0,
+              0,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        },
+        {
+          "frame": 42,
+          "joints": {
+            "right_arm": [
+              0,
+              -55,
+              0
+            ],
+            "right_forearm": [
+              0,
+              0,
+              0
+            ],
+            "left_arm": [
+              -9,
+              12,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              5
+            ]
+          },
+          "smile": 0.58
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "file": "examples/ball-vi.wav",
+  "sha256": "f1da0f7ce6ddf895266444f808011d2455dc1e1fbee22f04cdbf76992508a96b",
+  "start_frame": 3,
+  "speech": {
+    "actor": "ada",
+    "text": "Nhìn này, quả bóng đỏ!",
+    "language": "vi",
+    "phonemes": [
+      {
+        "ms": 0,
+        "phone": "n^"
+      },
+      {
+        "ms": 116,
+        "phone": "'i"
+      },
+      {
+        "ms": 156,
+        "phone": "n"
+      },
+      {
+        "ms": 231,
+        "phone": "_|"
+      },
+      {
+        "ms": 231,
+        "phone": "n"
+      },
+      {
+        "ms": 333,
+        "phone": "'a"
+      },
+      {
+        "ms": 408,
+        "phone": "j"
+      },
+      {
+        "ms": 464,
+        "phone": "_|"
+      },
+      {
+        "ms": 464,
+        "phone": "_:"
+      },
+      {
+        "ms": 635,
+        "phone": "_"
+      },
+      {
+        "ms": 677,
+        "phone": "k"
+      },
+      {
+        "ms": 728,
+        "phone": "w"
+      },
+      {
+        "ms": 797,
+        "phone": "'a:"
+      },
+      {
+        "ms": 951,
+        "phone": "_|"
+      },
+      {
+        "ms": 951,
+        "phone": "_"
+      },
+      {
+        "ms": 985,
+        "phone": "b"
+      },
+      {
+        "ms": 1011,
+        "phone": "'O#"
+      },
+      {
+        "ms": 1069,
+        "phone": "N"
+      },
+      {
+        "ms": 1188,
+        "phone": "_|"
+      },
+      {
+        "ms": 1223,
+        "phone": "d_"
+      },
+      {
+        "ms": 1223,
+        "phone": "'O"
+      },
+      {
+        "ms": 1476,
+        "phone": "_|"
+      },
+      {
+        "ms": 1476,
+        "phone": "_:"
+      },
+      {
+        "ms": 1484,
+        "phone": "_"
+      }
+    ]
+  }
+}

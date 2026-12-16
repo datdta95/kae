@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "id": "trio",
+  "name": "The greeting",
+  "materials": [
+    {
+      "id": "oak",
+      "color": [
+        1,
+        0.78,
+        0.44
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "blue",
+      "color": [
+        0.1,
+        0.48,
+        0.69
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "red",
+      "color": [
+        0.98,
+        0.27,
+        0.16
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "white",
+      "color": [
+        1,
+        0.97,
+        0.8
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "sky",
+      "color": [
+        0.32,
+        0.8,
+        0.78
+      ],
+      "roughness": 0.42
+    },
+    {
+      "id": "leaf",
+      "color": [
+        0.14,
+        0.57,
+        0.53
+      ],
+      "roughness": 0.8
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor",
+      "kind": "solid",
+      "primitive": "box",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.33
+        ],
+        "scale": [
+          600,
+          600,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "hill0",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -2.35,
+          2.3,
+          -0.19
+        ],
+        "scale": [
+          1.6,
+          1.6,
+          2.72
+        ]
+      }
+    },
+    {
+      "id": "hill1",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          -1.95,
+          2.58,
+          -0.19
+        ],
+        "scale": [
+          0.96,
+          0.96,
+          1.632
+        ]
+      }
+    },
+    {
+      "id": "hill2",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          -1.66,
+          2.27,
+          -0.19
+        ],
+        "scale": [
+          0.74,
+          0.74,
+          1.258
+        ]
+      }
+    },
+    {
+      "id": "hill3",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          2.44,
+          2.42,
+          -0.19
+        ],
+        "scale": [
+          1.76,
+          1.76,
+          2.992
+        ]
+      }
+    },
+    {
+      "id": "hill4",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "sky",
+      "transform": {
+        "position": [
+          2,
+          2.58,
+          -0.19
+        ],
+        "scale": [
+          1.24,
+          1.24,
+          2.108
+        ]
+      }
+    },
+    {
+      "id": "hill5",
+      "kind": "solid",
+      "primitive": "sphere",
+      "material_id": "leaf",
+      "transform": {
+        "position": [
+          1.76,
+          2.5,
+          -0.19
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          1.428
+        ]
+      }
+    },
+    {
+      "id": "actor_character_ada",
+      "kind": "character",
+      "character_id": "character_ada",
+      "transform": {
+        "position": [
+          -1.23,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "character_ada0",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "red",
+      "transform": {
+        "position": [
+          -1.23,
+          0,
+          -0.135
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "id": "character_ada1",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          -1.23,
+          0,
+          -0.023
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.046
+        ]
+      }
+    },
+    {
+      "id": "actor_rio",
+      "kind": "character",
+      "character_id": "rio",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rio0",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "blue",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.135
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "id": "rio1",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.023
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.046
+        ]
+      }
+    },
+    {
+      "id": "actor_pip",
+      "kind": "character",
+      "character_id": "pip",
+      "transform": {
+        "position": [
+          1.23,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pip0",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "oak",
+      "transform": {
+        "position": [
+          1.23,
+          0,
+          -0.135
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "id": "pip1",
+      "kind": "solid",
+      "primitive": "cylinder",
+      "material_id": "white",
+      "transform": {
+        "position": [
+          1.23,
+          0,
+          -0.023
+        ],
+        "scale": [
+          1.12,
+          1.12,
+          0.046
+        ]
+      }
+    }
+  ]
+}

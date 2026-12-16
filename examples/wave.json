@@ -1,0 +1,1458 @@
+{
+  "schema_version": 2,
+  "id": "wave",
+  "name": "Ada vẫy tay",
+  "scene_id": "hosted",
+  "fps": 24,
+  "duration_frames": 120,
+  "tracks": [
+    {
+      "object_id": "host",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 55,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 61,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0.14
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 68,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0.23
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 76,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0.1
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 81,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 120,
+          "transform": {
+            "position": [
+              -0.46,
+              0,
+              0
+            ]
+          },
+          "interpolation": "ease"
+        }
+      ]
+    },
+    {
+      "object_id": "ball",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.74
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 7,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.692
+            ],
+            "scale": [
+              0.528,
+              0.528,
+              0.384
+            ]
+          },
+          "interpolation": "bezier",
+          "bezier": [
+            0.55,
+            1
+          ]
+        },
+        {
+          "frame": 19,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              1.236
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          },
+          "interpolation": "bezier",
+          "bezier": [
+            0,
+            0.35
+          ]
+        },
+        {
+          "frame": 31,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.74
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          }
+        },
+        {
+          "frame": 34,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.7
+            ],
+            "scale": [
+              0.52,
+              0.52,
+              0.4
+            ]
+          },
+          "interpolation": "bezier",
+          "bezier": [
+            0.52,
+            1
+          ]
+        },
+        {
+          "frame": 45,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              1.116
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          },
+          "interpolation": "bezier",
+          "bezier": [
+            0,
+            0.38
+          ]
+        },
+        {
+          "frame": 56,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.74
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          }
+        },
+        {
+          "frame": 59,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.712
+            ],
+            "scale": [
+              0.504,
+              0.504,
+              0.424
+            ]
+          },
+          "interpolation": "bezier",
+          "bezier": [
+            0.52,
+            1
+          ]
+        },
+        {
+          "frame": 68,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              1.012
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          },
+          "interpolation": "bezier",
+          "bezier": [
+            0,
+            0.38
+          ]
+        },
+        {
+          "frame": 77,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.74
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          }
+        },
+        {
+          "frame": 80,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.724
+            ],
+            "scale": [
+              0.496,
+              0.496,
+              0.448
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 87,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.876
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          },
+          "interpolation": "ease"
+        },
+        {
+          "frame": 94,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.74
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          }
+        },
+        {
+          "frame": 120,
+          "transform": {
+            "position": [
+              0.8,
+              0,
+              0.74
+            ],
+            "scale": [
+              0.48,
+              0.48,
+              0.48
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "object_id": "host",
+      "states": [
+        "idle",
+        "greeting",
+        "settling"
+      ],
+      "initial_state": "idle",
+      "transitions": [
+        {
+          "frame": 8,
+          "from_state": "idle",
+          "to_state": "greeting"
+        },
+        {
+          "frame": 65,
+          "from_state": "greeting",
+          "to_state": "settling"
+        },
+        {
+          "frame": 92,
+          "from_state": "settling",
+          "to_state": "idle"
+        }
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "object_id": "host",
+      "keys": [
+        {
+          "frame": 1,
+          "joints": {
+            "right_arm": [
+              -8,
+              -8,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -5,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              0,
+              0.0
+            ],
+            "torso": [
+              0,
+              0.0,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.25
+        },
+        {
+          "frame": 6,
+          "joints": {
+            "right_arm": [
+              -8,
+              -12,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -8,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -3,
+              -2.0999999999999996
+            ],
+            "torso": [
+              0,
+              -0.96,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.4
+        },
+        {
+          "frame": 9,
+          "joints": {
+            "right_arm": [
+              -8,
+              -22,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -22,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -5,
+              -3.5
+            ],
+            "torso": [
+              0,
+              -1.6,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 1,
+          "smile": 0.55
+        },
+        {
+          "frame": 12,
+          "joints": {
+            "right_arm": [
+              -8,
+              -43,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -32,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -6,
+              -4.199999999999999
+            ],
+            "torso": [
+              0,
+              -1.92,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.7
+        },
+        {
+          "frame": 19,
+          "joints": {
+            "right_arm": [
+              -8,
+              -96,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -63,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -10,
+              -7.0
+            ],
+            "torso": [
+              0,
+              -3.2,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 1
+        },
+        {
+          "frame": 26,
+          "joints": {
+            "right_arm": [
+              -8,
+              -86,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -34,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -7,
+              -4.8999999999999995
+            ],
+            "torso": [
+              0,
+              -2.24,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.9
+        },
+        {
+          "frame": 33,
+          "joints": {
+            "right_arm": [
+              -8,
+              -98,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -73,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -10,
+              -7.0
+            ],
+            "torso": [
+              0,
+              -3.2,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 1
+        },
+        {
+          "frame": 40,
+          "joints": {
+            "right_arm": [
+              -8,
+              -86,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -32,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -5,
+              -3.5
+            ],
+            "torso": [
+              0,
+              -1.6,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 1
+        },
+        {
+          "frame": 47,
+          "joints": {
+            "right_arm": [
+              -8,
+              -102,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -69,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -9,
+              -6.3
+            ],
+            "torso": [
+              0,
+              -2.88,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 1
+        },
+        {
+          "frame": 54,
+          "joints": {
+            "right_arm": [
+              -8,
+              -88,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -36,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -2,
+              -1.4
+            ],
+            "torso": [
+              0,
+              -0.64,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.78
+        },
+        {
+          "frame": 61,
+          "joints": {
+            "right_arm": [
+              -8,
+              -101,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -40,
+              0
+            ],
+            "left_arm": [
+              0,
+              28.8,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              11.8,
+              0
+            ],
+            "head": [
+              0,
+              5,
+              3.5
+            ],
+            "torso": [
+              0,
+              1.6,
+              0
+            ],
+            "left_leg": [
+              -22,
+              0,
+              0
+            ],
+            "left_shin": [
+              14.3,
+              0,
+              0
+            ],
+            "right_leg": [
+              10.559999999999999,
+              0,
+              0
+            ],
+            "right_shin": [
+              18.7,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.95
+        },
+        {
+          "frame": 68,
+          "joints": {
+            "right_arm": [
+              -8,
+              -116,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -25,
+              0
+            ],
+            "left_arm": [
+              0,
+              41.4,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              17.4,
+              0
+            ],
+            "head": [
+              0,
+              8,
+              5.6
+            ],
+            "torso": [
+              0,
+              2.56,
+              0
+            ],
+            "left_leg": [
+              -36,
+              0,
+              0
+            ],
+            "left_shin": [
+              23.400000000000002,
+              0,
+              0
+            ],
+            "right_leg": [
+              17.28,
+              0,
+              0
+            ],
+            "right_shin": [
+              30.599999999999998,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 1
+        },
+        {
+          "frame": 76,
+          "joints": {
+            "right_arm": [
+              -8,
+              -71,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -12,
+              0
+            ],
+            "left_arm": [
+              0,
+              23.4,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              9.4,
+              0
+            ],
+            "head": [
+              0,
+              4,
+              2.8
+            ],
+            "torso": [
+              0,
+              1.28,
+              0
+            ],
+            "left_leg": [
+              -16,
+              0,
+              0
+            ],
+            "left_shin": [
+              10.4,
+              0,
+              0
+            ],
+            "right_leg": [
+              7.68,
+              0,
+              0
+            ],
+            "right_shin": [
+              13.6,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 1
+        },
+        {
+          "frame": 81,
+          "joints": {
+            "right_arm": [
+              -8,
+              -35,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -15,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              2,
+              1.4
+            ],
+            "torso": [
+              0,
+              0.64,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.7
+        },
+        {
+          "frame": 84,
+          "joints": {
+            "right_arm": [
+              -8,
+              -20,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -14,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -1,
+              -0.7
+            ],
+            "torso": [
+              0,
+              -0.32,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 1,
+          "smile": 0.6
+        },
+        {
+          "frame": 88,
+          "joints": {
+            "right_arm": [
+              -8,
+              -11,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -8,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              -4,
+              -2.8
+            ],
+            "torso": [
+              0,
+              -1.28,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.7
+        },
+        {
+          "frame": 101,
+          "joints": {
+            "right_arm": [
+              -8,
+              -8,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -5,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              5,
+              3.5
+            ],
+            "torso": [
+              0,
+              1.6,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.52
+        },
+        {
+          "frame": 115,
+          "joints": {
+            "right_arm": [
+              -8,
+              -8,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -5,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              0,
+              0.0
+            ],
+            "torso": [
+              0,
+              0.0,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.25
+        },
+        {
+          "frame": 120,
+          "joints": {
+            "right_arm": [
+              -8,
+              -8,
+              0
+            ],
+            "right_forearm": [
+              -6,
+              -5,
+              0
+            ],
+            "left_arm": [
+              0,
+              9.0,
+              0
+            ],
+            "left_forearm": [
+              -8,
+              3.0,
+              0
+            ],
+            "head": [
+              0,
+              0,
+              0.0
+            ],
+            "torso": [
+              0,
+              0.0,
+              0
+            ],
+            "left_leg": [
+              0,
+              0,
+              0
+            ],
+            "left_shin": [
+              0.0,
+              0,
+              0
+            ],
+            "right_leg": [
+              0.0,
+              0,
+              0
+            ],
+            "right_shin": [
+              0.0,
+              0,
+              0
+            ]
+          },
+          "blink": 0,
+          "smile": 0.25
+        }
+      ]
+    }
+  ]
+}

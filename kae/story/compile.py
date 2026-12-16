@@ -1,0 +1,190 @@
+"""Bake reusable group curves and phoneme events into ordinary v2 animation."""
+
+from bisect import bisect_right
+from math import ceil, floor
+from ..animation import Animation, Track, Keyframe
+from ..scene import Scene, Solid
+from ..scene.geometry import Transform
+from ..render.timeline import articulation
+from ..character.presets import Performance
+from .controls import bake, dependencies
+from . import Action, Story, Take, Play, Line
+
+
+def _phase(play: Play, f: int) -> float:
+    t = min(1.0, max(0.0, (f - play.start) / (play.end - play.start))) * play.repeat
+    return t % 1 if t < play.repeat else 1.0
+
+
+def offset(action: Action, play: Play, f: int) -> Transform:
+    phase = _phase(play, f)
+    keys = action.keys
+    i = min(len(keys) - 1, bisect_right(keys, phase, key=lambda k: k.at))
+    a, b = keys[i - 1 : i + 1]
+    u = (phase - a.at) / (b.at - a.at)
+
+    def blend(x: list[float], y: list[float]) -> list[float]:
+        return [v + (w - v) * u for v, w in zip(x, y)]
+
+    return Transform(
+        position=blend(a.position, b.position),
+        scale=blend(a.scale, b.scale),
+        rotation_deg=blend(a.rotation_deg, b.rotation_deg),
+    )
+
+
+def mouth(lines: list[Line], f: int) -> tuple[float, float]:
+    for line in lines:
+        if line.start <= f <= line.end:
+            j = bisect_right(
+                line.phonemes,
+                (f - line.start + 0.5) * 1000 / 24,
+                key=lambda mark: mark.ms,
+            )
+            if j:
+                return articulation(line.phonemes[j - 1].phone, 1.0)
+    return 0.0, 0.0
+
+
+def _key_frames(action: Action, play: Play, start: int, last: int) -> set[int]:
+    """Compute boundaries once per play, only for intersecting repetitions."""
+    result = {start, last}
+    span = play.end - play.start
+    first = max(0, (start - play.start) * play.repeat // span - 1)
+    stop = min(play.repeat, (last - play.start) * play.repeat // span + 2)
+    for i in range(first, stop):
+        for k in action.keys:
+            f = play.start + (i + k.at) * span / play.repeat
+            if start - 1 < f < last + 1:
+                result.update((floor(f), ceil(f)))
+    return {f for f in result if start <= f <= last}
+
+
+def compile_take(
+    story: Story, shot: Take, start: int, count: int
+) -> tuple[Scene, Animation, dict]:
+    last = start + count - 1
+    solids = []
+    tracks = []
+    dense = dependencies(shot, story.assets)
+    contacts = {}
+    for name, obj in shot.objects.items():
+        asset = story.assets[obj.asset]
+        lines = [line for line in shot.dialogue if line.actor == name]
+        builtins = [p for p in obj.plays if p.action not in story.actions]
+        performance = Performance(asset) if builtins else None
+        spans = {
+            id(p): _key_frames(story.actions[p.action], p, start, last)
+            for p in obj.plays
+            if p.action in story.actions
+        }
+        for part in asset.parts:
+            plays = [
+                (story.actions[p.action], p)
+                for p in obj.plays
+                if p.action in story.actions
+                and story.actions[p.action].group in [None, *part.groups]
+            ]
+            speaking = lines if asset.mouth == part.id else []
+            active = [
+                p
+                for p in builtins
+                if performance and performance.affects(p.action, part)
+            ]
+            anchors = (
+                {
+                    cue.start
+                    for cue in obj.controls.plants
+                    if cue.group in part.groups
+                    and cue.start <= last
+                    and cue.end >= start
+                }
+                if obj.controls
+                else set()
+            )
+            frames = (
+                set(range(start, last + 1))
+                if (name, part.id) in dense
+                else {start, last}
+            )
+            for p in active:
+                frames.update(range(max(start, p.start), min(last, p.end) + 1))
+            for _, p in plays:
+                frames.update(spans[id(p)])
+            for line in speaking:
+                frames.update(
+                    range(max(start, line.start - 1), min(last, line.end + 1) + 1)
+                )
+            keys = []
+            for f in sorted({x for x in frames if start <= x <= last} | anchors):
+                t = part.transform.model_copy(deep=True)
+                deltas = [offset(act, play, f) for act, play in plays]
+                if performance:
+                    deltas.extend(
+                        performance.sample(p.action, part, _phase(p, f))
+                        for p in active
+                        if p.start < f < p.end
+                    )
+                for d in deltas:
+                    for i in range(3):
+                        t.position[i] += d.position[i]
+                        t.rotation_deg[i] += d.rotation_deg[i]
+                        t.scale[i] *= d.scale[i]
+                for i in range(3):
+                    t.position[i] = obj.position[i] + t.position[i] * obj.size
+                    t.scale[i] *= obj.size
+                op, rounding = mouth(speaking, f)
+                t.scale[0] *= 1 - 0.42 * rounding
+                t.scale[2] *= 1 + 2.8 * op
+                if f in anchors:
+                    contacts[name, part.id, f] = tuple(t.position)
+                if f < start:
+                    continue
+                keys.append(
+                    Keyframe(
+                        frame=f - start + 1,
+                        transform=Transform.model_validate(t.model_dump()),
+                    )
+                )
+            oid = f"{name}.{part.id}"
+            solids.append(
+                Solid(
+                    id=oid,
+                    kind="solid",
+                    primitive=part.primitive,
+                    material_id=part.material_id,
+                    transform=keys[0].transform,
+                )
+            )
+            if any(k.transform != keys[0].transform for k in keys[1:]):
+                tracks.append(Track(object_id=oid, keyframes=keys))
+    bake(shot, story.assets, solids, tracks, contacts, start, count)
+    scene = Scene(
+        schema_version=2,
+        id=shot.id,
+        name=shot.id,
+        objects=solids,
+        materials=story.materials,
+    )
+    clip = Animation(
+        schema_version=2,
+        id=shot.id,
+        name=shot.id,
+        scene_id=shot.id,
+        duration_frames=count,
+        tracks=tracks,
+    )
+    movie = shot.movie.model_dump(exclude_none=True)
+    if shot.movie.camera_keys:
+
+        def cam(f: int) -> dict:
+            return shot.movie.camera_at(f, shot.frames)["camera"]
+
+        movie.update(
+            camera=cam(start),
+            camera_keys=[
+                dict(frame=f - start + 1, transition="linear", **cam(f))
+                for f in range(start + 1, last + 1)
+            ],
+        )
+    return scene, clip, movie

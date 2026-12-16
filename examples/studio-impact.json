@@ -1,0 +1,24 @@
+{
+  "schema_version":1, "id":"impact",
+  "materials":[
+    {"id":"rubber","color":[0.91,0.25,0.14],"roughness":0.8},
+    {"id":"brass","color":[0.96,0.68,0.19],"roughness":0.28,"metallic":0.83},
+    {"id":"jade","color":[0.07,0.57,0.56],"roughness":0.35},
+    {"id":"stone","color":[0.76,0.79,0.74],"roughness":0.92}
+  ],
+  "assets":{
+    "red":{"parts":[{"kind":"solid","id":"ball","primitive":"sphere","material_id":"rubber","transform":{"scale":[0.7,0.7,0.7]}}]},
+    "yellow":{"parts":[{"kind":"solid","id":"ball","primitive":"sphere","material_id":"brass","transform":{"scale":[0.88,0.88,0.88]}}]},
+    "green":{"parts":[{"kind":"solid","id":"ball","primitive":"sphere","material_id":"jade","transform":{"scale":[0.56,0.56,0.56]}}]},
+    "stage":{"parts":[{"kind":"solid","id":"floor","primitive":"box","material_id":"stone","transform":{"position":[0,0,-0.1],"scale":[9,6,0.2]}}]}
+  },
+  "shots":[{"id":"contact","frames":72,"studio":true,
+    "objects":{"one":{"asset":"red","position":[-1.8,0,1.8]},"two":{"asset":"yellow","position":[0,0,0.44]},"three":{"asset":"green","position":[1.6,0.18,1.1]},"base":{"asset":"stage"}},
+    "physics":{"bodies":[
+      {"actor":"one","radius":0.35,"mass":1.2,"velocity":[2,0,0],"restitution":0.61},
+      {"actor":"two","radius":0.44,"mass":2.3,"restitution":0.7},
+      {"actor":"three","radius":0.28,"mass":0.6,"velocity":[-1.35,0,0],"restitution":0.77}
+    ]},
+    "movie":{"camera":{"position":[0,-8.5,2.4],"target":[0,0,0.93],"lens_mm":48},"background":[0.66,0.81,0.94]}
+  }]
+}

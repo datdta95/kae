@@ -9,6 +9,7 @@ from ..render.movie import MovieRequest
 from ..render.timeline import Phoneme
 from ..character.presets import supported
 from .controls import Constraints
+from .posture import Gesture, Physics, check
 from .terrain import Terrain
 from .floor import surface
 from .face import Expression
@@ -56,6 +57,9 @@ class Play(Data):
 
 
 class Placement(Data):
+    gestures: list[Gesture] = Field(
+        default_factory=list, max_length=64, exclude_if=lambda v: not v
+    )
     expressions: list[Expression] = Field(
         default_factory=list, max_length=64, exclude_if=lambda v: not v
     )
@@ -77,6 +81,8 @@ class Line(Data):
 
 
 class Take(Data):
+    physics: Physics | None = Field(default=None, exclude_if=lambda v: v is None)
+    studio: bool = Field(default=False, exclude_if=lambda v: not v)
     floor: Name | None = Field(default=None, exclude_if=lambda v: v is None)
     terrain: Terrain | None = Field(default=None, exclude_if=lambda v: v is None)
     grips: list[Grip] = Field(
@@ -195,6 +201,7 @@ class Story(Script):
                     ].model_dump(exclude={"at"}):
                         raise ValueError("Repeated actions must close their loop")
             validate_grips(s, self.assets)
+            check(s, self.assets)
             ends: dict[str, int] = {}
             for line in sorted(s.dialogue, key=lambda x: x.start):
                 if not line.start <= line.end <= s.frames or any(

@@ -12,6 +12,7 @@ from .controls import bake, dependencies
 from .layers import mix_layers
 from .face import TAGS
 from .props import attach
+from .posture import adjust
 from . import Action, Story, Take, Play, Line
 
 
@@ -119,7 +120,8 @@ def compile_take(
             )
             frames = (
                 set(range(start, last + 1))
-                if obj.ground_anchor
+                if obj.gestures
+                or obj.ground_anchor
                 or (name, part.id) in dense
                 or any(p.mix for p in active)
                 or any(p.mix for _, p in plays)
@@ -162,6 +164,12 @@ def compile_take(
                 for cue in expressions:
                     cue.apply(t, features, f, part.transform.position[0] * obj.size)
                 op, rounding = mouth(speaking, f)
+                if shot.studio and speaking and op:
+                    # Coarticulation around an open vowel. Preserve closed lips.
+                    pre = mouth(speaking, f - 1)
+                    post = mouth(speaking, f + 1)
+                    op = 0.7 * op + 0.15 * (pre[0] + post[0])
+                    rounding = 0.7 * rounding + 0.15 * (pre[1] + post[1])
                 t.scale[0] *= 1 - 0.42 * rounding
                 t.scale[2] *= 1 + 2.8 * op
                 if f in anchors:
@@ -186,6 +194,7 @@ def compile_take(
             )
             if any(k.transform != keys[0].transform for k in keys[1:]):
                 tracks.append(Track(object_id=oid, keyframes=keys))
+    adjust(shot, story.assets, solids, tracks, start, count)
     bake(shot, story.assets, solids, tracks, contacts, start, count)
     if shot.grips:
 

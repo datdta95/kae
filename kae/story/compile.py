@@ -1,6 +1,7 @@
 """Bake reusable group curves and phoneme events into ordinary v2 animation."""
 
 from bisect import bisect_right
+from functools import lru_cache
 from math import ceil, floor
 from ..animation import Animation, Track, Keyframe
 from ..scene import Scene, Solid
@@ -8,6 +9,9 @@ from ..scene.geometry import Transform
 from ..render.timeline import articulation
 from ..character.presets import Performance
 from .controls import bake, dependencies
+from .layers import mix_layers
+from .face import TAGS
+from .props import attach
 from . import Action, Story, Take, Play, Line
 
 
@@ -24,6 +28,8 @@ def offset(action: Action, play: Play, f: int) -> Transform:
     u = (phase - a.at) / (b.at - a.at)
 
     def blend(x: list[float], y: list[float]) -> list[float]:
+        if u == 1.0:
+            return y.copy()
         return [v + (w - v) * u for v, w in zip(x, y)]
 
     return Transform(
@@ -79,17 +85,26 @@ def compile_take(
             if p.action in story.actions
         }
         for part in asset.parts:
+
+            def allowed(p: Play) -> bool:
+                return (
+                    not p.mix
+                    or not p.mix.mask
+                    or bool(set(p.mix.mask).intersection(part.groups))
+                )
+
             plays = [
                 (story.actions[p.action], p)
                 for p in obj.plays
-                if p.action in story.actions
+                if allowed(p)
+                and p.action in story.actions
                 and story.actions[p.action].group in [None, *part.groups]
             ]
             speaking = lines if asset.mouth == part.id else []
             active = [
                 p
                 for p in builtins
-                if performance and performance.affects(p.action, part)
+                if allowed(p) and performance and performance.affects(p.action, part)
             ]
             anchors = (
                 {
@@ -104,9 +119,20 @@ def compile_take(
             )
             frames = (
                 set(range(start, last + 1))
-                if (name, part.id) in dense
+                if obj.ground_anchor
+                or (name, part.id) in dense
+                or any(p.mix for p in active)
+                or any(p.mix for _, p in plays)
                 else {start, last}
             )
+            features = set(part.groups)
+            if asset.mouth == part.id:
+                features.add("mouth")
+            expressions = obj.expressions if features & TAGS else []
+            for cue in expressions:
+                frames.update(
+                    range(max(start, cue.start - 1), min(last, cue.end + 1) + 1)
+                )
             for p in active:
                 frames.update(range(max(start, p.start), min(last, p.end) + 1))
             for _, p in plays:
@@ -118,14 +144,14 @@ def compile_take(
             keys = []
             for f in sorted({x for x in frames if start <= x <= last} | anchors):
                 t = part.transform.model_copy(deep=True)
-                deltas = [offset(act, play, f) for act, play in plays]
+                samples = [(play, offset(act, play, f)) for act, play in plays]
                 if performance:
-                    deltas.extend(
-                        performance.sample(p.action, part, _phase(p, f))
+                    samples.extend(
+                        (p, performance.sample(p.action, part, _phase(p, f)))
                         for p in active
                         if p.start < f < p.end
                     )
-                for d in deltas:
+                for d in mix_layers(samples, f):
                     for i in range(3):
                         t.position[i] += d.position[i]
                         t.rotation_deg[i] += d.rotation_deg[i]
@@ -133,6 +159,8 @@ def compile_take(
                 for i in range(3):
                     t.position[i] = obj.position[i] + t.position[i] * obj.size
                     t.scale[i] *= obj.size
+                for cue in expressions:
+                    cue.apply(t, features, f, part.transform.position[0] * obj.size)
                 op, rounding = mouth(speaking, f)
                 t.scale[0] *= 1 - 0.42 * rounding
                 t.scale[2] *= 1 + 2.8 * op
@@ -159,6 +187,15 @@ def compile_take(
             if any(k.transform != keys[0].transform for k in keys[1:]):
                 tracks.append(Track(object_id=oid, keyframes=keys))
     bake(shot, story.assets, solids, tracks, contacts, start, count)
+    if shot.grips:
+
+        @lru_cache(maxsize=4)
+        def snapshot(f: int) -> dict[str, Transform]:
+            raw = shot.model_copy(update={"grips": []})
+            before, _, _ = compile_take(story, raw, f, 1)
+            return {s.id: s.transform for s in before.objects}
+
+        attach(shot, story.assets, solids, tracks, start, count, snapshot)
     scene = Scene(
         schema_version=2,
         id=shot.id,

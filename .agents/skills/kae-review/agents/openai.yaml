@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Duyệt phim"
+  short_description: "Dựng preview và kiểm chứng hình tiếng bằng CLI"
+  default_prompt: "Dùng $kae-review dựng thử 5 giây của một shot rồi kiểm tra hình tiếng."
+policy:
+  allow_implicit_invocation: true

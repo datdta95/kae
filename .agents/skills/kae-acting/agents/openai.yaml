@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diễn xuất KAE"
+  short_description: "Dựng nhịp diễn, ánh mắt và biểu cảm"
+  default_prompt: "Dùng $kae-acting để làm việc trên cảnh KAE đã chọn."

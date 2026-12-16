@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Viết kịch bản"
+  short_description: "Viết kịch bản và kiểm tra phân cảnh bằng KAE CLI"
+  default_prompt: "Dùng $kae-screenplay viết kịch bản minh họa bốn giây và kiểm tra story bằng KAE."
+policy:
+  allow_implicit_invocation: true

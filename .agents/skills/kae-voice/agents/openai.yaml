@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Thoại và phân vai"
+  short_description: "Chuẩn bị WAV, phân vai và đồng bộ thoại KAE"
+  default_prompt: "Dùng $kae-voice làm thử cùng một đoạn thoại bằng tiếng Anh và tiếng Việt."
+policy:
+  allow_implicit_invocation: true

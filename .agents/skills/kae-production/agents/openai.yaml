@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Điều phối sản xuất"
+  short_description: "Điều phối sản xuất và bàn giao qua KAE CLI"
+  default_prompt: "Dùng $kae-production lập lịch sản xuất từ kịch bản và dựng một đoạn xem thử."
+policy:
+  allow_implicit_invocation: true

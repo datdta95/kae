@@ -1,0 +1,7 @@
+interface:
+  display_name: Quản lý tài sản KAE
+  short_description: Kiểm tra nguồn, quyền và phiên bản trước khi dựng
+  default_prompt: Dùng $kae-asset-management để kiểm tra nguồn, quyền và phiên bản
+    trước khi dựng.
+policy:
+  allow_implicit_invocation: true

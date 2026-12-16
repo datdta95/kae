@@ -3,12 +3,15 @@
 from bisect import bisect_right
 from functools import lru_cache
 from math import atan2, degrees, hypot
+from bisect import bisect_left
 from typing import TYPE_CHECKING, Annotated
 
 from pydantic import Field, model_validator
 
 from ..animation import Keyframe, Track, smootherstep
 from ..character.ik import solve_two_bone
+from .floor import Floor, surface
+from .terrain import Terrain
 from ..core.validation import Name, Text
 from ..scene import Solid
 from ..scene.geometry import Data, Point, Transform, Vector, primitive
@@ -126,7 +129,9 @@ def _face(asset: "Asset") -> set[str]:
     return {
         p.id
         for p in asset.parts
-        if set(p.groups) & {"eye", "mouth", "head", "trunk"} or p.id == asset.mouth
+        if set(p.groups)
+        & {"eye", "mouth", "head", "trunk", "pupil", "browL", "browR", "cheek", "jaw"}
+        or p.id == asset.mouth
     }
 
 
@@ -142,6 +147,58 @@ def _bottom(part: Solid, t: Transform) -> float:
     )
 
 
+def _clearance(terrain: Terrain | Floor | None, part: Solid, t: Transform) -> float:
+    if terrain is None:
+        return -_bottom(part, t)
+    vertices, faces = primitive(part.primitive)
+    world = list(map(t.apply, vertices))
+    required = max(terrain.height(x, y) - z for x, y, z in world)
+    if isinstance(terrain, Floor):
+        return required
+
+    # A grid summit can lie inside a sole even when all corners clear it.
+    # Intersect vertical grid rays with the projected triangles of the solid.
+    def nodes(axis: int, count: int) -> range:
+        values = [v[axis] for v in world]
+        coords = range(count)
+
+        def pos(i: int) -> float:
+            return terrain.origin[axis] + i * terrain.spacing
+
+        return range(
+            bisect_left(coords, min(values), key=pos),
+            bisect_right(coords, max(values), key=pos),
+        )
+
+    xs = nodes(0, len(terrain.heights[0]))
+    ys = nodes(1, len(terrain.heights))
+    if not xs or not ys:
+        return required
+    for face in faces:
+        ax, ay, az = world[face[0]]
+        for n in range(1, len(face) - 1):
+            bx, by, bz = world[face[n]]
+            cx, cy, cz = world[face[n + 1]]
+            det = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+            if not det:
+                continue
+            for j in ys:
+                y = terrain.origin[1] + j * terrain.spacing
+                if not min(ay, by, cy) <= y <= max(ay, by, cy):
+                    continue
+                for i in xs:
+                    x = terrain.origin[0] + i * terrain.spacing
+                    u = ((x - ax) * (cy - ay) - (y - ay) * (cx - ax)) / det
+                    v = ((y - ay) * (bx - ax) - (x - ax) * (by - ay)) / det
+                    if u >= -1e-10 and v >= -1e-10 and u + v <= 1 + 1e-10:
+                        required = max(
+                            required,
+                            terrain.heights[j][i]
+                            - (az + u * (bz - az) + v * (cz - az)),
+                        )
+    return required
+
+
 def _segment(t: Transform, a: Point, b: Point) -> None:
     x, y, z = (u - v for u, v in zip(a, b))
     t.position = [(u + v) * 0.5 for u, v in zip(a, b)]
@@ -152,6 +209,11 @@ def _segment(t: Transform, a: Point, b: Point) -> None:
 def dependencies(shot: "Take", assets: dict[str, "Asset"]) -> set[tuple[str, str]]:
     """Sample only control inputs densely, using absolute shot time."""
     inputs = set()
+    for grip in shot.grips:
+        inputs.add((grip.actor, grip.part))
+        inputs.update(
+            (grip.prop, p.id) for p in assets[shot.objects[grip.prop].asset].parts
+        )
     for actor, obj in shot.objects.items():
         if not (ctrl := obj.controls):
             continue
@@ -184,8 +246,9 @@ def bake(
     count: int,
 ) -> None:
     """Read only pre-constraint poses so actor order cannot affect targeting."""
-    if not any(obj.controls for obj in shot.objects.values()):
+    if not any(obj.controls or obj.ground_anchor for obj in shot.objects.values()):
         return
+    terrain = surface(shot, assets) if shot.floor else shot.terrain
     base = {s.id: s for s in solids}
     motion = {t.object_id: t for t in tracks}
     updated = {}
@@ -195,6 +258,31 @@ def bake(
         if key in motion:
             return motion[key]._sample(f - start + 1)
         return base[key].transform.model_copy(deep=True)
+
+    if terrain:
+        for actor, obj in shot.objects.items():
+            if not obj.ground_anchor:
+                continue
+            frames = range(start, start + count)
+            heights = [
+                terrain.height(*sample(actor, obj.ground_anchor, f).position[:2])
+                for f in frames
+            ]
+            for part in assets[obj.asset].parts:
+                k = f"{actor}.{part.id}"
+                values = []
+                for i, f in enumerate(frames):
+                    t = sample(actor, part.id, f)
+                    t.position[2] += heights[i]
+                    values.append(
+                        Keyframe(
+                            frame=i + 1,
+                            transform=Transform.model_validate(t.model_dump()),
+                        )
+                    )
+                base[k].transform = values[0].transform
+                motion[k] = Track(object_id=k, keyframes=values)
+        tracks[:] = list(motion.values())
 
     def focus(actor: str, f: int) -> Point:
         parts = assets[shot.objects[actor].asset].parts
@@ -231,7 +319,17 @@ def bake(
                     pose[k] for k in (limb.upper, limb.lower, limb.foot)
                 )
                 target = list(limb.goal(f))
-                target[2] += foot.position[2] - _bottom(parts[limb.foot], foot)
+                if terrain:
+                    nx, ny, nz = terrain.normal(*target[:2])
+                    foot.rotation_deg = [
+                        degrees(atan2(-ny, hypot(nx, nz))),
+                        degrees(atan2(nx, nz)),
+                        0.0,
+                    ]
+                    foot.position = [target[0], target[1], 0.0]
+                    target[2] += _clearance(terrain, parts[limb.foot], foot)
+                else:
+                    target[2] += foot.position[2] - _bottom(parts[limb.foot], foot)
                 knee, end = solve_two_bone(
                     root,
                     tuple(target),
@@ -246,13 +344,16 @@ def bake(
                 w = plant.weight(f)
                 if w:
                     members = groups[plant.group]
-                    dz = plant.ground - min(_bottom(parts[k], pose[k]) for k in members)
                     for k in members:
                         t = pose[k]
                         for i in (0, 1):
                             fixed = contacts[actor, k, plant.start][i]
                             t.position[i] += w * (fixed - t.position[i])
-                        t.position[2] += w * dz
+                    dz = plant.ground + max(
+                        _clearance(terrain, parts[k], pose[k]) for k in members
+                    )
+                    for k in members:
+                        pose[k].position[2] += w * dz
             for look in controls.looks:
                 w = look.weight(f)
                 if not w:

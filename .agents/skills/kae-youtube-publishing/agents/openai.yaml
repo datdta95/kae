@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Gói đăng YouTube"
+  short_description: "Chuẩn bị bản nháp đăng phim YouTube và kiểm tra tệp"
+  default_prompt: "Dùng $kae-youtube-publishing để chuẩn bị bản nháp đăng phim YouTube và kiểm tra tệp. Ghi rõ bằng chứng và phần chưa kiểm chứng."
+policy:
+  allow_implicit_invocation: true

@@ -8,29 +8,43 @@ from .blender import RenderError
 
 _VERTEX = """#version 330
 in vec3 point, normal, center, angle, size, pigment;
+in vec2 surface;
 uniform mat4 projection;
-out vec3 color, world_normal;
+out vec3 color, world_normal, world_position;
+flat out vec2 material;
 void main(){
  vec3 a=radians(angle), c=cos(a), s=sin(a);
  mat3 rx=mat3(1,0,0, 0,c.x,s.x, 0,-s.x,c.x);
  mat3 ry=mat3(c.y,0,-s.y, 0,1,0, s.y,0,c.y);
  mat3 rz=mat3(c.z,s.z,0, -s.z,c.z,0, 0,0,1);
  mat3 r=rz*ry*rx;
- gl_Position=projection*vec4(center+r*(size*point),1);
+ world_position=center+r*(size*point);
+ gl_Position=projection*vec4(world_position,1);
  color=pigment;
+ material=surface;
  world_normal=r*(normal/size);
 }
 """
 _FRAGMENT = """#version 330
-in vec3 color,world_normal;
+in vec3 color, world_normal, world_position;
+flat in vec2 material;
+uniform vec3 camera_position;
 out vec4 result;
 void main(){
  vec3 n=normalize(world_normal);
  vec3 key=normalize(vec3(-.55,-.68,.84));
- float light=dot(n,key);
- float spec=pow(max(0.,dot(n,normalize(key+vec3(0,-1,0)))),25.);
- result=vec4(color*(vec3(.78,.8,.85)+vec3(.29,.27,.21)*light)
-   +vec3(.065,.055,.045)*spec+vec3(.07,.05,.03)*max(0.,-n.z),1.);
+ vec3 fill=normalize(vec3(.75,.25,.5));
+ vec3 eye=normalize(camera_position-world_position);
+ vec3 base=pow(color,vec3(2.2));
+ float roughness=material.x, metal=material.y;
+ float light=max(0.,dot(n,key));
+ float spec=pow(max(0.,dot(n,normalize(key+eye))),mix(112.,5.,roughness));
+ vec3 ambient=mix(vec3(.34,.30,.28),vec3(.52,.57,.65),.5+.5*n.z);
+ vec3 direct=vec3(.72,.63,.55)*light+.21*max(0.,dot(n,fill));
+ vec3 reflected=mix(vec3(.04),base,metal);
+ vec3 shaded=base*(ambient+direct*(1.-.78*metal))
+   +reflected*spec*light*mix(.88,.23,roughness);
+ result=vec4(pow(clamp(shaded,0.,1.),vec3(1./2.2)),1.);
 }
 """
 
@@ -113,34 +127,56 @@ class Renderer:
         self.fbo = keep(ctx.simple_framebuffer((width, width * 9 // 16), components=3))
         self.fbo.use()
         ctx.enable(ctx.DEPTH_TEST)
-        self.instances = keep(ctx.buffer(reserve=capacity * 48))
+        self.instances = {}
         self.meshes = {}
+        self._uploaded: dict[str, bytes] = {}
+        self._frame_key: tuple | None = None
+        self._frame: bytes | None = None
         for kind in ("sphere", "cylinder", "box"):
             mesh = keep(ctx.buffer(_vertices(kind, np)))
+            instances = keep(ctx.buffer(reserve=capacity * 56, dynamic=True))
+            self.instances[kind] = instances
             self.meshes[kind] = keep(
                 ctx.vertex_array(
                     self.program,
                     [
                         (mesh, "3f 3f", "point", "normal"),
                         (
-                            self.instances,
-                            "3f 3f 3f 3f /i",
+                            instances,
+                            "3f 3f 3f 3f 2f /i",
                             "center",
                             "angle",
                             "size",
                             "pigment",
+                            "surface",
                         ),
                     ],
                 )
             )
 
     def draw(self, batches: dict, camera: dict, background: list[float]) -> bytes:
+        encoded = {
+            kind: (len(rows), self.np.asarray(rows, dtype="f4").tobytes())
+            for kind, rows in batches.items()
+            if len(rows)
+        }
+        position = tuple(camera["position"])
+        projection = _matrix(camera, self.np)
+        frame_key = (tuple(encoded.items()), projection, position, tuple(background))
+        if self._frame is not None and frame_key == self._frame_key:
+            return self._frame
         self.fbo.clear(*background, depth=1)
-        self.program["projection"].write(_matrix(camera, self.np))
-        for kind, rows in batches.items():
-            self.instances.write(self.np.asarray(rows, dtype="f4").tobytes())
-            self.meshes[kind].render(instances=len(rows))
-        return self.fbo.read(components=3, alignment=1)
+        self.program["projection"].write(projection)
+        self.program["camera_position"].value = position
+        for kind, (count, data) in encoded.items():
+            if self._uploaded.get(kind) != data:
+                self.instances[kind].write(data)
+                self._uploaded[kind] = data
+            self.meshes[kind].render(instances=count)
+        frame = self.fbo.read(components=3, alignment=1)
+        self._frame_key = frame_key
+        self._frame = frame
+        return frame
 
 
 @contextmanager

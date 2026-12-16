@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Tính nguyên bản"
+  short_description: "So sánh kịch bản và phát hiện mô-típ lặp giữa các tập"
+  default_prompt: "Dùng $kae-originality để so sánh kịch bản và phát hiện mô-típ lặp giữa các tập. Ghi rõ bằng chứng và phần chưa kiểm chứng."
+policy:
+  allow_implicit_invocation: true

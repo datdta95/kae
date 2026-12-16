@@ -1,0 +1,4 @@
+interface:
+  display_name: "KAE Thiết kế âm thanh"
+  short_description: "Lập cue WAV và duyệt bản phối ngắn"
+  default_prompt: "Dùng $kae-sound-design để lập cue WAV và duyệt bản phối ngắn."

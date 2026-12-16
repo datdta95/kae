@@ -157,3 +157,7 @@ Dùng [động tác và biểu cảm](docs/engine/presets.md) cho nhân vật gh
 ## Điều khiển nhân vật trong cảnh
 
 [Điều khiển IK, giữ chân và hướng nhìn](docs/engine/contact.md) dùng chung cho Story và Script. Thử hai tỷ lệ cơ thể trong `examples/contact.json`.
+
+## Dàn động tác và trao đạo cụ
+
+Xem [hướng dẫn và lệnh chạy mẫu](docs/engine/acting-layers.md). Dùng kit `examples/workshop.json` với `examples/climb.json` để thử bước trên dốc và `examples/exchange.json` để thử chuyển tay. Bộ 23 skill cho agent nằm trong [thư mục skill của kho](.agents/skills). Các skill nằm ngoài gói cài đặt engine.

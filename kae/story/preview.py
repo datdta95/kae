@@ -25,13 +25,13 @@ from .subtitles import subtitles
 
 def batches(scene: Scene, animation: Animation, frame: int) -> dict:
     """Read the same baked tracks as Blender, including overlapping actions."""
-    colors = {m.id: m.color for m in scene.materials}
+    materials = {m.id: [*m.color, m.roughness, m.metallic] for m in scene.materials}
     pose = animation.sample(frame)
     groups = defaultdict(list)
     for part in scene.objects:
         t = pose.get(part.id, part.transform)
         groups[part.primitive].append(
-            t.position + t.rotation_deg + t.scale + colors[part.material_id]
+            t.position + t.rotation_deg + t.scale + materials[part.material_id]
         )
     return groups
 

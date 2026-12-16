@@ -1,0 +1,4 @@
+interface:
+  display_name: "KAE Ánh sáng"
+  short_description: "Duyệt ánh sáng và bóng đổ qua các shot"
+  default_prompt: "Dùng $kae-lighting để duyệt ánh sáng và bóng đổ qua các shot."

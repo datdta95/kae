@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chuyển động KAE"
+  short_description: "Dựng pose, nhịp và tiếp xúc chuyển động"
+  default_prompt: "Dùng $kae-animation để làm việc trên cảnh KAE đã chọn."

@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Phim cho trẻ em"
+  short_description: "Duyệt độ dễ hiểu và an toàn theo tuổi của khán giả"
+  default_prompt: "Dùng $kae-kids-quality để duyệt độ dễ hiểu và an toàn theo tuổi của khán giả. Ghi rõ bằng chứng và phần chưa kiểm chứng."
+policy:
+  allow_implicit_invocation: true

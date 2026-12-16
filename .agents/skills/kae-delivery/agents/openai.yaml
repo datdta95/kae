@@ -1,0 +1,6 @@
+interface:
+  display_name: Bàn giao phim KAE
+  short_description: Đối chiếu bản xuất, đường tiếng và phụ đề
+  default_prompt: Dùng $kae-delivery để đối chiếu bản xuất, đường tiếng và phụ đề.
+policy:
+  allow_implicit_invocation: true

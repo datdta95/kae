@@ -141,6 +141,16 @@ class Performance:
                 ]
             else:
                 t.position[2] = 0.018 * h * step * wave**2
+                arm = 1 if "armL" in groups else -1 if "armR" in groups else 0
+                if arm:
+                    t.rotation_deg[0] = arm * step * wave * 24
+                    t.position[1] = arm * step * wave * 0.068 * h
+                elif "tail" in groups:
+                    bounce = t.position[2]
+                    self._tilt(t, part, self.pivots["tail"], wave * step * 13)
+                    t.position[2] += bounce
+                elif head:
+                    t.position[0] = wave * 0.012 * h * step
         elif name in ("kae-flap", "kae-swish"):
             for group in ("tail",) if name == "kae-swish" else ("wingL", "wingR"):
                 if group in groups:

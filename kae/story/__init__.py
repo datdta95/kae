@@ -9,6 +9,11 @@ from ..render.movie import MovieRequest
 from ..render.timeline import Phoneme
 from ..character.presets import supported
 from .controls import Constraints
+from .terrain import Terrain
+from .floor import surface
+from .face import Expression
+from .layers import Mix
+from .props import Grip, validate_grips
 
 type Tick = Annotated[int, Field(ge=1, le=43200)]
 
@@ -42,6 +47,7 @@ class Action(Data):
 
 
 class Play(Data):
+    mix: Mix | None = Field(default=None, exclude_if=lambda v: v is None)
     action: Name
     start: Tick = 1
     end: Tick
@@ -49,6 +55,10 @@ class Play(Data):
 
 
 class Placement(Data):
+    expressions: list[Expression] = Field(
+        default_factory=list, max_length=64, exclude_if=lambda v: not v
+    )
+    ground_anchor: Text | None = Field(default=None, exclude_if=lambda v: v is None)
     asset: Name
     position: Vector = Field(default_factory=lambda: [0.0, 0.0, 0.0])
     size: float = Field(gt=0, le=1000, default=1.0)
@@ -66,6 +76,11 @@ class Line(Data):
 
 
 class Take(Data):
+    floor: Name | None = Field(default=None, exclude_if=lambda v: v is None)
+    terrain: Terrain | None = Field(default=None, exclude_if=lambda v: v is None)
+    grips: list[Grip] = Field(
+        default_factory=list, max_length=64, exclude_if=lambda v: not v
+    )
     id: Name
     frames: Tick
     objects: dict[Name, Placement] = Field(min_length=1)
@@ -127,16 +142,40 @@ class Story(Script):
         ):
             raise ValueError("Story exceeds film duration or job budget")
         for s in self.shots:
+            if s.floor:
+                surface(s, self.assets)
             s.movie.camera_at(1, s.frames)
             for key, obj in s.objects.items():
                 if obj.asset not in self.assets:
                     raise ValueError(f"{s.id}: missing asset {obj.asset}")
                 parts = self.assets[obj.asset].parts
+                if obj.ground_anchor and (
+                    (s.terrain is None and not s.floor)
+                    or obj.ground_anchor not in {part.id for part in parts}
+                ):
+                    raise ValueError("Ground anchor needs terrain and a known part")
+                tags = {g for part in parts for g in part.groups}
+                if self.assets[obj.asset].mouth:
+                    tags.add("mouth")
+                for e in obj.expressions:
+                    if (
+                        e.end > s.frames
+                        or e.end - e.start < 2 * e.ease
+                        or any(not tags.intersection(group) for group in e.required())
+                    ):
+                        raise ValueError(
+                            "Invalid expression interval or missing facial feature"
+                        )
                 if obj.controls:
                     obj.controls.check(s, key, self.assets[obj.asset])
                 for p in obj.plays:
                     if not p.start < p.end <= s.frames:
                         raise ValueError(f"{s.id}/{key}: invalid action or interval")
+                    if p.mix:
+                        if p.mix.fade_in + p.mix.fade_out > p.end - p.start:
+                            raise ValueError("Fades exceed play duration")
+                        if set(p.mix.mask) - {g for part in parts for g in part.groups}:
+                            raise ValueError("Unknown layer mask")
                     if p.action not in self.actions:
                         if p.action in supported(self.assets[obj.asset]):
                             continue
@@ -150,6 +189,7 @@ class Story(Script):
                         -1
                     ].model_dump(exclude={"at"}):
                         raise ValueError("Repeated actions must close their loop")
+            validate_grips(s, self.assets)
             ends: dict[str, int] = {}
             for line in sorted(s.dialogue, key=lambda x: x.start):
                 if not line.start <= line.end <= s.frames or any(

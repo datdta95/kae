@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Đạo diễn đối thoại"
+  short_description: "Chỉnh nhịp đối đáp, ánh mắt và phản ứng người nghe"
+  default_prompt: "Dùng $kae-dialogue để biến cảnh đọc thoại thành cuộc trò chuyện và kiểm tra bản thử."
+policy:
+  allow_implicit_invocation: true

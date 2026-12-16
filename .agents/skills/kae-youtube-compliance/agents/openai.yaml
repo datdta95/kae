@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Chính sách YouTube"
+  short_description: "Rà điều kiện kiếm tiền và quyền sử dụng của phim"
+  default_prompt: "Dùng $kae-youtube-compliance để rà điều kiện kiếm tiền và quyền sử dụng của phim. Ghi rõ bằng chứng và phần chưa kiểm chứng."
+policy:
+  allow_implicit_invocation: true

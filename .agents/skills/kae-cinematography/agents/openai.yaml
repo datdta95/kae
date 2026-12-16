@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quay phim KAE"
+  short_description: "Thiết kế khung hình, ống kính và camera"
+  default_prompt: "Dùng $kae-cinematography để làm việc trên cảnh KAE đã chọn."

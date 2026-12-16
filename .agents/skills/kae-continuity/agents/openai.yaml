@@ -1,0 +1,4 @@
+interface:
+  display_name: "Continuity KAE"
+  short_description: "Rà trạng thái nhân vật và đạo cụ qua điểm cắt"
+  default_prompt: "Dùng $kae-continuity để làm việc trên cảnh KAE đã chọn."

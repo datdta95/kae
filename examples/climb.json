@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "id": "climb",
+  "shots": [
+    {
+      "id": "slope",
+      "frames": 97,
+      "floor": "deck",
+      "objects": {
+        "hiker": {
+          "asset": "walker",
+          "position": [
+            -0.86,
+            0,
+            0
+          ],
+          "ground_anchor": "hip",
+          "plays": [
+            {
+              "action": "cross",
+              "end": 97
+            },
+            {
+              "action": "kae-walk",
+              "end": 97,
+              "repeat": 4,
+              "mix": {
+                "layer": "swing",
+                "mask": [
+                  "armL",
+                  "armR"
+                ],
+                "weight": 0.83,
+                "fade_in": 5,
+                "fade_out": 5
+              }
+            },
+            {
+              "action": "kae-blink",
+              "start": 31,
+              "end": 37
+            }
+          ],
+          "controls": {
+            "limbs": [
+              {
+                "anchor": "hip",
+                "offset": [
+                  -0.235,
+                  0,
+                  0
+                ],
+                "upper": "thighL",
+                "lower": "shinL",
+                "foot": "shoeL",
+                "pole": [
+                  -0.235,
+                  -4,
+                  0.5
+                ],
+                "goals": [
+                  {
+                    "frame": 1,
+                    "position": [
+                      -1.095,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 13,
+                    "position": [
+                      -1.095,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 19,
+                    "position": [
+                      -0.8262499999999999,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 25,
+                    "position": [
+                      -0.5575,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 37,
+                    "position": [
+                      -0.5575,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 43,
+                    "position": [
+                      -0.34249999999999997,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 49,
+                    "position": [
+                      -0.12749999999999995,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 61,
+                    "position": [
+                      -0.12749999999999995,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 67,
+                    "position": [
+                      0.08750000000000002,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 73,
+                    "position": [
+                      0.3025,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 85,
+                    "position": [
+                      0.3025,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 91,
+                    "position": [
+                      0.46375,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 97,
+                    "position": [
+                      0.625,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "anchor": "hip",
+                "offset": [
+                  0.235,
+                  0,
+                  0
+                ],
+                "upper": "thighR",
+                "lower": "shinR",
+                "foot": "shoeR",
+                "pole": [
+                  0.235,
+                  -4,
+                  0.5
+                ],
+                "goals": [
+                  {
+                    "frame": 1,
+                    "position": [
+                      -0.625,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 7,
+                    "position": [
+                      -0.46375,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 13,
+                    "position": [
+                      -0.3025,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 25,
+                    "position": [
+                      -0.3025,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 31,
+                    "position": [
+                      -0.08750000000000002,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 37,
+                    "position": [
+                      0.12749999999999995,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 49,
+                    "position": [
+                      0.12749999999999995,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 55,
+                    "position": [
+                      0.3424999999999999,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 61,
+                    "position": [
+                      0.5574999999999999,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 73,
+                    "position": [
+                      0.5574999999999999,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "frame": 79,
+                    "position": [
+                      0.8262499999999999,
+                      -0.06,
+                      0.15
+                    ]
+                  },
+                  {
+                    "frame": 85,
+                    "position": [
+                      1.095,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ],
+            "looks": [
+              {
+                "target": [
+                  2,
+                  -2,
+                  0.1
+                ],
+                "start": 1,
+                "end": 97,
+                "ease": 9
+              }
+            ]
+          },
+          "expressions": [
+            {
+              "start": 1,
+              "end": 97,
+              "ease": 10,
+              "smile": 0.45,
+              "gaze_x": 0.8,
+              "gaze_z": -0.7
+            }
+          ]
+        },
+        "deck": {
+          "asset": "stage"
+        },
+        "tree": {
+          "asset": "tree",
+          "position": [
+            1.8,
+            0.9,
+            0.157
+          ],
+          "size": 0.8
+        }
+      },
+      "movie": {
+        "camera": {
+          "position": [
+            1.65,
+            -7.8,
+            2.1
+          ],
+          "target": [
+            0,
+            0,
+            1.05
+          ],
+          "lens_mm": 55
+        },
+        "background": [
+          0.8,
+          0.91,
+          0.97
+        ]
+      }
+    }
+  ]
+}

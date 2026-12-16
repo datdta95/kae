@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "id": "exchange",
+  "shots": [
+    {
+      "id": "gift",
+      "frames": 96,
+      "objects": {
+        "left": {
+          "asset": "walker",
+          "position": [
+            -0.83,
+            0,
+            0
+          ],
+          "ground_anchor": "hip",
+          "plays": [
+            {
+              "action": "reachR",
+              "start": 1,
+              "end": 56,
+              "mix": {
+                "layer": "gesture",
+                "fade_out": 16
+              }
+            },
+            {
+              "action": "returnR",
+              "start": 40,
+              "end": 96,
+              "mix": {
+                "layer": "gesture",
+                "fade_in": 16
+              }
+            },
+            {
+              "action": "kae-blink",
+              "start": 27,
+              "end": 33
+            }
+          ],
+          "controls": {
+            "limbs": [
+              {
+                "anchor": "hip",
+                "offset": [
+                  -0.235,
+                  0,
+                  0
+                ],
+                "upper": "thighL",
+                "lower": "shinL",
+                "foot": "shoeL",
+                "pole": [
+                  -1.065,
+                  -2,
+                  0.5
+                ],
+                "goals": [
+                  {
+                    "frame": 1,
+                    "position": [
+                      -1.065,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "anchor": "hip",
+                "offset": [
+                  0.235,
+                  0,
+                  0
+                ],
+                "upper": "thighR",
+                "lower": "shinR",
+                "foot": "shoeR",
+                "pole": [
+                  -0.595,
+                  -2,
+                  0.5
+                ],
+                "goals": [
+                  {
+                    "frame": 1,
+                    "position": [
+                      -0.595,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ],
+            "looks": [
+              {
+                "start": 1,
+                "end": 96,
+                "ease": 14,
+                "target": "right",
+                "yaw": 19
+              }
+            ]
+          },
+          "expressions": [
+            {
+              "start": 1,
+              "end": 96,
+              "ease": 12,
+              "brow": 0.65,
+              "smile": 0.85,
+              "gaze_x": 0.72,
+              "gaze_z": -0.6,
+              "open_jaw": 0.34
+            }
+          ]
+        },
+        "right": {
+          "asset": "scout",
+          "position": [
+            0.83,
+            0,
+            0
+          ],
+          "ground_anchor": "hip",
+          "plays": [
+            {
+              "action": "reachL",
+              "start": 1,
+              "end": 56,
+              "mix": {
+                "layer": "gesture",
+                "fade_out": 16
+              }
+            },
+            {
+              "action": "returnL",
+              "start": 40,
+              "end": 96,
+              "mix": {
+                "layer": "gesture",
+                "fade_in": 16
+              }
+            },
+            {
+              "action": "kae-blink",
+              "start": 17,
+              "end": 23
+            }
+          ],
+          "controls": {
+            "limbs": [
+              {
+                "anchor": "hip",
+                "offset": [
+                  -0.235,
+                  0,
+                  0
+                ],
+                "upper": "thighL",
+                "lower": "shinL",
+                "foot": "shoeL",
+                "pole": [
+                  0.595,
+                  -2,
+                  0.5
+                ],
+                "goals": [
+                  {
+                    "frame": 1,
+                    "position": [
+                      0.595,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "anchor": "hip",
+                "offset": [
+                  0.235,
+                  0,
+                  0
+                ],
+                "upper": "thighR",
+                "lower": "shinR",
+                "foot": "shoeR",
+                "pole": [
+                  1.065,
+                  -2,
+                  0.5
+                ],
+                "goals": [
+                  {
+                    "frame": 1,
+                    "position": [
+                      1.065,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ],
+            "looks": [
+              {
+                "start": 1,
+                "end": 96,
+                "ease": 14,
+                "target": "left",
+                "yaw": 19
+              }
+            ]
+          },
+          "expressions": [
+            {
+              "start": 1,
+              "end": 96,
+              "ease": 12,
+              "brow": 0.65,
+              "smile": 0.85,
+              "gaze_x": -0.72,
+              "gaze_z": -0.6,
+              "open_jaw": 0.34
+            }
+          ]
+        },
+        "base": {
+          "asset": "stage"
+        },
+        "gift": {
+          "asset": "apple",
+          "position": [
+            -0.35,
+            -0.27,
+            1.07
+          ]
+        },
+        "pine": {
+          "asset": "tree",
+          "position": [
+            -1.82,
+            0.92,
+            -0.16
+          ],
+          "size": 0.79
+        },
+        "oak": {
+          "asset": "tree",
+          "position": [
+            1.92,
+            0.95,
+            0.17
+          ],
+          "size": 0.85
+        }
+      },
+      "movie": {
+        "camera": {
+          "position": [
+            0,
+            -7.8,
+            2.28
+          ],
+          "target": [
+            0,
+            0,
+            1.13
+          ],
+          "lens_mm": 56
+        },
+        "background": [
+          0.94,
+          0.86,
+          0.69
+        ]
+      },
+      "floor": "base",
+      "grips": [
+        {
+          "prop": "gift",
+          "actor": "left",
+          "part": "armR",
+          "start": 1,
+          "end": 42,
+          "offset": [
+            0.055,
+            -0.27,
+            0.21
+          ]
+        },
+        {
+          "prop": "gift",
+          "actor": "right",
+          "part": "armL",
+          "start": 43,
+          "end": 96,
+          "offset": [
+            -0.055,
+            -0.27,
+            0.21
+          ],
+          "approach": 11
+        }
+      ]
+    }
+  ]
+}

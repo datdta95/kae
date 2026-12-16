@@ -36,3 +36,5 @@ Agent chạy project validate để kiểm tra lại. Nếu tệp bị thiếu h
 ## Điều khiển nhân vật trong cảnh
 
 Story và Script v1 có thêm trường tùy chọn `shots[].objects.<vai>.controls` gồm limbs, plants và looks. Xem [hệ tọa độ, ràng buộc và tương thích](../engine/contact.md).
+
+Xem [phối hợp chuyển động](../engine/acting-layers.md) cho floor, terrain, ground_anchor, grips, expressions và plays[].mix trong Story và Script.

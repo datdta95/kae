@@ -1,0 +1,4 @@
+interface:
+  display_name: "KAE Chỉ đạo mỹ thuật"
+  short_description: "Lập bảng màu và quy tắc chọn tài sản theo cảnh"
+  default_prompt: "Dùng $kae-art-direction để lập bảng màu và quy tắc chọn tài sản theo cảnh."

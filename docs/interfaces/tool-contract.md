@@ -170,3 +170,5 @@ Xem [hợp đồng cửa sổ, cài đặt và giới hạn](../engine/opengl.md
 ## Điều khiển nhân vật trong cảnh
 
 Kiểm tra trường controls với `kae schema show story --json`. Xem [IK, giữ chân và hướng nhìn](../engine/contact.md) cho story preview và story stage.
+
+Xem [phối hợp chuyển động](../engine/acting-layers.md) cho floor, terrain, ground_anchor, grips, expressions và plays[].mix trong Story và Script.

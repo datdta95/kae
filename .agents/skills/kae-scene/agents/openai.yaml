@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Đạo diễn cảnh"
+  short_description: "Dàn cảnh, chuyển động và camera theo shot KAE"
+  default_prompt: "Dùng $kae-scene dàn một cảnh hội thoại từ shot đã viết và kiểm tra bằng CLI."
+policy:
+  allow_implicit_invocation: true

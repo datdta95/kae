@@ -1,0 +1,4 @@
+interface:
+  display_name: "Storyboard KAE"
+  short_description: "Chia nhịp cảnh thành panel và dựng animatic"
+  default_prompt: "Dùng $kae-storyboard để làm việc trên cảnh KAE đã chọn."

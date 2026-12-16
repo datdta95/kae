@@ -1,0 +1,4 @@
+interface:
+  display_name: "KAE Dựng phim"
+  short_description: "Thử điểm cắt và duyệt nhịp timeline KAE"
+  default_prompt: "Dùng $kae-editing để thử điểm cắt và duyệt nhịp timeline KAE."

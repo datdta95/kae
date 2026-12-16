@@ -1,0 +1,1756 @@
+{
+  "schema_version": 1,
+  "id": "workshop",
+  "materials": [
+    {
+      "id": "blue",
+      "color": [
+        0.04,
+        0.38,
+        0.54
+      ]
+    },
+    {
+      "id": "copper",
+      "color": [
+        0.95,
+        0.31,
+        0.08
+      ]
+    },
+    {
+      "id": "white",
+      "color": [
+        0.97,
+        0.92,
+        0.73
+      ]
+    },
+    {
+      "id": "dark",
+      "color": [
+        0.05,
+        0.09,
+        0.18
+      ]
+    },
+    {
+      "id": "gold",
+      "color": [
+        1,
+        0.69,
+        0.13
+      ]
+    },
+    {
+      "id": "floor",
+      "color": [
+        0.48,
+        0.65,
+        0.67
+      ]
+    },
+    {
+      "id": "leaf",
+      "color": [
+        0.15,
+        0.59,
+        0.29
+      ],
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    {
+      "id": "ruby",
+      "color": [
+        0.94,
+        0.06,
+        0.1
+      ],
+      "roughness": 0.27,
+      "metallic": 0.05
+    },
+    {
+      "id": "mint",
+      "color": [
+        0.14,
+        0.74,
+        0.63
+      ],
+      "roughness": 0.33,
+      "metallic": 0.22
+    },
+    {
+      "id": "pink",
+      "color": [
+        1,
+        0.44,
+        0.38
+      ],
+      "roughness": 0.58,
+      "metallic": 0
+    },
+    {
+      "id": "plum",
+      "color": [
+        0.35,
+        0.16,
+        0.54
+      ],
+      "roughness": 0.38,
+      "metallic": 0.1
+    }
+  ],
+  "assets": {
+    "walker": {
+      "parts": [
+        {
+          "id": "hip",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "blue",
+          "groups": [
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.05
+            ],
+            "scale": [
+              0.83,
+              0.61,
+              0.7
+            ]
+          }
+        },
+        {
+          "id": "collar",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "gold",
+          "groups": [
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.36
+            ],
+            "scale": [
+              0.5,
+              0.44,
+              0.22
+            ]
+          }
+        },
+        {
+          "id": "shell",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "copper",
+          "groups": [
+            "torso",
+            "head"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.72
+            ],
+            "scale": [
+              1.1,
+              0.86,
+              0.85
+            ]
+          }
+        },
+        {
+          "id": "visor",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "torso",
+            "head"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.3,
+              1.72
+            ],
+            "scale": [
+              0.95,
+              0.4,
+              0.54
+            ]
+          }
+        },
+        {
+          "id": "light",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "torso",
+            "head"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              2.17
+            ],
+            "scale": [
+              0.15,
+              0.15,
+              0.16
+            ]
+          }
+        },
+        {
+          "id": "eyeL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "white",
+          "groups": [
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.188,
+              -0.49,
+              1.73
+            ],
+            "scale": [
+              0.152,
+              0.071,
+              0.182
+            ]
+          }
+        },
+        {
+          "id": "earL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.52,
+              0,
+              1.72
+            ],
+            "scale": [
+              0.19,
+              0.25,
+              0.34
+            ]
+          }
+        },
+        {
+          "id": "armL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "blue",
+          "groups": [
+            "torso",
+            "armL"
+          ],
+          "transform": {
+            "position": [
+              -0.44,
+              0,
+              1.03
+            ],
+            "scale": [
+              0.17,
+              0.26,
+              0.46
+            ]
+          }
+        },
+        {
+          "id": "thighL",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "dark",
+          "groups": [],
+          "transform": {
+            "position": [
+              -0.235,
+              0,
+              0.8
+            ],
+            "scale": [
+              0.155,
+              0.155,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shinL",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "blue",
+          "groups": [],
+          "transform": {
+            "position": [
+              -0.235,
+              0,
+              0.35
+            ],
+            "scale": [
+              0.19,
+              0.19,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shoeL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "copper",
+          "groups": [
+            "footL",
+            "legL"
+          ],
+          "transform": {
+            "position": [
+              -0.235,
+              0,
+              0.11
+            ],
+            "scale": [
+              0.37,
+              0.59,
+              0.22
+            ]
+          }
+        },
+        {
+          "id": "eyeR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "white",
+          "groups": [
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.188,
+              -0.49,
+              1.73
+            ],
+            "scale": [
+              0.152,
+              0.071,
+              0.182
+            ]
+          }
+        },
+        {
+          "id": "earR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.52,
+              0,
+              1.72
+            ],
+            "scale": [
+              0.19,
+              0.25,
+              0.34
+            ]
+          }
+        },
+        {
+          "id": "armR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "blue",
+          "groups": [
+            "torso",
+            "armR"
+          ],
+          "transform": {
+            "position": [
+              0.44,
+              0,
+              1.03
+            ],
+            "scale": [
+              0.17,
+              0.26,
+              0.46
+            ]
+          }
+        },
+        {
+          "id": "thighR",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "dark",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.235,
+              0,
+              0.8
+            ],
+            "scale": [
+              0.155,
+              0.155,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shinR",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "blue",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.235,
+              0,
+              0.35
+            ],
+            "scale": [
+              0.19,
+              0.19,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shoeR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "copper",
+          "groups": [
+            "footR",
+            "legR"
+          ],
+          "transform": {
+            "position": [
+              0.235,
+              0,
+              0.11
+            ],
+            "scale": [
+              0.37,
+              0.59,
+              0.22
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "pupilL",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "pupil",
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.188,
+              -0.525,
+              1.73
+            ],
+            "scale": [
+              0.067,
+              0.031,
+              0.102
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "browL",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "browL",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.19,
+              -0.39,
+              1.918
+            ],
+            "scale": [
+              0.15,
+              0.04,
+              0.036
+            ],
+            "rotation_deg": [
+              0,
+              -4,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "blushL",
+          "primitive": "sphere",
+          "material_id": "pink",
+          "groups": [
+            "cheek",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.33,
+              -0.44,
+              1.61
+            ],
+            "scale": [
+              0.115,
+              0.039,
+              0.076
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "pupilR",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "pupil",
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.188,
+              -0.525,
+              1.73
+            ],
+            "scale": [
+              0.067,
+              0.031,
+              0.102
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "browR",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "browR",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.19,
+              -0.39,
+              1.918
+            ],
+            "scale": [
+              0.15,
+              0.04,
+              0.036
+            ],
+            "rotation_deg": [
+              0,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "blushR",
+          "primitive": "sphere",
+          "material_id": "pink",
+          "groups": [
+            "cheek",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.33,
+              -0.44,
+              1.61
+            ],
+            "scale": [
+              0.115,
+              0.039,
+              0.076
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "mouth",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "mouth",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.46,
+              1.604
+            ],
+            "scale": [
+              0.18,
+              0.041,
+              0.043
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "jaw",
+          "primitive": "sphere",
+          "material_id": "copper",
+          "groups": [
+            "jaw",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.32,
+              1.467
+            ],
+            "scale": [
+              0.39,
+              0.11,
+              0.115
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "mouth": "mouth"
+    },
+    "stage": {
+      "parts": [
+        {
+          "id": "platform",
+          "kind": "solid",
+          "primitive": "box",
+          "material_id": "floor",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              -0.1
+            ],
+            "scale": [
+              5.4,
+              3.4,
+              0.2
+            ],
+            "rotation_deg": [
+              0,
+              -5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "apple": {
+      "parts": [
+        {
+          "kind": "solid",
+          "id": "fruit",
+          "primitive": "sphere",
+          "material_id": "ruby",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.29,
+              0.29,
+              0.28
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "stem",
+          "primitive": "cylinder",
+          "material_id": "dark",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0.15
+            ],
+            "scale": [
+              0.024,
+              0.025,
+              0.1
+            ],
+            "rotation_deg": [
+              0,
+              12,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "leaf",
+          "primitive": "sphere",
+          "material_id": "leaf",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.066,
+              0,
+              0.18
+            ],
+            "scale": [
+              0.15,
+              0.07,
+              0.047
+            ],
+            "rotation_deg": [
+              0,
+              -22,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "tree": {
+      "parts": [
+        {
+          "kind": "solid",
+          "id": "trunk",
+          "primitive": "cylinder",
+          "material_id": "copper",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0.43
+            ],
+            "scale": [
+              0.21,
+              0.22,
+              0.96
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "crown",
+          "primitive": "sphere",
+          "material_id": "leaf",
+          "groups": [],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.13
+            ],
+            "scale": [
+              1.1,
+              0.94,
+              1.5
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "bud",
+          "primitive": "sphere",
+          "material_id": "mint",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.28,
+              -0.18,
+              1.55
+            ],
+            "scale": [
+              0.6,
+              0.6,
+              0.71
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "scout": {
+      "parts": [
+        {
+          "id": "hip",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "plum",
+          "groups": [
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.05
+            ],
+            "scale": [
+              0.83,
+              0.61,
+              0.7
+            ]
+          }
+        },
+        {
+          "id": "collar",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "gold",
+          "groups": [
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.36
+            ],
+            "scale": [
+              0.5,
+              0.44,
+              0.22
+            ]
+          }
+        },
+        {
+          "id": "shell",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "mint",
+          "groups": [
+            "torso",
+            "head"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              1.72
+            ],
+            "scale": [
+              1.07,
+              0.83,
+              0.93
+            ]
+          }
+        },
+        {
+          "id": "visor",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "torso",
+            "head"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.3,
+              1.72
+            ],
+            "scale": [
+              0.95,
+              0.4,
+              0.54
+            ]
+          }
+        },
+        {
+          "id": "light",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "torso",
+            "head"
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              2.17
+            ],
+            "scale": [
+              0.4,
+              0.3,
+              0.12
+            ]
+          }
+        },
+        {
+          "id": "eyeL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "white",
+          "groups": [
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.188,
+              -0.49,
+              1.73
+            ],
+            "scale": [
+              0.152,
+              0.071,
+              0.182
+            ]
+          }
+        },
+        {
+          "id": "earL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.38480000000000003,
+              0,
+              2.04
+            ],
+            "scale": [
+              0.2,
+              0.24,
+              0.53
+            ]
+          }
+        },
+        {
+          "id": "armL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "plum",
+          "groups": [
+            "torso",
+            "armL"
+          ],
+          "transform": {
+            "position": [
+              -0.44,
+              0,
+              1.03
+            ],
+            "scale": [
+              0.17,
+              0.26,
+              0.46
+            ]
+          }
+        },
+        {
+          "id": "thighL",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "dark",
+          "groups": [],
+          "transform": {
+            "position": [
+              -0.235,
+              0,
+              0.8
+            ],
+            "scale": [
+              0.155,
+              0.155,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shinL",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "plum",
+          "groups": [],
+          "transform": {
+            "position": [
+              -0.235,
+              0,
+              0.35
+            ],
+            "scale": [
+              0.19,
+              0.19,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shoeL",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "mint",
+          "groups": [
+            "footL",
+            "legL"
+          ],
+          "transform": {
+            "position": [
+              -0.235,
+              0,
+              0.11
+            ],
+            "scale": [
+              0.37,
+              0.59,
+              0.22
+            ]
+          }
+        },
+        {
+          "id": "eyeR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "white",
+          "groups": [
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.188,
+              -0.49,
+              1.73
+            ],
+            "scale": [
+              0.152,
+              0.071,
+              0.182
+            ]
+          }
+        },
+        {
+          "id": "earR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.38480000000000003,
+              0,
+              2.04
+            ],
+            "scale": [
+              0.2,
+              0.24,
+              0.53
+            ]
+          }
+        },
+        {
+          "id": "armR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "plum",
+          "groups": [
+            "torso",
+            "armR"
+          ],
+          "transform": {
+            "position": [
+              0.44,
+              0,
+              1.03
+            ],
+            "scale": [
+              0.17,
+              0.26,
+              0.46
+            ]
+          }
+        },
+        {
+          "id": "thighR",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "dark",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.235,
+              0,
+              0.8
+            ],
+            "scale": [
+              0.155,
+              0.155,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shinR",
+          "kind": "solid",
+          "primitive": "cylinder",
+          "material_id": "plum",
+          "groups": [],
+          "transform": {
+            "position": [
+              0.235,
+              0,
+              0.35
+            ],
+            "scale": [
+              0.19,
+              0.19,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "shoeR",
+          "kind": "solid",
+          "primitive": "sphere",
+          "material_id": "mint",
+          "groups": [
+            "footR",
+            "legR"
+          ],
+          "transform": {
+            "position": [
+              0.235,
+              0,
+              0.11
+            ],
+            "scale": [
+              0.37,
+              0.59,
+              0.22
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "pupilL",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "pupil",
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.188,
+              -0.525,
+              1.73
+            ],
+            "scale": [
+              0.067,
+              0.031,
+              0.102
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "browL",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "browL",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.19,
+              -0.39,
+              1.918
+            ],
+            "scale": [
+              0.15,
+              0.04,
+              0.036
+            ],
+            "rotation_deg": [
+              0,
+              -4,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "blushL",
+          "primitive": "sphere",
+          "material_id": "pink",
+          "groups": [
+            "cheek",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              -0.33,
+              -0.44,
+              1.61
+            ],
+            "scale": [
+              0.115,
+              0.039,
+              0.076
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "pupilR",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "pupil",
+            "eye",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.188,
+              -0.525,
+              1.73
+            ],
+            "scale": [
+              0.067,
+              0.031,
+              0.102
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "browR",
+          "primitive": "sphere",
+          "material_id": "dark",
+          "groups": [
+            "browR",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.19,
+              -0.39,
+              1.918
+            ],
+            "scale": [
+              0.15,
+              0.04,
+              0.036
+            ],
+            "rotation_deg": [
+              0,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "blushR",
+          "primitive": "sphere",
+          "material_id": "pink",
+          "groups": [
+            "cheek",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0.33,
+              -0.44,
+              1.61
+            ],
+            "scale": [
+              0.115,
+              0.039,
+              0.076
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "mouth",
+          "primitive": "sphere",
+          "material_id": "gold",
+          "groups": [
+            "mouth",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.46,
+              1.604
+            ],
+            "scale": [
+              0.18,
+              0.041,
+              0.043
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "jaw",
+          "primitive": "sphere",
+          "material_id": "mint",
+          "groups": [
+            "jaw",
+            "head",
+            "torso"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.32,
+              1.467
+            ],
+            "scale": [
+              0.39,
+              0.11,
+              0.115
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "mouth": "mouth"
+    }
+  },
+  "actions": {
+    "shift": {
+      "group": "torso",
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.24,
+          "position": [
+            -0.13,
+            0,
+            -0.14
+          ]
+        },
+        {
+          "at": 0.55,
+          "position": [
+            0.12,
+            -0.13,
+            -0.01
+          ]
+        },
+        {
+          "at": 0.8,
+          "position": [
+            -0.12,
+            -0.1,
+            -0.16
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "reachL": {
+      "group": "armL",
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.5,
+          "position": [
+            -0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            -60,
+            0
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            -0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            -60,
+            0
+          ]
+        }
+      ]
+    },
+    "returnL": {
+      "group": "armL",
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            -0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            -60,
+            0
+          ]
+        },
+        {
+          "at": 0.5,
+          "position": [
+            -0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            -60,
+            0
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "reachR": {
+      "group": "armR",
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.5,
+          "position": [
+            0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            60,
+            0
+          ]
+        }
+      ]
+    },
+    "returnR": {
+      "group": "armR",
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "at": 0.5,
+          "position": [
+            0.14,
+            -0.12,
+            0.04
+          ],
+          "rotation_deg": [
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "cross": {
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0,
+            0,
+            -0.08
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            1.72,
+            0,
+            -0.08
+          ]
+        }
+      ]
+    },
+    "lift": {
+      "group": "armR",
+      "keys": [
+        {
+          "at": 0
+        },
+        {
+          "at": 0.2,
+          "position": [
+            0.08,
+            -0.08,
+            -0.11
+          ],
+          "rotation_deg": [
+            0,
+            14,
+            0
+          ]
+        },
+        {
+          "at": 0.48,
+          "position": [
+            0.1,
+            -0.16,
+            0.11
+          ],
+          "rotation_deg": [
+            0,
+            65,
+            0
+          ]
+        },
+        {
+          "at": 0.76,
+          "position": [
+            0.12,
+            -0.1,
+            0.02
+          ],
+          "rotation_deg": [
+            0,
+            44,
+            0
+          ]
+        },
+        {
+          "at": 1
+        }
+      ]
+    }
+  },
+  "name": "Workshop companions"
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "signal",
+  "materials": [
+    {
+      "id": "amber",
+      "color": [
+        1,
+        0.45,
+        0.05
+      ]
+    },
+    {
+      "id": "blue",
+      "color": [
+        0.08,
+        0.18,
+        0.35
+      ]
+    }
+  ],
+  "assets": {
+    "flag": {
+      "parts": [
+        {
+          "kind": "solid",
+          "id": "mast",
+          "primitive": "box",
+          "material_id": "blue",
+          "transform": {
+            "scale": [
+              0.1,
+              0.1,
+              2
+            ]
+          }
+        },
+        {
+          "kind": "solid",
+          "id": "light",
+          "primitive": "sphere",
+          "material_id": "amber",
+          "groups": [
+            "lamp"
+          ],
+          "transform": {
+            "position": [
+              0,
+              -0.2,
+              -0.8
+            ],
+            "scale": [
+              0.35,
+              0.35,
+              0.35
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "actions": {
+    "rise": {
+      "group": "lamp",
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 1,
+          "position": [
+            0,
+            0,
+            1.6
+          ]
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "lift",
+      "frames": 96,
+      "objects": {
+        "post": {
+          "asset": "flag",
+          "plays": [
+            {
+              "action": "rise",
+              "start": 13,
+              "end": 72
+            }
+          ]
+        }
+      },
+      "movie": {
+        "camera": {
+          "position": [
+            0,
+            -7,
+            0
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "lens_mm": 50
+        },
+        "background": [
+          0.9,
+          0.96,
+          1
+        ]
+      }
+    }
+  ]
+}

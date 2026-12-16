@@ -1,0 +1,6 @@
+interface:
+  display_name: "KAE · Thiết kế nhân vật"
+  short_description: "Phân biệt tạo hình và chuyển động giữa các vai"
+  default_prompt: "Dùng $kae-character-design để phân biệt các vai dễ nhầm và dựng bảng so sánh."
+policy:
+  allow_implicit_invocation: true

@@ -107,6 +107,7 @@ def _encode(
                                 batches(scene, animation, f - start + 1),
                                 camera,
                                 shot.movie.background,
+                                **({"cinema": True} if shot.cinema else {}),
                                 **({"studio": True} if shot.studio else {}),
                             )
                         )

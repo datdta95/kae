@@ -5,6 +5,7 @@ from contextlib import contextmanager, ExitStack
 from typing import Any
 from ..scene.geometry import primitive, Kind
 from .blender import RenderError
+from .cinema import Cinema, sun_matrix
 
 _VERTEX = """#version 330
 in vec3 point, normal, center, angle, size, pigment;
@@ -30,6 +31,21 @@ in vec3 color, world_normal, world_position;
 flat in vec2 material;
 uniform vec3 camera_position;
 uniform bool studio;
+uniform bool cinema, depth_pass;
+uniform mat4 sun;
+uniform sampler2D shadow_map;
+uniform vec3 focus;
+float visibility(vec3 n,vec3 key){
+ vec3 p=(sun*vec4(world_position,1.)).xyz*.5+.5;
+ if(any(lessThan(p,vec3(.002))) || any(greaterThan(p,vec3(.998)))) return 1.;
+ float bias=.00038+.00075*(1.-max(0.,dot(n,key)));
+ float occlusion=0.;
+ for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++){
+   float z=texture(shadow_map,p.xy+vec2(i,j)*.00083).r;
+   occlusion+=step(z+bias,p.z);
+ }
+ return 1.-.73*occlusion/9.;
+}
 uniform int contact_count;
 uniform vec4 contacts[16];
 out vec4 result;
@@ -61,6 +77,7 @@ float contact_shadow(vec3 n) {
  return light;
 }
 void main(){
+ if(depth_pass) return;
  vec3 n=normalize(world_normal);
  vec3 key=normalize(vec3(-.55,-.68,.84));
  vec3 fill=normalize(vec3(.75,.25,.5));
@@ -71,12 +88,20 @@ void main(){
    float rough=max(roughness,.12);
    vec3 rim=normalize(vec3(.05,.8,.65));
    vec3 ambient=base*mix(vec3(.29,.22,.18),vec3(.48,.56,.69),.5+.5*n.z);
-   vec3 lighting=ggx(n,eye,key,base,rough,metal)*vec3(3.25,2.94,2.61)
+   float sunlit=cinema ? visibility(n,key) : 1.;
+   vec3 lighting=ggx(n,eye,key,base,rough,metal)*vec3(3.25,2.94,2.61)*sunlit
        +ggx(n,eye,fill,base,rough,metal)*vec3(.7,.85,1.05);
    vec3 edge=vec3(.72,.8,1.)*.26*pow(1.-max(0.,dot(n,eye)),2.)
        *max(dot(n,rim),0.);
    vec3 shaded=max(vec3(0.),(ambient+lighting+edge)*contact_shadow(n));
    result=vec4(pow(shaded/(1.+.68*shaded),vec3(1./2.2)),1.);
+   if(cinema){
+     vec3 axis=normalize(focus-camera_position);
+     float behind=dot(world_position-focus,axis);
+     float haze=smoothstep(.9,9.,behind);
+     result.rgb=mix(result.rgb*vec3(1.035,1.01,.995),vec3(.78,.91,.99),haze*.57);
+     result.a=smoothstep(.84,4.5,behind);
+   }
    return;
  }
  float light=max(0.,dot(n,key));
@@ -188,6 +213,7 @@ class Renderer:
         self.fbo = keep(ctx.simple_framebuffer((width, width * 9 // 16), components=3))
         self._stack = stack
         self._msaa = None
+        self._cinema: Cinema | None = None
         self.fbo.use()
         ctx.enable(ctx.DEPTH_TEST)
         self.instances = {}
@@ -218,7 +244,12 @@ class Renderer:
             )
 
     def draw(
-        self, batches: dict, camera: dict, background: list[float], studio: bool = False
+        self,
+        batches: dict,
+        camera: dict,
+        background: list[float],
+        studio: bool = False,
+        cinema: bool = False,
     ) -> bytes:
         encoded = {
             kind: (len(rows), self.np.asarray(rows, dtype="f4").tobytes())
@@ -230,18 +261,56 @@ class Renderer:
         if getattr(self, "_camera_key", None) != camera_key:
             self._projection = _matrix(camera, self.np)
             self._camera_key = camera_key
-        frame_key = (tuple(encoded.items()), camera_key, tuple(background), studio)
+        frame_key = (
+            tuple(encoded.items()),
+            camera_key,
+            tuple(background),
+            studio,
+            cinema,
+        )
         if self._frame is not None and frame_key == self._frame_key:
             return self._frame
         # Allocate the multisampled surface only for studio shots.
         target = self.fbo
-        if studio and self.ctx.max_samples >= 4:
+        if cinema:
+            if not studio:
+                raise ValueError("Cinema requires studio mode")
+            if self._cinema is None:
+                self._cinema = Cinema(self.ctx, self._stack, self.fbo.size)
+            target = self._cinema.target
+        elif studio and self.ctx.max_samples >= 4:
             if self._msaa is None:
                 self._msaa = self.ctx.simple_framebuffer(
                     self.fbo.size, components=3, samples=4
                 )
                 self._stack.callback(self._msaa.release)
             target = self._msaa
+        for kind, (_, data) in encoded.items():
+            if self._uploaded.get(kind) != data:
+                self.instances[kind].write(data)
+                self._uploaded[kind] = data
+        self.program["cinema"].value = cinema
+        if cinema and self._cinema:
+            focus = camera["target"]
+            span = max(
+                5.0,
+                float(self.np.linalg.norm(self.np.array(position) - focus))
+                * 32
+                / camera["lens_mm"],
+            )
+            sun = sun_matrix(self.np, focus, span)
+            self._cinema.color.use(1)
+            self._cinema.shadow.use()
+            self._cinema.shadow.clear(depth=1)
+            self.program["projection"].write(sun)
+            self.program["depth_pass"].value = True
+            for kind, (count, _) in encoded.items():
+                self.meshes[kind].render(instances=count)
+            self.program["depth_pass"].value = False
+            self.program["sun"].write(sun)
+            self.program["focus"].value = tuple(focus)
+            self.program["shadow_map"].value = 1
+            self._cinema.depth.use(1)
         target.use()
         target.clear(*background, depth=1)
         self.program["projection"].write(self._projection)
@@ -255,12 +324,11 @@ class Renderer:
                     self.np.asarray(padded, dtype="f4").tobytes()
                 )
         self.program["camera_position"].value = position
-        for kind, (count, data) in encoded.items():
-            if self._uploaded.get(kind) != data:
-                self.instances[kind].write(data)
-                self._uploaded[kind] = data
+        for kind, (count, _) in encoded.items():
             self.meshes[kind].render(instances=count)
-        if target is not self.fbo:
+        if cinema and self._cinema:
+            self._cinema.finish(self.ctx, self.fbo)
+        elif target is not self.fbo:
             self.ctx.copy_framebuffer(self.fbo, target)
         frame = self.fbo.read(components=3, alignment=1)
         self._frame_key = frame_key

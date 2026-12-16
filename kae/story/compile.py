@@ -2,7 +2,7 @@
 
 from bisect import bisect_right
 from functools import lru_cache
-from math import ceil, floor
+from math import ceil, floor, sin, tau
 from ..animation import Animation, Track, Keyframe
 from ..scene import Scene, Solid
 from ..scene.geometry import Transform
@@ -40,7 +40,7 @@ def offset(action: Action, play: Play, f: int) -> Transform:
     )
 
 
-def mouth(lines: list[Line], f: int) -> tuple[float, float]:
+def mouth(lines: list[Line], f: int, precise: bool = False) -> tuple[float, float]:
     for line in lines:
         if line.start <= f <= line.end:
             j = bisect_right(
@@ -48,9 +48,43 @@ def mouth(lines: list[Line], f: int) -> tuple[float, float]:
                 (f - line.start + 0.5) * 1000 / 24,
                 key=lambda mark: mark.ms,
             )
+            if precise:
+                # Do not miss short bilabials between consecutive frame centres.
+                left = (f - line.start) * 1000 / 24
+                k = bisect_right(line.phonemes, left, key=lambda mark: mark.ms)
+                for idx in range(k, len(line.phonemes)):
+                    phone = line.phonemes[idx]
+                    if phone.ms >= left + 1000 / 24:
+                        break
+                    if phone.phone.lstrip("'%,") in ("p", "b", "m", "m:"):
+                        return 0.0, 0.0
             if j:
                 return articulation(line.phonemes[j - 1].phone, 1.0)
     return 0.0, 0.0
+
+
+def secondary(
+    t: Transform, groups: set[str], part: str, size: float, phase: int, frame: int
+) -> None:
+    """Always sample in shot time, including windows starting after frame 1."""
+    a = tau * (frame - 1) / 24
+    wind = sin(0.33 * a + phase) + 0.28 * sin(0.73 * a + phase)
+    if "breeze" in groups:
+        t.position[0] += 0.028 * size * wind
+        t.rotation_deg[1] += 4 * wind
+    if "cloud" in groups:
+        t.position[0] += size * 0.055 * (frame - 1) / 24
+    if "ripple" in groups:
+        t.scale[0] *= 1 + 0.22 * sin(a * 0.53 + phase)
+        t.position[0] += 0.08 * wind * size
+    if "flutter" in groups:
+        t.rotation_deg[1] += 7 * wind
+    if "torso" in groups:
+        t.position[2] += 0.012 * size * sin(a * 0.29 + phase)
+        if part.startswith(("ear", "inner")):
+            t.rotation_deg[1] += (1 if part.endswith("L") else -1) * (
+                2.3 * wind + 5 * max(0, sin(a * 0.56 + phase)) ** 14
+            )
 
 
 def _key_frames(action: Action, play: Play, start: int, last: int) -> set[int]:
@@ -118,9 +152,13 @@ def compile_take(
                 if obj.controls
                 else set()
             )
+            moving = shot.cinema and bool(
+                {"breeze", "cloud", "ripple", "flutter", "torso"} & set(part.groups)
+            )
             frames = (
                 set(range(start, last + 1))
-                if obj.gestures
+                if moving
+                or obj.gestures
                 or obj.ground_anchor
                 or (name, part.id) in dense
                 or any(p.mix for p in active)
@@ -163,7 +201,11 @@ def compile_take(
                     t.scale[i] *= obj.size
                 for cue in expressions:
                     cue.apply(t, features, f, part.transform.position[0] * obj.size)
-                op, rounding = mouth(speaking, f)
+                if moving:
+                    secondary(
+                        t, features, part.id, obj.size, sum(map(ord, name)) % 29, f
+                    )
+                op, rounding = mouth(speaking, f, shot.cinema)
                 if shot.studio and speaking and op:
                     # Coarticulation around an open vowel. Preserve closed lips.
                     pre = mouth(speaking, f - 1)
@@ -171,7 +213,7 @@ def compile_take(
                     op = 0.7 * op + 0.15 * (pre[0] + post[0])
                     rounding = 0.7 * rounding + 0.15 * (pre[1] + post[1])
                 t.scale[0] *= 1 - 0.42 * rounding
-                t.scale[2] *= 1 + 2.8 * op
+                t.scale[2] *= 1 + (1.65 if shot.cinema else 2.8) * op
                 if f in anchors:
                     contacts[name, part.id, f] = tuple(t.position)
                 if f < start:

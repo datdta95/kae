@@ -19,6 +19,7 @@ type RGB = Annotated[
 
 class Design(Data):
     id: Name
+    accessory: Literal["none", "scarf", "overalls"] = "none"
     face: Literal["visor", "animal"] = "visor"
     template: Name = "walker"
     ears: Literal["long", "round", "pointed"] = "round"
@@ -192,6 +193,48 @@ def variant(source: Asset, d: Design) -> Asset:
                 ["torso", "head", "tuft"],
                 sign * (28 + 22 * u),
             )
+    if d.accessory != "none":
+        if "collar" in index:
+            index["collar"].material_id = cloth
+        if d.accessory == "scarf":
+            add("wrap", cloth, [0, -0.035, 1.356], [0.68, 0.57, 0.205], ["torso"])
+            add(
+                "knot", "gold", [0.215, -0.268, 1.325], [0.143, 0.119, 0.146], ["torso"]
+            )
+            add(
+                "ribbon",
+                cloth,
+                [0.267, -0.275, 1.185],
+                [0.127, 0.069, 0.30],
+                ["torso", "flutter"],
+                -22,
+            )
+            add(
+                "bib",
+                d.id + "-cream" if d.face == "animal" else "white",
+                [0, -0.273, 1.04],
+                [0.42, 0.104, 0.44],
+                ["torso"],
+            )
+        else:
+            for side, sign in (("L", -1), ("R", 1)):
+                add(
+                    "strap" + side,
+                    "blue",
+                    [sign * 0.204, -0.236, 1.22],
+                    [0.11, 0.11, 0.41],
+                    ["torso"],
+                    sign * 12,
+                )
+                add(
+                    "button" + side,
+                    "gold",
+                    [sign * 0.188, -0.289, 1.16],
+                    [0.08, 0.065, 0.08],
+                    ["torso"],
+                )
+            add("pocket", "blue", [0, -0.27, 0.99], [0.37, 0.125, 0.237], ["torso"])
+            add("seam", "white", [0, -0.333, 1.035], [0.307, 0.017, 0.022], ["torso"])
     for i in range(d.hair):
         u = (i + 0.5) / d.hair - 0.5
         add(

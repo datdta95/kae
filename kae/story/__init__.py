@@ -81,6 +81,7 @@ class Line(Data):
 
 
 class Take(Data):
+    cinema: bool = Field(default=False, exclude_if=lambda v: not v)
     physics: Physics | None = Field(default=None, exclude_if=lambda v: v is None)
     studio: bool = Field(default=False, exclude_if=lambda v: not v)
     floor: Name | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -153,6 +154,8 @@ class Story(Script):
         ):
             raise ValueError("Story exceeds film duration or job budget")
         for s in self.shots:
+            if s.cinema and not s.studio:
+                raise ValueError("Cinema requires studio mode")
             if s.floor:
                 surface(s, self.assets)
             s.movie.camera_at(1, s.frames)
